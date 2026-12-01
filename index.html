@@ -71,7 +71,9 @@ details.fold[open]>summary{margin-bottom:10px}
 #tree span{margin-left:auto;font-size:11px;color:var(--mut);font-weight:400}
 #tree .ti{font-weight:700}
 #tree .tc{font-weight:600;color:#14365e;margin-top:6px;background:#eef1f6}
-#tree .th{padding-left:18px;color:#333}
+#tree .th{padding-left:26px;color:#333}
+#tree .chev{font-size:11px;width:12px;color:#d97706;flex:none}
+#tree .on .chev{color:#fde68a}
 #tree .ti:hover,#tree .tc:hover,#tree .th:hover{background:#e3ecf8}
 #tree .on{background:var(--acc)!important;color:#fff!important}
 #tree .on span{color:#dbe7f7}
@@ -556,7 +558,9 @@ const searchKeys=h=>{
 const SEARCH_KEYS=H.map(searchKeys);
 const searchMatch=(i,s)=>!s||SEARCH_KEYS[i].some(k=>k.startsWith(s));
 
-function pick(ca,sel){CA=ca;SEL=sel;draw();document.querySelector('.tblwrap').scrollTop=0;}
+const OPEN=new Set();
+function togCat(c){if(CA===c&&SEL<0&&OPEN.has(c)){OPEN.delete(c);draw();return;}OPEN.add(c);pick(c,-1);}
+function pick(ca,sel){CA=ca;SEL=sel;if(sel>=0)OPEN.add(ca);draw();document.querySelector('.tblwrap').scrollTop=0;}
 
 function draw(){const s=norm(q.value);const filt=!s;st.style.opacity=1;
  /* 1) 좌측: 검체·검색·표시모드로 거른 검사 목록 */
@@ -565,8 +569,9 @@ function draw(){const s=norm(q.value);const filt=!s;st.style.opacity=1;
   const rows=h.r.filter(r=>MODE==='all'||MODE===kind(r));if(rows.length)V.push({h,i,rows});});
  if(SEL>=0&&!V.some(v=>v.i===SEL)){SEL=-1;CA='all';} if(CA!=='all'&&!V.some(v=>v.h.c===CA))CA='all'; let th=`<div class="ti all ${CA==='all'&&SEL<0?'on':''}" onclick="pick('all',-1)">전체 보기 <span>${V.length}</span></div>`;
  Object.keys(CATS).forEach(c=>{const g=V.filter(v=>v.h.c===c);if(!g.length)return;
-  th+=`<div class="tc ${CA===c&&SEL<0?'on':''}" onclick="pick('${c}',-1)">${CATS[c]} <span>${g.length}</span></div>`;
-  g.forEach(v=>{th+=`<div class="th ${SEL===v.i?'on':''}" onclick="pick('${c}',${v.i})" title="${esc(v.h.en)}">${v.h.ko}<i class="dot ${SPEC[v.h.sp][1]}"></i></div>`;});});
+const op=OPEN.has(c)||!filt;
+  th+=`<div class="tc ${CA===c&&SEL<0?'on':''}" onclick="togCat('${c}')"><b class="chev">${op?'▾':'▸'}</b>${CATS[c]} <span>${g.length}</span></div>`;
+  if(op)g.forEach(v=>{th+=`<div class="th ${SEL===v.i?'on':''}" onclick="pick('${c}',${v.i})" title="${esc(v.h.en)}">${v.h.ko}<i class="dot ${SPEC[v.h.sp][1]}"></i></div>`;});});
  tree.innerHTML=V.length?th:'<div class="note" style="padding:8px">검색 결과 없음</div>';
  document.getElementById('cnt').textContent=V.length+(filt?'':' · 검색');
  /* 2) 우측: 선택 범위의 값 표 */
