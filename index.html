@@ -128,7 +128,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 
 <div class="layout">
 <aside id="side">
-<input type="search" id="q" placeholder="검색: 검사명·약어 첫 글자부터">
+<input type="search" id="q" placeholder="검색: 검사명·약어·한/영 질환명">
 <div class="sb-h">진료과</div><select id="dept" style="width:100%"></select><div class="sb-h">검체</div>
 <div class="vlist" id="specTabs"></div>
 <div class="sb-h">표시</div>
@@ -239,7 +239,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 </details>
 
 <div class="card warn">
-<b>이용 안내 및 임상 검증 상태 — V9 질환별 간결 판정</b><p>V9 신규 판정은 개별 원문 전수 대조 전의 교육용 기준이며, 검사법·임상 조건을 확인해야 합니다. 질환 검색: 검색창에 질환:무과립구증 처럼 입력. 일반 검사명 접두어 검색은 유지. V7에서는 원문 대조 링크가 붙은 개별 판정 행만 이번 대조 완료로 표시합니다. 나머지 판정 행은 재대조 미완료이며 기존 참고범위도 전수 검증되지 않았습니다.</p><p>기존 호르몬 자료와 대표 성인 검사 범위 및 특수검사 색인을 통합했습니다. V4 신규 항목은 교육용 대표값 또는 검사법별 해석 안내이며 개별 원문 전수 대조는 미완료이며, 국내 최빈 참고치임을 입증한 자료는 아닙니다. hsCRP와 TSI 등 일부 출처만 확인했습니다. 환자 치료 결정에는 결과지와 해당 지침을 우선하십시오.</p>참고범위는 <b>검사법(면역측정법 vs LC-MS/MS), 시약 제조사, 인구집단, 연령·성별·월경주기·채혈 시각·자세</b>에 따라 달라집니다. 이 표는 표준 교과서와 대표 검사실의 대표값을 모은 <b>참고용</b> 자료입니다. 진료 판단은 반드시 <b>해당 검사실의 참고범위</b>로 하셔야 합니다. ‘≈’ 표시는 기관 간 편차가 큰 대략값입니다. 변환값은 근사값이며 원 기준 단위로 판정하십시오.
+<b>이용 안내 및 임상 검증 상태 — V9 질환별 간결 판정</b><p>V9 신규 판정은 개별 원문 전수 대조 전의 교육용 기준이며, 검사법·임상 조건을 확인해야 합니다. V11 검색: 검사명·약어 접두어 우선, 일치 검사 없으면 한/영 질환명 검색. 질환: 접두어로 질환 검색을 강제할 수 있습니다. 관련 검사는 기존 판정·비고에 언급된 항목이며 필수검사 목록은 아닙니다. V7에서는 원문 대조 링크가 붙은 개별 판정 행만 이번 대조 완료로 표시합니다. 나머지 판정 행은 재대조 미완료이며 기존 참고범위도 전수 검증되지 않았습니다.</p><p>기존 호르몬 자료와 대표 성인 검사 범위 및 특수검사 색인을 통합했습니다. V4 신규 항목은 교육용 대표값 또는 검사법별 해석 안내이며 개별 원문 전수 대조는 미완료이며, 국내 최빈 참고치임을 입증한 자료는 아닙니다. hsCRP와 TSI 등 일부 출처만 확인했습니다. 환자 치료 결정에는 결과지와 해당 지침을 우선하십시오.</p>참고범위는 <b>검사법(면역측정법 vs LC-MS/MS), 시약 제조사, 인구집단, 연령·성별·월경주기·채혈 시각·자세</b>에 따라 달라집니다. 이 표는 표준 교과서와 대표 검사실의 대표값을 모은 <b>참고용</b> 자료입니다. 진료 판단은 반드시 <b>해당 검사실의 참고범위</b>로 하셔야 합니다. ‘≈’ 표시는 기관 간 편차가 큰 대략값입니다. 변환값은 근사값이며 원 기준 단위로 판정하십시오.
 <div style="margin-top:8px;color:var(--ink)"><span class="tag tag-r">참고범위</span>건강인 분포의 중앙 95% — 통계적 경계이며, 범위 안이라고 질환이 배제되지는 않습니다. &nbsp; <span class="tag tag-d">판정기준</span>진단·배제·치료 결정에 쓰는 임상 기준값(지침 근거) — 연한 주황 배경으로 표시합니다.</div>
 </div>
 <div class="card small">
@@ -614,14 +614,29 @@ const searchKeys=h=>{
  return [...new Set([h.ko,en,...aliases,...parens,...extra,...(h.aliases||[])].map(norm).filter(Boolean))];
 };
 const SEARCH_KEYS=H.map(searchKeys);
-const searchMatch=(i,s)=>!s|| (q.value.startsWith("질환:") ? (norm(q.value.slice(3))!=="" && H[i].r.some(r=>kind(r)==="dec"&&norm(r[0]).includes(norm(q.value.slice(3))))) : SEARCH_KEYS[i].some(k=>k.startsWith(s)));
+const DISEASE_CONCEPTS = [["빈혈", "anemia", "anaemia"], ["철결핍", "iron deficiency", "iron deficiency anemia", "IDA"], ["무과립구증", "agranulocytosis"], ["호중구감소증", "neutropenia"], ["백혈구감소증", "leukopenia", "leucopenia"], ["백혈구증가증", "leukocytosis"], ["혈소판감소증", "thrombocytopenia"], ["혈소판증가증", "thrombocytosis"], ["진성적혈구증가증", "polycythemia vera", "PV", "진성다혈구증"], ["적혈구증가증", "erythrocytosis", "polycythemia"], ["혈우병", "hemophilia", "haemophilia"], ["철과부하", "iron overload"], ["혈색소침착증", "hemochromatosis", "haemochromatosis"], ["당뇨병", "diabetes mellitus", "diabetes"], ["저혈당", "hypoglycemia", "hypoglycaemia"], ["당뇨병성 케톤산증", "diabetic ketoacidosis", "DKA"], ["고삼투압", "hyperosmolar hyperglycemic state", "HHS"], ["갑상선기능저하증", "hypothyroidism"], ["갑상선기능항진증", "hyperthyroidism"], ["그레이브스병", "Graves disease", "Graves"], ["하시모토", "Hashimoto thyroiditis", "Hashimoto"], ["쿠싱", "Cushing syndrome", "Cushing disease"], ["부신기능저하증", "adrenal insufficiency"], ["애디슨병", "Addison disease", "Addison"], ["원발성 알도스테론증", "primary aldosteronism", "primary hyperaldosteronism"], ["갈색세포종", "pheochromocytoma", "phaeochromocytoma"], ["말단비대증", "acromegaly"], ["고프로락틴혈증", "hyperprolactinemia"], ["부갑상선기능항진증", "hyperparathyroidism"], ["부갑상선기능저하증", "hypoparathyroidism"], ["골다공증", "osteoporosis"], ["골연화증", "osteomalacia"], ["저나트륨혈증", "hyponatremia"], ["고나트륨혈증", "hypernatremia"], ["저칼륨혈증", "hypokalemia"], ["고칼륨혈증", "hyperkalemia"], ["저칼슘혈증", "hypocalcemia"], ["고칼슘혈증", "hypercalcemia"], ["저인산혈증", "hypophosphatemia"], ["고인산혈증", "hyperphosphatemia"], ["저마그네슘혈증", "hypomagnesemia"], ["급성 신손상", "급성신손상", "acute kidney injury", "AKI"], ["만성콩팥병", "만성 신장병", "chronic kidney disease", "CKD"], ["신증후군", "nephrotic syndrome"], ["혈뇨", "hematuria"], ["단백뇨", "proteinuria"], ["알부민뇨", "albuminuria"], ["통풍", "gout"], ["윌슨병", "Wilson disease"], ["췌장염", "pancreatitis"], ["췌장 외분비부전", "exocrine pancreatic insufficiency", "EPI"], ["간염", "hepatitis"], ["간경변", "cirrhosis"], ["자가면역간염", "autoimmune hepatitis", "AIH"], ["원발담즙성담관염", "원발성 담즙성 담관염", "primary biliary cholangitis", "PBC"], ["셀리악병", "celiac disease", "coeliac disease"], ["심부전", "heart failure"], ["심근경색", "myocardial infarction", "MI"], ["심근손상", "myocardial injury"], ["이상지질혈증", "dyslipidemia", "dyslipidaemia"], ["고콜레스테롤혈증", "hypercholesterolemia"], ["고중성지방혈증", "hypertriglyceridemia"], ["횡문근융해증", "rhabdomyolysis"], ["패혈증", "sepsis"], ["전신홍반루푸스", "systemic lupus erythematosus", "SLE", "루푸스"], ["류마티스관절염", "류마티스 관절염", "rheumatoid arthritis", "RA"], ["쇼그렌", "Sjogren syndrome", "Sjögren disease"], ["전신경화증", "systemic sclerosis", "scleroderma"], ["중증근무력증", "myasthenia gravis"], ["다발골수종", "multiple myeloma"], ["급성골수성백혈병", "급성 골수성 백혈병", "acute myeloid leukemia", "AML"], ["급성림프모구백혈병", "acute lymphoblastic leukemia", "ALL"], ["만성골수성백혈병", "chronic myeloid leukemia", "CML"], ["급성전골수구백혈병", "acute promyelocytic leukemia", "APL"], ["골수형성이상", "myelodysplastic syndrome", "MDS"], ["본태혈소판증가증", "essential thrombocythemia", "ET"], ["골수섬유증", "myelofibrosis"], ["림프종", "lymphoma"], ["유방암", "breast cancer"], ["난소암", "ovarian cancer"], ["전립선암", "prostate cancer"], ["췌장암", "pancreatic cancer"], ["대장암", "colorectal cancer", "colon cancer"], ["갑상선암", "thyroid cancer"], ["폐암", "lung cancer"], ["린치증후군", "Lynch syndrome"], ["길버트증후군", "Gilbert syndrome"], ["파브리병", "Fabry disease", "Fabry"], ["고셔병", "Gaucher disease", "Gaucher"], ["단풍당뇨증", "maple syrup urine disease", "MSUD"], ["다발내분비종양증", "multiple endocrine neoplasia", "MEN"], ["가족성 고콜레스테롤혈증", "familial hypercholesterolemia", "FH"], ["염증성 장질환", "inflammatory bowel disease", "IBD"], ["뇌전증", "epilepsy"], ["우울증", "depression"], ["혈전성 혈소판감소성 자반증", "thrombotic thrombocytopenic purpura", "TTP"], ["파종혈관내응고", "disseminated intravascular coagulation", "DIC"], ["혈구탐식", "hemophagocytic lymphohistiocytosis", "HLH"]];
+const diseaseNorm=s=>norm(String(s)).replace(/['’]/g,'');
+const plain=s=>String(s||'').replace(/<[^>]*>/g,' ');
+const diseaseText=H.map(h=>[...h.r.filter(r=>kind(r)!=='ref').flatMap(r=>[r[0],r[1]==='TEXT'?r[2]:'']),plain(h.n)].join(' '));
+// Short Latin abbreviations must be independent words, not fragments of other words.
+function diseaseHas(text,term){const t=String(term);if(/^[a-z0-9]{1,5}$/i.test(t)){return new RegExp('(?:^|[^a-z0-9])'+t+'(?=$|[^a-z0-9])','i').test(text);}return diseaseNorm(text).includes(diseaseNorm(t));}
+const diseaseIndex=DISEASE_CONCEPTS.map(terms=>({terms,ids:new Set(diseaseText.flatMap((t,i)=>terms.some(a=>diseaseHas(t,a))?[i]:[]))}));
+function searchPlan(raw){const forced=/^질환\s*:/i.test(raw);const query=raw.replace(/^질환\s*:/i,'').trim();const s=norm(query);if(!s)return {ids:null,mode:''};
+ const names=SEARCH_KEYS.flatMap((keys,i)=>keys.some(k=>k.startsWith(s))?[i]:[]);
+ if(!forced&&names.length)return {ids:new Set(names),mode:'검사명'};
+ const matches=diseaseIndex.filter(x=>x.terms.some(t=>diseaseNorm(t)===diseaseNorm(query)));
+ const ids=new Set(matches.flatMap(x=>[...x.ids]));
+ if(query.length>=2) diseaseText.forEach((t,i)=>{if(diseaseHas(t,query))ids.add(i);});
+ return {ids,mode:'질환명'};
+}
+
 
 function pick(ca,sel){if(ca!=='all')expanded.add(ca);CA=ca;SEL=sel;draw();document.querySelector('.tblwrap').scrollTop=0;}
 
-function draw(){const s=norm(q.value);const filt=!s;st.style.opacity=1;
+function draw(){const s=norm(q.value);const plan=searchPlan(q.value);const filt=!s;st.style.opacity=1;
  /* 1) 좌측: 검체·검색·표시모드로 거른 검사 목록 */
  const V=[];H.forEach((h,i)=>{if(!DEPT[dept.value].includes(h.c))return;if(SP!=='all'&&h.sp!==SP)return;
-  if(!searchMatch(i,s))return;
+  if(plan.ids&&!plan.ids.has(i))return;
   const rows=h.r.filter(r=>MODE==='all'||MODE===kind(r));if(rows.length)V.push({h,i,rows});});
  if(SEL>=0&&!V.some(v=>v.i===SEL)){SEL=-1;CA='all';} if(CA!=='all'&&!V.some(v=>v.h.c===CA))CA='all'; let th=`<div class="ti all ${CA==='all'&&SEL<0?'on':''}" onclick="pick('all',-1)">전체 보기 <span>${V.length}</span></div>`;
  Object.keys(CATS).forEach(c=>{const g=V.filter(v=>v.h.c===c);if(!g.length)return;
@@ -630,7 +645,7 @@ function draw(){const s=norm(q.value);const filt=!s;st.style.opacity=1;
   if(!opened)return;
   g.forEach(v=>{th+=`<div class="th ${SEL===v.i?'on':''}" onclick="pick('${c}',${v.i})" title="${esc(v.h.en)}">${v.h.ko}<i class="dot ${SPEC[v.h.sp][1]}"></i></div>`;});});
  tree.innerHTML=V.length?th:'<div class="note" style="padding:8px">검색 결과 없음</div>';
- document.getElementById('cnt').textContent=V.length+(filt?'':' · 검색');
+ document.getElementById('cnt').textContent=V.length+(filt?'':' · '+plan.mode);
  /* 2) 우측: 선택 범위의 값 표 */
  const R=V.filter(v=>SEL>=0?v.i===SEL:(CA==='all'||v.h.c===CA));
  crumb.innerHTML=SEL>=0?`<a onclick="pick('all',-1)">전체</a> › <a onclick="pick('${H[SEL].c}',-1)">${CATS[H[SEL].c]}</a> › <b>${H[SEL].ko}</b>`:CA!=='all'?`<a onclick="pick('all',-1)">전체</a> › <b>${CATS[CA]}</b> (${R.length})`:`<b>전체</b> (${R.length})`;
