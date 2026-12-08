@@ -232,12 +232,14 @@ details p,details li{font-size:.92rem}
   </ul>
 </details>
 <details class="dt">
-  <summary>요추 자동 배제 알고리즘</summary>
+  <summary>요추 배제 방식</summary>
   <ol>
-    <li>사용자가 지정한 구조적 제외 사유(골절·금속·퇴행 변화 등)가 있는 요추를 먼저 제외.</li>
-    <li>남은 요추 중 인접(남은 요추 기준) 요추와 T점수 차이가 기준(&gt;1.0 또는 ≥1.0)을 넘는 쌍이 있으면, 나머지 요추 중앙값에서 가장 멀리 떨어진 요추 1개를 제외.</li>
+    <li>제외 사유(골절·금속·퇴행 변화 등)를 지정한 요추를 먼저 제외.</li>
+    <li>남은 요추 중 인접 요추와 T점수 차이가 기준(&gt;1.0 또는 ≥1.0)을 넘는 쌍이 있으면, 나머지 요추 중앙값에서 가장 먼 요추를 <b>제외 후보</b>로 표시하고 판정을 보류. 판독자가 영상 확인 후 [제외] 또는 [유지]를 선택. 차이 비교는 T점수끼리만 함.</li>
+    <li>후보가 가장 낮은 요추이면 경고 — 영상에서 구조적 이상이 확인될 때만 제외.</li>
     <li>요추가 2개 남을 때까지 반복. 2개가 서로 기준 이상 차이 나면 더 제외하지 않고 경고.</li>
-    <li>제외가 없으면 장비의 L1–L4 합계값을, 제외가 있으면 장비에서 재계산한 조합값(예: L1–L3)을 우선 사용. 입력이 없으면 남은 요추 T/Z 평균을 근사값으로 사용(장비값과 소수점 차이 가능).</li>
+    <li>제외가 없으면 L1–L4 장비 합계값, 제외가 있으면 해당 조합의 장비값(예: L1–L3)을 우선 사용. 입력이 없으면 남은 요추 T/Z 평균을 자동 계산값(근사)으로 사용하고 판정문에 "(자동 계산)"으로 표시. 요추 조합이 바뀌면 이전 조합의 장비값은 삭제.</li>
+    <li>개별 요추 없이 결과지 합계값만 입력하면 요추별 배제 검토는 하지 않음. 이때 제외 사유를 지정하면 해당 조합의 결과지 값을 입력해야 판정.</li>
   </ol>
 </details>
 </footer>
@@ -289,8 +291,14 @@ function spineAnalysis(thr){
   const anyVert = vs.some(has);
   if (!anyVert && num('t_LTOT')==null && num('z_LTOT')==null) return null;
   const res = {vs, excluded, log, inc:[], usable:false, t:null, z:null, src:'', missing:[], diffBad:[], keep:[]};
-  if (!anyVert) { // 합계값만 입력
-    res.usable = true; res.t = num('t_LTOT'); res.z = num('z_LTOT'); res.src = 'L1–L4 장비 합계값 (개별 요추 미입력 — 배제 검토 불가)'; res.label='L1–L4'; res.nEx=0; res.inc=vs; return res;
+  if (!anyVert) { // 개별 요추 없이 결과지 합계값만 입력
+    res.totalOnly = true; res.inc = vs.filter(v => !excluded[v.k]); res.nEx = 4 - res.inc.length;
+    if (!res.nEx) { res.usable = true; res.t = num('t_LTOT'); res.z = num('z_LTOT'); res.src = 'L1–L4 결과지 합계값 (개별 요추 미입력 — 요추별 배제 검토 안 함)'; res.label='L1–L4'; return res; }
+    if (res.inc.length < 2) { res.src = '평가 가능 요추 2개 미만 — 요추로 진단 불가'; return res; }
+    res.label = contiguous(res.inc) ? `${res.inc[0].k}–${res.inc[res.inc.length-1].k}` : res.inc.map(v=>v.k).join('·');
+    const cT = num('t_LCMB'), cZ = num('z_LCMB');
+    if (cT==null && cZ==null) { res.holdMsg = `${Object.keys(excluded).join('·')} 제외가 지정되어 L1–L4 합계값은 쓸 수 없습니다. 결과지의 ${res.label} 값을 "제외 후 합계" 칸에 입력하십시오.`; res.src = `${res.label} 값 필요`; return res; }
+    res.usable = true; res.t = cT; res.z = cZ; res.src = `${res.label} 결과지 값 (개별 요추 미입력)`; return res;
   }
   // 미입력(제외 사유 없음)과 제외를 구분
   res.missing = vs.filter(v => !excluded[v.k] && !has(v)).map(v=>v.k);
@@ -332,12 +340,12 @@ function spineAnalysis(thr){
   const mean = key => { const a = inc.map(v=>v[key]).filter(x=>x!=null); return a.length && a.length===inc.length ? r1(a.reduce((s,x)=>s+x,0)/a.length) : null; };
   if (nEx===0) {
     res.t = tT!=null ? tT : mean('t'); res.z = tZ!=null ? tZ : mean('z');
-    res.src = (tT!=null||tZ!=null) ? 'L1–L4 장비 합계값' : 'L1–L4 자동 계산값 (개별 점수 평균)';
-    res.approx = tT==null && tZ==null;
+    res.src = tT!=null&&tZ!=null ? 'L1–L4 장비 합계값' : tT==null&&tZ==null ? 'L1–L4 자동 계산값 (개별 점수 평균)' : `L1–L4 ${tT!=null?'T 장비값, Z 자동 계산':'Z 장비값, T 자동 계산'}`;
+    res.approxT = tT==null && res.t!=null; res.approxZ = tZ==null && res.z!=null;
   } else {
     res.t = cT!=null ? cT : mean('t'); res.z = cZ!=null ? cZ : mean('z');
-    res.src = (cT!=null||cZ!=null) ? `${res.label} 장비 재계산값` : `${res.label} 자동 계산값 (개별 점수 평균)`;
-    res.approx = cT==null && cZ==null;
+    res.src = cT!=null&&cZ!=null ? `${res.label} 장비 재계산값` : cT==null&&cZ==null ? `${res.label} 자동 계산값 (개별 점수 평균)` : `${res.label} ${cT!=null?'T 장비값, Z 자동 계산':'Z 장비값, T 자동 계산'}`;
+    res.approxT = cT==null && res.t!=null; res.approxZ = cZ==null && res.z!=null;
   }
   if (nEx===0 && tT!=null && mean('t')!=null && Math.abs(tT-mean('t'))>0.3) res.check = `L1–L4 합계 T(${f1(tT)})와 개별 평균(${f1(mean('t'))}) 차이가 큼 — 입력값 확인`;
   return res;
@@ -348,7 +356,7 @@ function fillCalc(sp){
   const avg = (arr,key)=>{ const a=arr.map(v=>v[key]).filter(x=>x!=null); return a.length && a.length===arr.length ? r1(a.reduce((s,x)=>s+x,0)/a.length) : null; };
   const set=(id,v,dev)=>{ const e=$(id); e.textContent = v==null?'—':f1(v); e.classList.toggle('dim', dev!=null && v!=null); };
   set('ct_LTOT', avg(vs,'t'), num('t_LTOT')); set('cz_LTOT', avg(vs,'z'), num('z_LTOT'));
-  const has = sp && sp.nEx>0 && sp.usable;
+  const has = sp && sp.nEx>0 && sp.inc.length>=2 && !sp.missing.length;
   $('row_LCMB').classList.toggle('na', !has); $('t_LCMB').disabled = $('z_LCMB').disabled = !has;
   $('row_LCMB').cells[0].innerHTML = has ? `제외 후 합계 (자동 계산)<small>${sp.label} · 장비값 입력 시 우선적용</small>` : '제외 후 합계 (자동 계산)<small>제외된 요추 없음</small>';
   set('ct_LCMB', has?avg(sp.inc,'t'):null, num('t_LCMB')); set('cz_LCMB', has?avg(sp.inc,'z'):null, num('z_LCMB'));
@@ -382,7 +390,7 @@ function scaleHTML(v, m){
   <div class="ticks">${[lo,...(m==='t'?[-2.5,-1]:[-2]),0,hi].map(x=>`<span style="left:${pos(x)}%">${x===0?'0':(x>0?'+':'−')+Math.abs(x).toFixed(x===hi?0:1)}</span>`).join('')}</div>`;
 }
 
-function render(){
+function render(commit = true){   // commit=false: 입력 도중 (값 확정 전)
   const simple = document.body.classList.contains('simple');   // 간단 모드: 골밀도 수치만으로 분류 (취약골절·위험인자 미반영)
   const sex = radio('sex'), age = num('age'), meno = radio('meno'), fx = simple ? 'none' : $('fx').value, thr = radio('thr');
   $('menoRow').classList.toggle('hide', sex!=='F'); $('menoHint').classList.toggle('hide', sex!=='F');
@@ -391,15 +399,16 @@ function render(){
   const notes=[], ins=[], hold=[], warns=[];
   let sp = spineAnalysis(thr);
   // 요추 조합이 바뀌면 이전 조합의 장비 재계산값은 폐기
-  const combo = sp && sp.usable && sp.nEx>0 ? sp.label : '';
+  const combo = sp && sp.nEx>0 && sp.inc.length>=2 ? sp.inc.map(v=>v.k).join('·') : '';
   if (lastCombo!==null && combo!==lastCombo && ($('t_LCMB').value!=='' || $('z_LCMB').value!=='')) {
     $('t_LCMB').value=''; $('z_LCMB').value='';
-    comboMsg = `요추 조합이 ${lastCombo||'제외 없음'} → ${combo||'제외 없음'}(으)로 바뀌어 이전 "제외 후 합계" 장비값을 지웠습니다.${combo?' 새 조합의 장비값을 다시 입력하십시오.':''}`;
+    const fmtC = c => { if (!c) return '제외 없음'; const ks=c.split('·'); return ks.every((k,i)=>i===0||+k[1]===+ks[i-1][1]+1) ? `${ks[0]}–${ks[ks.length-1]}` : c; };
+    comboMsg = `요추 조합이 ${fmtC(lastCombo)} → ${fmtC(combo)}(으)로 바뀌어 이전 "제외 후 합계" 장비값을 지웠습니다.${combo?' 새 조합의 장비값을 다시 입력하십시오.':''}`;
     sp = spineAnalysis(thr);
   }
   lastCombo = combo;
   // "차이로 제외"가 선택돼 있지만 (값 변경 등으로) 기준에 해당하지 않으면 선택 해제
-  if (sp && sp.diffBad.length) {
+  if (commit && sp && sp.diffBad.length && !sp.missing.length && !sp.noT) {
     sp.diffBad.forEach(k => $('x_'+k).value = '');
     diffMsg = `${sp.diffBad.join('·')}: 인접 요추와 T점수 차이가 기준에 해당하지 않아 "차이로 제외" 선택을 해제했습니다.`;
     sp = spineAnalysis(thr);
@@ -421,6 +430,7 @@ function render(){
   const anyScore = [...document.querySelectorAll('table.bmd input[type=number]')].some(e=>e.value.trim()!=='');
   if (document.querySelector('.card input.bad')) hold.push('빨간 칸의 입력값 오류(T/Z −7~+7, 나이 10~110세)를 고치십시오.');
   if (anyScore && num('age')==null && $('age').value.trim()==='' && (sex==='M' || !menoTouched)) hold.push(sex==='M' ? '나이를 입력하십시오.' : '나이를 입력하거나 폐경 전/후를 직접 선택하십시오.');
+  if (sp && sp.holdMsg) hold.push(sp.holdMsg);
   if (sp && sp.missing.length) hold.push(`요추 ${sp.missing.join('·')} 값이 비어 있습니다. 값을 입력하거나 제외 사유를 선택하십시오.`);
   if (sp && sp.candidate) hold.push(`${sp.candidate.k}(T ${f1(sp.candidate.t)})가 인접 요추(${sp.candidate.nb})와 차이 ${thr==='ge'?'≥':'>'} 1.0인 제외 후보입니다. 영상 확인 후 [제외] 또는 [유지]를 선택하십시오.${sp.candidate.lowest?' ⚠ 가장 낮은 요추입니다 — 영상에서 구조적 이상이 확인될 때만 제외하십시오.':''}`);
   if (comboMsg) warns.push(['w', comboMsg]);
@@ -434,7 +444,7 @@ function render(){
   if (!sp) $('spineBox').innerHTML = '<div class="empty">요추 값 없음</div>';
   else {
     const lines = [...sp.log];
-    if (!sp.log.length && sp.inc.length===4) lines.push('제외 사유 없음 — L1–L4 모두 평가');
+    if (!sp.log.length && sp.inc.length===4 && !sp.totalOnly) lines.push('제외 사유 없음 — L1–L4 모두 평가');
     lines.push(`<b>사용값: ${sp.src}${sp.usable ? ` → T ${f1(sp.t)} / Z ${f1(sp.z)}` : ''}</b>`);
     if (sp.check) lines.push('⚠ '+sp.check);
     $('spineBox').innerHTML = `<ol class="log">${lines.map(l=>`<li>${l}</li>`).join('')}</ol>`;
@@ -502,9 +512,9 @@ function render(){
     if (mz!=null && mz<=-2) notes.push(['w',`Z점수 ${f1(mz)} (≤ −2.0): 동일 연령 대비 낮은 골밀도 — 이차 골다공증 원인 평가를 고려하십시오.`]); }
   const spT = sp && sp.usable ? sp.t : null, fnT = sites.filter(s=>/^FN/.test(s.k) && s.t!=null).map(s=>s.t);
   if (spT!=null && fnT.length) { const d = r1(Math.min(...fnT) - spT); if (d>=1.0-1e-9) notes.push(['w',`요추 T점수가 대퇴골경부보다 ${d.toFixed(1)} 낮음 (≥ 1.0): FRAX 주요골다공증골절위험 상향 보정을 고려하십시오.`]); }
-  if (sp && sp.approx && low && low.k==='LSP') warns.push(['w',`요추 ${sp.label} 값은 자동 계산(개별 점수 평균)입니다 — 확정 판정에는 장비값을 "${sp.nEx?'제외 후 합계':'L1–L4 합계'}" 칸에 입력하십시오.`]);
-  if (sp && sp.approx && low && low.k==='LSP') { const cut = m==='t' ? [-2.5,-1.0] : [-2.0]; const nc = cut.filter(c=>Math.abs(low[key]-c)<=0.15); if (nc.length) warns.push(['b',`자동 계산값이 판정 경계(${nc.map(f1).join(', ')}) 근처여서 장비값에 따라 판정이 바뀔 수 있습니다.`]); }
-  if (low && low.k==='RAD') notes.push(['','요골 1/3이 최저 부위입니다. 지침상 진단에 사용 가능하나 급여 기준(중심골)에는 포함되지 않습니다.']);
+  const spApprox = sp && (m==='t' ? sp.approxT : sp.approxZ);
+  if (spApprox && low && low.k==='LSP') warns.push(['w',`요추 ${sp.label} 값은 자동 계산(개별 점수 평균)입니다 — 확정 판정에는 장비값을 "${sp.nEx?'제외 후 합계':'L1–L4 합계'}" 칸에 입력하십시오.`]);
+  if (spApprox && low && low.k==='LSP') { const cut = m==='t' ? [-2.5,-1.0] : [-2.0]; const nc = cut.filter(c=>Math.abs(low[key]-c)<=0.15); if (nc.length) warns.push(['b',`자동 계산값이 판정 경계(${nc.map(f1).join(', ')}) 근처여서 장비값에 따라 판정이 바뀔 수 있습니다.`]); }
   if (fx!=='none' && G.m==='t') notes.push(['b','취약골절 병력: 골밀도와 무관하게 골다공증 치료 대상입니다. 최근 골절(특히 2년 이내)은 초고위험군 평가와 골형성촉진제 우선 고려 대상인지 검토하십시오.']);
   if (m==='t' && cat==='pen' && fx==='none') notes.push(['','골감소증: FRAX(fraxplus.org, 대한민국) 10년 골절위험으로 치료 필요성을 평가하십시오. (국내 치료 기준 미정립, 미국·캐나다: 대퇴골절 ≥ 3% 또는 주요골절 ≥ 20%)']);
   if (!notes.length) notes.push(['g','특이 소견 없음']);
@@ -531,6 +541,7 @@ function render(){
   ins.push(['',`추적검사 간격: ${allNorm?'정상 골밀도 → 2년':'1년 이상'} (스테로이드 3개월 이상·부갑상선항진증 약물치료 시 별도 기준)`]);
   $('ins').innerHTML = ins.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
 
+  if (low && low.k==='RAD') warns.push(['w','최저 부위가 요골 1/3입니다 — 지침상 진단에는 쓰지만 급여 기준(중심골)에는 포함되지 않습니다.']);
   if (sp && sp.keep.length) warns.push(['w',`${sp.keep.join('·')}: 인접 요추와 차이가 기준을 넘지만 판독자 확인으로 포함했습니다.`]);
   if (!low) warns.unshift(['b',`${G.who}은(는) ${m==='t'?'T':'Z'}점수로 판정합니다 — ${m==='t'?'T':'Z'}점수를 입력하십시오.`]);
   $('cpBtn').disabled = !low;
@@ -538,10 +549,10 @@ function render(){
   // EMR
   const L = [];
   L.push(`[골밀도 판정] ${age!=null?age+'세 ':''}${sex==='F'?'여성':'남성'}${sex==='F'?` (${{pre:'폐경 전',post:'폐경 후'}[meno]})`:''}, ${m==='t'?'T':'Z'}점수 기준`);
-  if (sp) L.push(`요추: ${sp.usable ? `${sp.label} T ${f1(sp.t)} / Z ${f1(sp.z)}${sp.approx?' (평균 근사)':''}` : '평가 불가 (평가 가능 요추 2개 미만)'}${Object.keys(sp.excluded).length ? ` — 제외: ${Object.entries(sp.excluded).map(([k,v])=>`${k}(${v})`).join(', ')}` : ''}`);
+  if (sp) L.push(`요추: ${sp.usable ? `${sp.label} T ${f1(sp.t)}${sp.approxT?'(자동 계산)':''} / Z ${f1(sp.z)}${sp.approxZ?'(자동 계산)':''}` : '평가 불가 (평가 가능 요추 2개 미만)'}${Object.keys(sp.excluded).length ? ` — 제외: ${Object.entries(sp.excluded).map(([k,v])=>`${k}(${v})`).join(', ')}` : ''}`);
   sites.filter(s=>s.k!=='LSP').forEach(s=>L.push(`${s.n}: T ${f1(s.t)} / Z ${f1(s.z)}`));
   if (fx!=='none') L.push(`취약골절: ${fx==='major'?'척추/대퇴골':'기타 부위'}`);
-  const lowLine = low ? `최저: ${low.n} ${m.toUpperCase()} ${f1(low[key])} → ${title}` : null;
+  const lowLine = low ? `최저: ${low.n} ${m.toUpperCase()} ${f1(low[key])}${low.k==='LSP' && spApprox ? ' (자동 계산)' : ''} → ${title}` : null;
   if (lowLine) L.push(lowLine);
   L.push('(대한골대사학회 골다공증 진료지침 2026)');
   $('emr').textContent = document.body.classList.contains('simple')
@@ -558,14 +569,16 @@ applyMode();
 
 // 폐경 상태 기본값: 나이로 추정 (사용자가 직접 바꾸면 유지)
 document.querySelectorAll('input[name=meno]').forEach(e=>e.addEventListener('click',()=>{ menoTouched=true; render(); }));
-$('age').addEventListener('input',()=>{ const a=num('age'); if(!menoTouched && a!=null && radio('sex')==='F'){ document.querySelector(`input[name=meno][value=${a>=50?'post':'pre'}]`).checked=true; } });
+const estimateMeno = () => { const a=num('age'); if(!menoTouched && a!=null && radio('sex')==='F'){ document.querySelector(`input[name=meno][value=${a>=50?'post':'pre'}]`).checked=true; } };
+$('age').addEventListener('input', estimateMeno);
+document.querySelectorAll('input[name=sex]').forEach(e => e.addEventListener('change', estimateMeno));
 
 ['L1','L2','L3','L4'].forEach(k => $('x_'+k).addEventListener('change', () => { diffMsg=''; }));
 $('tb').addEventListener('click', ev => { const b = ev.target.closest('.mb'); if (!b) return; diffMsg=''; $('x_'+b.dataset.k).value = b.dataset.v; render(); });
 ['t_LCMB','z_LCMB'].forEach(id => $(id).addEventListener('input', () => { comboMsg=''; }));
-document.addEventListener('input', render); document.addEventListener('change', render);
+document.addEventListener('input', () => render(false)); document.addEventListener('change', () => render(true));
 
-$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; menoTouched=false; lastCombo=null; comboMsg=''; diffMsg=''; render(); });
+$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; document.querySelector('input[name=thr][value=gt]').checked=true; menoTouched=false; lastCombo=null; comboMsg=''; diffMsg=''; render(); });
 
 $('sampleBtn').addEventListener('click',()=>{
   $('resetBtn').click();
