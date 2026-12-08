@@ -108,7 +108,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <header>
 <div class="hd-l">
 <h1>성인 진단검사의학 통합 참고범위 · 전문가형</h1>
-<p>혈액 · 소변 · 타액 · 기타 체액 | 관용단위(Conventional) ↔ SI 단위 | 성인 기준 (별도 표기 제외) | v2026-12-08 V17.2 · 기관별 목표 표시</p>
+<p>혈액 · 소변 · 타액 · 기타 체액 | 관용단위(Conventional) ↔ SI 단위 | 성인 기준 (별도 표기 제외) | v2026-12-08 V17.3 · 외부 검토 반영</p>
 </div>
 <div id="converter">
 <div class="cv-title">⇄ 단위 변환기</div>
@@ -201,7 +201,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <li>ARR 선별 기준 예시(Endocrine Society 2025):
 <br>· 알도스테론 ng/dL ÷ PRA ng/mL/h : <b>>20 (면역측정), >15 (LC-MS/MS)</b>
 <br>· 알도스테론 pmol/L ÷ PRA ng/mL/h : <b>>555 / >416 (면역측정 / LC-MS/MS)</b>
-<br>· 알도스테론 ng/dL ÷ DRC mIU/L : <b>>2.5 / >1.8 (면역측정 / LC-MS/MS)</b>
+<br>· 알도스테론 ng/dL ÷ DRC mIU/L : <b>>2.5 / >1.9 (면역측정 / LC-MS/MS)</b>
 <br>· 알도스테론 pmol/L ÷ DRC mIU/L : <b>>70 / >52 (면역측정 / LC-MS/MS)</b></li>
 </ul>
 <h3>6. 반올림·유효숫자</h3>
@@ -233,7 +233,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <li><b>IPSS</b>: 중심/말초 ACTH 비 기저 ≥2 또는 CRH/DDAVP 후 ≥3이면 뇌하수체 기원</li>
 <li><b>부신정맥채혈(AVS)</b>: 선택성 지수 ≥2 (비자극) / ≥3–5 (ACTH 자극), 편측화 지수 ≥4 (자극) / ≥2 (비자극)</li>
 <li><b>72시간 금식검사</b>: 혈당 <55 mg/dL에서 인슐린 ≥3 µIU/mL, C-펩타이드 ≥0.6 ng/mL (≥0.2 nmol/L), 프로인슐린 ≥5 pmol/L, β-hydroxybutyrate ≤2.7 mmol/L이면 내인성 고인슐린혈증</li>
-<li><b>코펩틴(다뇨 감별)</b>: 기저 ≥21.4 pmol/L이면 신성 요붕증. 고장성 식염수 자극 후(Na ≥150) >4.9 pmol/L이면 일차성 다음증. 아르기닌 60분 >3.8 pmol/L이면 일차성 다음증</li>
+<li><b>코펩틴(다뇨 감별)</b>: 기저 ≥21.4 pmol/L이면 신성 요붕증. 고장성 식염수 자극 후(Na ≥150) >4.9 pmol/L이면 일차성 다음증. 아르기닌 60분 ≤3.0 pmol/L이면 AVP 결핍 가능성 높음, >5.2이면 일차성 다음증 가능성 높음, 그 사이는 추가 평가 (단일 절단값 3.8은 정확도 74%)</li>
 </ul>
 </div>
 </div>
@@ -935,6 +935,42 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
   for(const r of h.r){if(r[0].includes('기관별'))continue;
    if(tdm&&/^\[(목표|참고)\]/.test(r[0]))r[0]+=T;
    else if(h.en==='CSF serum albumin quotient'&&/상한/.test(r[0]))r[0]+=' (검사실별 공식 상이)';}}
+})();
+// V17.3: ChatGPT 검토 반영
+(()=>{const f=p=>{const h=H.find(x=>x.en===p||x.en.startsWith(p));if(!h)throw Error('V17.3 missing '+p);return h;};
+ const N=(h,t)=>{h.n=(h.n?h.n+'<br>':'')+'<b>V17.3:</b> '+t;};
+ const CP=['CPIC 지침 (유전자별 표현형 정의)','https://cpicpgx.org/guidelines/'];
+ const PG={
+  'CYP2D6 genotype':[['정상 대사자 (NM)','TEXT','Activity score 1.25–2.25 (예: *1/*1, *1/*2)',0,null,CP],['중간 대사자 (IM)','TEXT','Activity score 0.25–1',0,null,CP],['저대사자 (PM)','TEXT','Activity score 0',0,null,CP],['초고속 대사자 (UM)','TEXT','Activity score >2.25 (유전자 중복)',0,null,CP]],
+  'CYP2C19 genotype':[['정상 대사자 (NM)','TEXT','*1/*1',0,null,CP],['고속 / 초고속 대사자 (RM / UM)','TEXT','*1/*17 / *17/*17',0,null,CP],['중간 대사자 (IM)','TEXT','기능소실 대립유전자 1개 (예: *1/*2, *1/*3, *2/*17)',0,null,CP],['저대사자 (PM)','TEXT','기능소실 대립유전자 2개 (예: *2/*2, *2/*3, *3/*3)',0,null,CP]],
+  'TPMT genotype':[['정상 대사자 (NM)','TEXT','*1/*1',0,null,CP],['중간 대사자 (IM)','TEXT','무기능 대립유전자 1개 — 티오퓨린 감량',0,null,CP],['저대사자 (PM)','TEXT','무기능 대립유전자 2개 — 현저 감량 또는 대체',0,null,CP]],
+  'NUDT15 genotype':[['정상 대사자 (NM)','TEXT','*1/*1',0,null,CP],['중간 대사자 (IM)','TEXT','무기능 대립유전자 1개 (예: *1/*3) — 티오퓨린 감량',0,null,CP],['저대사자 (PM)','TEXT','무기능 대립유전자 2개 (예: *3/*3) — 현저 감량 또는 대체',0,null,CP]],
+  'DPYD genotype':[['정상 대사자 (NM)','TEXT','Activity score 2 — 표준 용량',0,null,CP],['중간 대사자 (IM)','TEXT','Activity score 1–1.5 — fluoropyrimidine 50% 감량 시작',0,null,CP],['저대사자 (PM)','TEXT','Activity score 0–0.5 — 사용 회피 (불가피 시 현저 감량)',0,null,CP]],
+  'UGT1A1 genotype':[['정상 대사자 (NM)','TEXT','*1/*1',0,null,CP],['중간 대사자 (IM)','TEXT','*1/*28, *1/*6 등',0,null,CP],['저대사자 (PM)','TEXT','*28/*28, *6/*6, *6/*28 — irinotecan 독성·atazanavir 고빌리루빈혈증 위험',0,null,CP]]};
+ for(const [en,rows] of Object.entries(PG)){const h=f(en);h.r=[...rows,...h.r.filter(r=>!/변이형이면/.test(String(r[2])))];
+  N(h,'변이가 있어도 곧바로 비정상 대사자나 약제 변경 대상은 아닙니다. 표현형(대사자 분류)에 따라 해석합니다.');}
+ // TSH
+ {const h=f('TSH (thyrotropin)');for(const r of h.r)if(/불현성 갑상선기능저하증/.test(r[0])){r[0]='[판정] 불현성 갑상선기능저하증 — FT4 정상 + 반복 측정에서 지속 ≥10: 치료 고려 (고령은 개별화)';r[1]='≥';r[2]=10;r[3]=0;}
+  N(h,'TSH 단독으로 불현성 갑상선기능저하증을 진단하지 않습니다. 2–3개월 후 TSH·FT4를 재검해 지속 여부를 확인합니다.');}
+ // Copeptin
+ {const h=f('Copeptin');const S1=['Refardt 등 사후검증 (Pituitary 2025)','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12031852/'],S2=['Refardt 등, NEJM 2023','https://www.pubmed.gov/37966286/'];
+  h.r=h.r.filter(r=>!/아르기닌 60분/.test(r[0]));
+  h.r.push(['[판정] 아르기닌 60분 — AVP 결핍 가능성 높음','≤',0,3.0,null,S1],['[판정] 아르기닌 60분 — 회색지대, 추가 평가(고장성 식염수 등)','TEXT','3.0 초과 ~ 5.2 이하',0,null,S1],['[판정] 아르기닌 60분 — 일차성 다음증 가능성 높음','>',0,5.2,null,S1],['[참고] 아르기닌 60분 단일 최적 절단값 (정확도 74%)','TEXT','3.8 pmol/L',0,null,S2]);}
+ // Thyroglobulin
+ {const h=f('Thyroglobulin');const M=['Momesso 등, JCEM 2016 (RAI 미시행 환자 반응 평가)','https://pubmed.ncbi.nlm.nih.gov/?term=Momesso+dynamic+risk+stratification+without+radioactive+iodine'];
+  for(const r of h.r)if(/^\[판정\] (생화학적 불완전|전절제\+RAI)/.test(r[0])&&!/RAI/.test(r[0].slice(5,20)))r[0]=r[0].replace('[판정] ','[판정] 전절제+RAI 후 ');
+  h.r.push(['[판정] 전절제 단독(RAI 없음) — 우수 반응 (비자극)','<',0,0.2,null,M],['[판정] 전절제 단독 — 불확정 반응 (비자극)','',0.2,5,null,M],['[판정] 전절제 단독 — 생화학적 불완전 반응 (비자극)','>',0,5,null,M],['[판정] 엽절제 후 — 우수 반응','TEXT','Tg 안정 (상승 추세 없음), 대개 <30',0,null,M]);
+  N(h,'수술 범위·RAI 여부에 따라 판정 기준이 다릅니다. 엽절제 후에는 절대값보다 추세가 중요합니다.');}
+ // PTH
+ N(f('Intact PTH'),'KDIGO 2017: CKD G3a–G5 비투석 환자의 최적 PTH 목표는 확립되지 않았습니다. 지속 상승·상승 추세이면 교정 가능한 요인(고인산혈증·저칼슘혈증·비타민 D 결핍)을 먼저 평가합니다.');
+ // 1,25
+ {const h=f('1,25(OH)');for(const r of h.r)if(r[1]==='TEXT'&&/PTH 억제/.test(r[2]))r[2]='고칼슘혈증 + PTH 억제 + 상승 또는 부적절하게 정상';h.n=h.n.replace('PTH 억제 + 상승이면','PTH 억제 + 상승(또는 부적절하게 정상)이면');}
+ N(f('Prolactin'),'항정신병약(risperidone 등)·metoclopramide에서는 200 ng/mL 이상도 가능합니다. 수치만으로 약물성과 프로락틴종을 구분하지 말고, 가능하면 약물 중단 후 재검하거나 MRI를 촬영합니다.');
+ N(f('DHEA-S'),'700 µg/dL은 절대적 종양 진단 기준이 아닙니다. 낮아도 부신피질암을 배제할 수 없으므로 영상·다른 안드로겐과 함께 판단합니다.');
+ N(f('17-OHP'),'면역측정법은 교차반응으로 LC-MS/MS보다 높게 나올 수 있습니다. 절단값 적용 시 검사법을 확인하십시오.');
+ N(f('Plasma 3-methoxytyramine'),'식이 도파민 영향을 피하기 위해 밤새 공복 후 30분 앙와위에서 채혈합니다.');
+ N(f('25(OH)D'),'환산계수 2.496은 25(OH)D3 분자량(400.6) 기준의 관례적 환산입니다(25(OH)D2 412.7).');
+ {const h=f('D-dimer');h.r.push(['[판정] 50세 초과 연령보정 상한 (FEU, 낮거나 중간 사전확률 PE)','TEXT','나이 × 0.01 mg/L (예: 70세 0.70)',0,null,['Righini 등, ADJUST-PE (JAMA 2014)','https://www.pubmed.gov/24643601/']]);}
 })();
 // V10: concise indications for all molecular/pharmacogenetic tests
 const GEN_INDICATIONS={"HFE genotyping": "유전성 혈색소침착증(HFE 관련 철과부하) 진단 평가.", "UGT1A1 genotype": "길버트증후군·크리글러-나자르증후군 감별; 대장암 등에서 이리노테칸 독성 위험 평가.", "TPMT genotype": "염증성 장질환·자가면역질환·급성림프모구백혈병(ALL): 아자티오프린·6-MP 골수독성 위험 평가.", "NUDT15 genotype": "염증성 장질환·자가면역질환·ALL: 티오푸린 관련 골수억제 위험 평가.", "DPYD genotype": "대장암·위암·유방암 등: 5-FU·카페시타빈 중증 독성 위험 평가; DPD 결핍.", "CYP2C19 genotype": "관상동맥질환(PCI/ACS)·일부 뇌졸중 환자의 클로피도그렐 반응 평가; 일부 항우울제·PPI 약물반응 평가.", "CYP2D6 genotype": "우울증 등 정신질환의 일부 항우울제·항정신병약, 유방암 타목시펜 및 코데인·트라마돌 약물반응 평가(약물별 근거 차이).", "HLA-B*57:01": "HIV 감염: 아바카비르 투여 전 과민반응 위험 평가.", "HLA-B*58:01": "통풍: 알로푸리놀 투여 전 중증 피부 이상반응 위험 평가.", "HLA-B*15:02": "뇌전증·삼차신경통 등: 카르바마제핀·옥스카르바제핀 관련 SJS/TEN 위험 평가.", "FLT3 ITD TKD": "급성골수성백혈병(AML): 예후 분류 및 FLT3 억제제 치료 선택.", "NPM1 mutation": "AML: 분자 진단·예후 분류 및 잔존질환(MRD) 추적.", "CEBPA mutation": "AML: 분자 분류 및 예후 평가(특히 bZIP in-frame 변이).", "IDH1 mutation": "AML: 표적치료 선택; 담관암·교종에서도 종양별 IDH1 검사 활용.", "IDH2 mutation": "AML: 표적치료 선택 및 분자 분류; 일부 교종의 분류.", "TP53 mutation": "AML·골수형성이상종양(MDS): 위험도 평가; 생식세포 병적 변이는 리-프라우메니증후군 관련.", "RUNX1 mutation": "AML·MDS: 분자 분류·예후 평가; 생식세포 변이는 가족성 혈소판질환 관련.", "ASXL1 mutation": "MDS·AML·만성골수단핵구백혈병(CMML)·골수섬유증: 분자 위험도 평가.", "TET2 mutation": "CMML·MDS·AML: 클론성 및 분자 분류 평가; CHIP에서도 검출 가능.", "DNMT3A mutation": "AML·MDS: 분자 특성 평가; 클론성 조혈(CHIP)에서도 검출 가능.", "SF3B1 mutation": "MDS(특히 SF3B1 변이형) 및 일부 골수증식종양: 분자 분류.", "SRSF2 mutation": "CMML·MDS·AML: 분자 분류 및 위험도 평가.", "U2AF1 mutation": "MDS·AML·골수섬유증: 분자 위험도 평가.", "EZH2 mutation": "MDS·AML·골수섬유증: 분자 위험도 평가; 일부 림프종의 표적치료 평가.", "KIT mutation": "전신비만세포증·핵심결합인자 AML: 분자 평가; 위장관기질종양(GIST)은 종양 조직 KIT 검사로 치료 선택.", "MYD88 L265P": "발덴스트롬 거대글로불린혈증·림프형질세포림프종: 감별 진단 보조; 일부 B세포 림프종에서도 검출.", "CSF3R mutation": "만성호중구백혈병(CNL): 분자 진단 보조.", "PML::RARA": "급성전골수구백혈병(APL): 진단 및 MRD 추적.", "RUNX1::RUNX1T1": "t(8;21) AML: 분자 진단 및 MRD 추적.", "CBFB::MYH11": "inv(16)/t(16;16) AML: 분자 진단 및 MRD 추적.", "KMT2A rearrangement": "AML·ALL: KMT2A 재배열형 백혈병 분류 및 치료 평가.", "IGH clonality": "B세포 림프종 등 B세포 림프증식질환: 클론성 평가(단독 확진 불가).", "TCR clonality": "T세포 림프종·T세포 림프증식질환: 클론성 평가(단독 확진 불가).", "Measurable residual disease MRD": "AML·ALL·다발골수종 등: 치료반응 및 재발 위험 평가(질환별 검사법 적용).", "BRCA1 germline": "유전성 유방암·난소암 증후군; 췌장암·전립선암 위험 평가 및 일부 표적치료 선택.", "BRCA2 germline": "유전성 유방암·난소암 증후군; 남성 유방암·전립선암·췌장암 위험 및 일부 표적치료 평가.", "MLH1 germline": "린치증후군: 유전성 대장암·자궁내막암 등 위험 평가.", "MSH2 germline": "린치증후군: 대장암·자궁내막암·요로상피암 등 위험 평가.", "MSH6 germline": "린치증후군: 대장암·자궁내막암 등 위험 평가.", "PMS2 germline": "린치증후군: 대장암·자궁내막암 등 위험 평가.", "APC germline": "가족성 선종성 용종증(FAP) 및 감쇠형 FAP: 유전성 대장암 위험 평가.", "RET germline": "다발내분비종양증 2형(MEN2)·유전성 갑상선수질암: 유전 진단 및 가족 검사.", "MEN1 germline": "다발내분비종양증 1형(MEN1): 부갑상선·뇌하수체·췌장/십이지장 신경내분비종양.", "VHL germline": "폰히펠-린다우병: 혈관모세포종·투명세포 신세포암·갈색세포종 등.", "SDHB germline": "유전성 갈색세포종·부신경절종: 전이 위험 평가 및 가족 검사.", "SDHD germline": "유전성 부신경절종·갈색세포종(특히 두경부 부신경절종): 유전 진단 및 가족 검사.", "LDLR germline": "가족성 고콜레스테롤혈증(FH): 유전 진단 및 가족 연쇄검사.", "GCK germline": "GCK-MODY: 경도의 지속적 공복 고혈당을 보이는 단일유전자 당뇨병 감별.", "HNF1A germline": "HNF1A-MODY: 단일유전자 당뇨병 감별 및 치료 선택."};
