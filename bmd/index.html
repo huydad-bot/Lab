@@ -236,7 +236,7 @@ details p,details li{font-size:.92rem}
   <ol>
     <li>제외 사유(골절·금속·퇴행 변화 등)를 지정한 요추를 먼저 제외.</li>
     <li>남은 요추 중 인접 요추와 T점수 차이가 기준(&gt;1.0 또는 ≥1.0)을 넘는 쌍이 있으면, 그 쌍에서 T점수가 <b>더 높은</b> 요추(골절·골극·퇴행 변화·석회화는 BMD를 올림)를 <b>제외 후보</b>로 삼음(쌍이 여럿이면 나머지 요추 중앙값에서 가장 먼 것). 차이 비교는 T점수끼리만 함.</li>
-    <li>후보는 <b>자동으로 제외</b>하고 판정을 계산. 영상에서 이상이 없으면 [유지]로 다시 포함. 제외된 요추가 가장 낮은 요추이면 경고 — 영상에서 구조적 이상이 확인될 때만 제외.</li>
+    <li>후보는 <b>자동으로 제외</b>하고 판정을 계산. 영상에서 이상이 없으면 제외 사유/상태에서 "확인 후 유지"로 다시 포함. 제외된 요추가 가장 낮은 요추이면 경고 — 영상에서 구조적 이상이 확인될 때만 제외.</li>
     <li>요추가 2개 남을 때까지 반복. 2개가 서로 기준 이상 차이 나면 더 제외하지 않고 경고.</li>
     <li>제외가 없으면 L1–L4 장비 합계값, 제외가 있으면 해당 조합의 장비값(예: L1–L3)을 우선 사용. 입력이 없으면 남은 요추 T/Z 평균을 자동 계산값(근사)으로 사용하고 판정문에 "(자동 계산)"으로 표시. 요추 조합이 바뀌면 이전 조합의 장비값은 삭제.</li>
     <li>개별 요추 없이 결과지 합계값만 입력하면 요추별 배제 검토는 하지 않음. 이때 제외 사유를 지정하면 해당 조합의 결과지 값을 입력해야 판정.</li>
@@ -319,11 +319,11 @@ function spineAnalysis(thr){
       for (const v of pickable) { const d = Math.abs(v.t - median(inc.filter(o=>o!==v).map(o=>o.t))); if (d>best){best=d;pick=v;} }
       const idx = inc.indexOf(pick);
       const nb = inc.filter((o,i)=>Math.abs(idx-i)===1).map(o=>`${o.k} ${f1(o.t)}`).join(', ');
-      // 자동 제외 — 판독자가 [유지]를 누르면 다시 포함
+      // 자동 제외 — 제외 사유에 "차이로 제외"로 표시, 판독자가 "확인 후 유지"로 바꾸면 다시 포함
       const lowest = pick.t <= Math.min(...inc.map(v=>v.t));
       excluded[pick.k] = `인접 요추와 T점수 차이 ${sym}1.0`;
-      if (pick.why!=='diff') { res.auto.push(pick.k); if (lowest) res.autoLow.push(pick.k); }
-      log.push(`${pick.k}(T ${f1(pick.t)}): 인접 요추(${nb})와 차이 ${sym} 1.0 → ${pick.why==='diff'?'제외':'<b>자동 제외</b>'}`);
+      res.auto.push(pick.k); if (lowest) res.autoLow.push(pick.k);
+      log.push(`${pick.k}(T ${f1(pick.t)}): 인접 요추(${nb})와 차이 ${sym} 1.0 → <b>자동 제외</b>`);
       inc = inc.filter(v => v!==pick);
     }
   }
@@ -389,6 +389,7 @@ function scaleHTML(v, m){
   <div class="ticks">${[lo,...(m==='t'?[-2.5,-1]:[-2]),0,hi].map(x=>`<span style="left:${pos(x)}%">${x===0?'0':(x>0?'+':'−')+Math.abs(x).toFixed(x===hi?0:1)}</span>`).join('')}</div>`;
 }
 
+let autoSet = new Set();   // 자동으로 "차이로 제외"를 채운 요추
 function render(commit = true){   // commit=false: 입력 도중 (값 확정 전)
   const simple = document.body.classList.contains('simple');   // 간단 모드: 골밀도 수치만으로 분류 (취약골절·위험인자 미반영)
   const sex = radio('sex'), age = num('age'), meno = radio('meno'), fx = simple ? 'none' : $('fx').value, thr = radio('thr');
@@ -396,6 +397,8 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const G = group(sex, age, meno);
   $('rfBox').classList.toggle('hide', !G || G.m!=='z');
   const notes=[], ins=[], hold=[], warns=[];
+  // 지난번 자동 표시는 지우고 매번 새로 판단 (값이 바뀌면 제외 요추도 바뀜)
+  autoSet.forEach(k => { if ($('x_'+k).value==='diff') $('x_'+k).value=''; });
   let sp = spineAnalysis(thr);
   // 요추 조합이 바뀌면 이전 조합의 장비 재계산값은 폐기
   const combo = sp && sp.nEx>0 && sp.inc.length>=2 ? sp.inc.map(v=>v.k).join('·') : '';
@@ -413,11 +416,15 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
     sp = spineAnalysis(thr);
   }
 
+  // 자동 제외 요추는 제외 사유 칸에 "차이로 제외"로 표시
+  autoSet = new Set(sp ? sp.auto : []);
+  autoSet.forEach(k => $('x_'+k).value='diff');
+
   // 요추 표 상태 표시
   ['L1','L2','L3','L4'].forEach(k=>{
     const ex = sp && sp.excluded[k], cand = sp && sp.candidate && sp.candidate.k===k, miss = sp && sp.missing.includes(k);
     $('row_'+k).classList.toggle('ex', !!ex); $('row_'+k).classList.toggle('cand', !!cand);
-    const html = ex ? (sp.auto.includes(k) ? `<span class="tag">자동 제외</span><span class="cb"><button type="button" class="mb" data-k="${k}" data-v="keep" title="영상에서 이상이 없으면 포함">유지</button></span>` : `<span class="tag">제외</span>`)
+    const html = ex ? (sp.auto.includes(k) ? `<span class="tag">자동 제외</span>` : `<span class="tag">제외</span>`)
       : cand ? `<span class="tag wn">제외 후보</span><span class="cb"><button type="button" class="mb" data-k="${k}" data-v="diff">제외</button><button type="button" class="mb" data-k="${k}" data-v="keep">유지</button></span>`
       : miss ? `<span class="tag wn">미입력</span>`
       : (sp && sp.inc.some(v=>v.k===k) ? `<span class="tag ok">평가</span>` : '');
@@ -431,7 +438,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (anyScore && num('age')==null && $('age').value.trim()==='' && (sex==='M' || !menoTouched)) hold.push(sex==='M' ? '나이를 입력하십시오.' : '나이를 입력하거나 폐경 전/후를 직접 선택하십시오.');
   if (sp && sp.holdMsg) hold.push(sp.holdMsg);
   if (sp && sp.missing.length) hold.push(`요추 ${sp.missing.join('·')} 값이 비어 있습니다. 값을 입력하거나 제외 사유를 선택하십시오.`);
-  if (sp && sp.auto.length) warns.push([sp.autoLow.length?'b':'w',`${sp.auto.join('·')}: 인접 요추와 T점수 차이 ${thr==='ge'?'≥':'>'} 1.0으로 자동 제외했습니다. 영상에서 이상이 없으면 [유지]를 누르십시오.${sp.autoLow.length?` ⚠ ${sp.autoLow.join('·')}는 가장 낮은 요추입니다 — 영상에서 구조적 이상이 확인될 때만 제외하십시오.`:''}`]);
+  if (sp && sp.auto.length) warns.push([sp.autoLow.length?'b':'w',`${sp.auto.join('·')}: 인접 요추와 T점수 차이 ${thr==='ge'?'≥':'>'} 1.0으로 자동 제외했습니다. 영상에서 이상이 없으면 제외 사유/상태에서 "확인 후 유지"를 선택하십시오.${sp.autoLow.length?` ⚠ ${sp.autoLow.join('·')}는 가장 낮은 요추입니다 — 영상에서 구조적 이상이 확인될 때만 제외하십시오.`:''}`]);
   if (comboMsg) warns.push(['w', comboMsg]);
   if (sp && sp.noT && !sp.missing.length) warns.push(['w',`${sp.inc.filter(v=>v.t==null).map(v=>v.k).join('·')} T점수가 없어 인접 요추 차이(T점수끼리 비교) 검토를 하지 않았습니다.`]);
   if (diffMsg) warns.push(['w', diffMsg]);
@@ -578,7 +585,7 @@ $('tb').addEventListener('click', ev => { const b = ev.target.closest('.mb'); if
 ['t_LCMB','z_LCMB'].forEach(id => $(id).addEventListener('input', () => { comboMsg=''; }));
 document.addEventListener('input', () => render(false)); document.addEventListener('change', () => render(true));
 
-$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; document.querySelector('input[name=thr][value=gt]').checked=true; menoTouched=false; lastCombo=null; comboMsg=''; diffMsg=''; render(); });
+$('resetBtn').addEventListener('click',()=>{ document.querySelectorAll('input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');}); document.querySelectorAll('select').forEach(e=>e.selectedIndex=0); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false); document.querySelector('input[name=sex][value=F]').checked=true; document.querySelector('input[name=meno][value=post]').checked=true; document.querySelector('input[name=thr][value=gt]').checked=true; menoTouched=false; autoSet.clear(); lastCombo=null; comboMsg=''; diffMsg=''; render(); });
 
 $('sampleBtn').addEventListener('click',()=>{
   $('resetBtn').click();
