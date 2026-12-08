@@ -102,7 +102,7 @@ input.age{width:4em;min-height:34px;padding:4px 8px}
       </select>
     </div>
     <p class="hint dt">취약골절: 선 높이 이하 낙상 등 저에너지 손상에 의한 골절. 대사성 골질환이 없는 경우에 한해 골밀도와 무관하게 골다공증으로 진단합니다.</p>
-    <div id="rfBox" class="hide dt" style="margin-top:10px">
+    <div id="rfBox" class="hide" style="margin-top:10px">
       <div class="lab" style="margin-bottom:4px">주요 위험인자 (Z점수 판정군)</div>
       <label class="chk"><input type="checkbox" id="rfGC"><span>글루코코티코이드 치료</span></label>
       <label class="chk"><input type="checkbox" id="rfHypo"><span>성선저하증 (무월경·조기난소부전 포함)</span></label>
@@ -394,7 +394,7 @@ function scaleHTML(v, m){
 
 let autoSet = new Set();   // 자동으로 "차이로 제외"를 채운 요추
 function render(commit = true){   // commit=false: 입력 도중 (값 확정 전)
-  const simple = document.body.classList.contains('simple');   // 간단 모드: 골밀도 수치만으로 분류 (취약골절·위험인자 미반영)
+  const simple = document.body.classList.contains('simple');   // 간단 모드: 골밀도 수치만으로 분류 (취약골절 미반영; Z점수 판정군의 위험인자는 반영)
   const sex = radio('sex'), age = num('age'), meno = radio('meno'), fx = simple ? 'none' : $('fx').value, thr = radio('thr');
   $('menoRow').classList.toggle('hide', sex!=='F'); $('menoHint').classList.toggle('hide', sex!=='F');
   const G = group(sex, age, meno);
@@ -489,7 +489,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
       else if (v<-1) { cat='pen'; title='골감소증'; desc='−2.5 < T점수 < −1.0'; }
       else { cat='norm'; title='정상'; desc='T점수 ≥ −1.0'; }
     } else {
-      const v = low.z, rf = !simple && ($('rfGC').checked||$('rfHypo').checked||$('rfOther').checked);
+      const v = low.z, rf = ($('rfGC').checked||$('rfHypo').checked||$('rfOther').checked);
       if (v<=-2.0 && (fx!=='none'||rf) && !G.ped) { cat='op'; title='골다공증 (ISCD 기준)'; desc = `Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':'주요 위험인자'}`; }
       else if (v<=-2.0) { cat='zlow'; title='연령 기대치 이하'; desc='Z점수 ≤ −2.0 (below the expected range for age) — 골밀도만으로 골다공증 진단하지 않음, 이차 원인 감별'; }
       else if (fx!=='none') { cat='pen'; title='연령 기대치 범위 내 (취약골절 동반)'; desc='Z점수 > −2.0이나 취약골절 동반 — 골밀도만으로 판단하지 말고 이차 원인·골격질환 평가 필요'; }
@@ -505,7 +505,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const altTxt = alt && alt.low ? `${m==='t'?'폐경 전이라면 (Z점수)':'폐경 후라면 (T점수)'}: ${alt.title} — ${alt.low.n} ${m==='t'?'Z':'T'} ${f1(alt.low[m==='t'?'z':'t'])}` : null;
   if (menoAmb) warns.push(['b',`${age}세 여성 — 폐경 여부를 나이(50세)로 추정했습니다. 폐경 전/후에 따라 판정 기준(T/Z)이 달라지므로 월경 상태를 확인해 직접 선택하십시오.${alt && alt.low && alt.cat!==cat ? ' <b>두 기준의 판정이 다릅니다.</b>' : ''}`]);
   // Z점수 판정군에서 이차 원인 체크 (상세 모드)
-  const rfList = (m==='z' && !simple) ? [['rfGC','스테로이드 약'],['rfHypo','성호르몬 부족'],['rfOther','뼈에 영향을 주는 질환·약물']].filter(([id])=>$(id).checked).map(([,n])=>n) : [];
+  const rfList = (m==='z') ? [['rfGC','스테로이드 약'],['rfHypo','성호르몬 부족'],['rfOther','뼈에 영향을 주는 질환·약물']].filter(([id])=>$(id).checked).map(([,n])=>n) : [];
   if (cat==='zok' && rfList.length) warns.push(['w',`Z점수는 연령 기대치 범위 내이나 이차 원인(${rfList.join('·')})이 있습니다 — 정상으로 해석하지 말고 원인 치료와 1~2년 뒤 골밀도 추적을 고려하십시오.`]);
   // 환자 설명용 문구 (Z점수 판정군)
   // −2.0 < Z < −1.5: 판정은 "범위 내" 유지, 이차 원인 검사 고려 안내 (ISCD 기준 아님)
