@@ -469,7 +469,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const usable = sites.filter(s=>s[key]!=null);
   const low = usable.reduce((a,s)=> a==null || s[key]<a[key] ? s : a, null);
   let cat, title, desc;
-  if (!low) { title = m==='t'?'T점수 필요':'Z점수 필요'; desc = `${G.who}은(는) ${m==='t'?'T':'Z'}점수로 판정합니다. 해당 점수를 입력하십시오.`; cat=null; }
+  if (!low) { title = m==='t'?'T점수 필요':'Z점수 필요'; desc = `${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다. 해당 점수를 입력하십시오.`; cat=null; }
   else if (m==='t') {
     const v = low.t;
     if (v<=-2.5) { cat = fx!=='none'?'sev':'op'; title = fx!=='none' ? '심한 골다공증' : '골다공증'; desc = fx!=='none' ? 'T점수 ≤ −2.5와 취약골절 동반 (severe/established osteoporosis)' : 'T점수 ≤ −2.5'; }
@@ -541,9 +541,10 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   ins.push(['',`추적검사 간격: ${allNorm?'정상 골밀도 → 2년':'1년 이상'} (스테로이드 3개월 이상·부갑상선항진증 약물치료 시 별도 기준)`]);
   $('ins').innerHTML = ins.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
 
+  if (m==='z' && !G.ped) { const ts = sites.filter(s=>s.t!=null).map(s=>s.t); if (ts.length && Math.min(...ts) <= -2.5) warns.push(['w',`${G.who}은 Z점수로 판정합니다 — T점수(최저 ${f1(Math.min(...ts))})는 판정에 사용하지 않습니다.`]); }
   if (low && low.k==='RAD') warns.push(['w','최저 부위가 요골 1/3입니다 — 지침상 진단에는 쓰지만 급여 기준(중심골)에는 포함되지 않습니다.']);
   if (sp && sp.keep.length) warns.push(['w',`${sp.keep.join('·')}: 인접 요추와 차이가 기준을 넘지만 판독자 확인으로 포함했습니다.`]);
-  if (!low) warns.unshift(['b',`${G.who}은(는) ${m==='t'?'T':'Z'}점수로 판정합니다 — ${m==='t'?'T':'Z'}점수를 입력하십시오.`]);
+  if (!low) warns.unshift(['b',`${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다 — ${m==='t'?'T':'Z'}점수를 입력하십시오.`]);
   $('cpBtn').disabled = !low;
   showWarn(warns);
   // EMR
