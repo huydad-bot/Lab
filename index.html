@@ -101,13 +101,14 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}#tbl th,#tbl td{padding:5px 4px}}
 
 #tree button.tc{display:block;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;font-weight:600;margin:3px 0} #tree button.tc:focus-visible{outline:2px solid #2563eb}
+.tg{font-size:11px;color:#8a6d00;margin-left:6px;font-weight:500}.th.on .tg{color:#ffe9a6}.tgh{font-size:12px;background:#fff4cc;color:#7a5a00;border-radius:4px;padding:1px 6px;margin-left:6px}
 </style>
 </head>
 <body>
 <header>
 <div class="hd-l">
 <h1>성인 진단검사의학 통합 참고범위 · 전문가형</h1>
-<p>혈액 · 소변 · 타액 · 기타 체액 | 관용단위(Conventional) ↔ SI 단위 | 성인 기준 (별도 표기 제외) | v2026-12-08 V13 · 참고범위 보강·항목 통합</p>
+<p>혈액 · 소변 · 타액 · 기타 체액 | 관용단위(Conventional) ↔ SI 단위 | 성인 기준 (별도 표기 제외) | v2026-12-08 V15 · 종양·유전 검사 관련 질환 표기</p>
 </div>
 <div id="converter">
 <div class="cv-title">⇄ 단위 변환기</div>
@@ -704,6 +705,87 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
   {c:'nut',sp:'u',ko:'선천대사이상 특수검사 — 소변',en:'Inborn errors of metabolism — urine specialty tests',cu:'',su:'',f:1,aliases:['선천대사이상','IEM','소변 대사이상','알캅톤뇨증','alkaptonuria','뮤코다당증','MPS','티로신혈증','tyrosinemia','크레아틴 결핍'],
    n:'<b>V13 묶음:</b> 소변 대사체 8개 항목을 하나로 합침. 결과는 크레아티닌 보정·연령별 기준으로 전문검사실이 판독.'});
 })();
+// V14: 종양 유전자·바이오마커 검사 — 관련 종양 표기
+(()=>{
+ const T={
+ 'EGFR tumor mutation':['폐암',[['관련 종양','TEXT','비소세포폐암(선암; 비흡연자·아시아인·여성에서 흔함). 교모세포종에서는 EGFR 증폭/EGFRvIII',0],
+  ['[판정] TKI 감수성 변이','TEXT','exon 19 결손, exon 21 L858R → EGFR-TKI 1차 치료 대상',0],
+  ['[판정] 내성·비전형 변이','TEXT','T790M(1·2세대 TKI 획득 내성), C797S(3세대 TKI 내성), exon 20 삽입(통상 TKI 저반응)',0],
+  ['[판정] 대장암 참고','TEXT','대장암의 항EGFR 항체 적응증은 EGFR 변이가 아니라 RAS·BRAF 야생형 여부로 결정',0]]],
+ 'ALK rearrangement':['폐암·림프종',[['관련 종양','TEXT','비소세포폐암(약 3–5%, 젊은 비흡연 선암), 역형성 대세포림프종(ALCL), 염증성 근섬유모세포종(IMT); 신경모세포종은 ALK 점변이',0],
+  ['[판정] ALK 융합(EML4-ALK 등) 양성','TEXT','ALK-TKI 대상. IHC(D5F3)·FISH·NGS로 확인',0]]],
+ 'ROS1 rearrangement':['폐암',[['관련 종양','TEXT','비소세포폐암(약 1–2%, 비흡연 선암), 염증성 근섬유모세포종, 일부 소아 교종',0],
+  ['[판정] ROS1 융합 양성','TEXT','ROS1-TKI 대상. FISH 또는 NGS 확인',0]]],
+ 'BRAF tumor mutation':['갑상선·흑색종·대장',[['관련 종양','TEXT','갑상선 유두암(V600E; 한국인 PTC에서 매우 흔함)·역형성 갑상선암, 흑색종(약 40–50%), 대장암(약 10%), 비소세포폐암(1–2%), 털세포백혈병(V600E 거의 전례), 랑게르한스세포조직구증, 유두형 두개인두종, 저등급 교종',0],
+  ['[판정] 갑상선','TEXT','V600E: 세침흡인 미결정 결절에서 악성 시사(특이도 높음). 역형성 갑상선암에서는 BRAF+MEK 억제제 대상',0],
+  ['[판정] 흑색종·폐암','TEXT','V600E/K → BRAF+MEK 억제제 병용 대상',0],
+  ['[판정] 대장암','TEXT','V600E는 예후 불량; MLH1 소실 dMMR 종양에서 검출되면 산발성(린치증후군 가능성 낮음)',0]]],
+ 'KRAS tumor mutation':['췌장·대장·폐',[['관련 종양','TEXT','췌장암(약 90%), 대장암(약 40%), 비소세포폐암(약 25–30%, 흡연자), 담도암·위암 일부',0],
+  ['[판정] 대장암','TEXT','KRAS(exon 2·3·4) 변이 → 항EGFR 항체(cetuximab·panitumumab) 무효',0],
+  ['[판정] G12C 변이','TEXT','비소세포폐암·대장암에서 KRAS G12C 억제제 대상',0]]],
+ 'NRAS tumor mutation':['흑색종·대장·갑상선',[['관련 종양','TEXT','흑색종(약 15–20%), 대장암(약 3–5%), 갑상선 여포성 종양·여포변이 유두암(RAS 유사 종양), 골수성 종양 일부',0],
+  ['[판정] 대장암','TEXT','확장 RAS 검사에 포함; 변이 시 항EGFR 항체 무효',0],
+  ['[판정] 갑상선','TEXT','세침흡인 미결정 결절의 RAS 변이는 여포성 종양(양성 선종 포함) 시사, 단독으로 악성 확정 아님',0]]],
+ 'RET fusion':['폐·갑상선',[['관련 종양','TEXT','비소세포폐암(1–2%, KIF5B-RET), 갑상선 유두암(RET/PTC; 방사선 노출·소아에서 흔함)',0],
+  ['[판정] RET 융합 양성','TEXT','선택적 RET 억제제(selpercatinib, pralsetinib) 대상',0],
+  ['[판정] 갑상선 수질암 참고','TEXT','수질암은 융합이 아니라 RET 점변이: 산발성 약 50%가 체세포 M918T 등; 생식세포 변이는 MEN2 → 유전학 RET 항목 참조',0]]],
+ 'MET exon 14 skipping':['폐암',[['관련 종양','TEXT','비소세포폐암(약 3–4%; 고령, 폐 육종양암종에서 빈도 높음)',0],
+  ['[판정] MET exon 14 건너뜀 변이','TEXT','MET-TKI 대상. RNA 기반 NGS가 검출에 유리',0],
+  ['[판정] MET 증폭','TEXT','EGFR-TKI 획득 내성 기전, 위암 일부',0]]],
+ 'NTRK fusion':['종양 무관(희귀)',[['관련 종양','TEXT','대부분 고형암에서 <1%; 고빈도: 영아형 섬유육종, 분비성 유방암, 침샘 분비암종; 갑상선 유두암(소아·방사선 관련), MSI-H 대장암 일부',0],
+  ['[판정] NTRK1/2/3 융합 양성','TEXT','종양 종류와 무관한(tumor-agnostic) TRK 억제제 대상. pan-TRK IHC 선별 후 NGS 확인',0]]],
+ 'HER2 IHC ISH':['유방·위',[['관련 종양','TEXT','유방암(약 15–20% 양성), 위·위식도접합부암, 대장암(RAS 야생형 일부), 담도암, 자궁장액성암; 비소세포폐암은 주로 HER2 변이(2–3%)',0],
+  ['[판정] HER2 양성 (유방)','TEXT','IHC 3+ 또는 IHC 2+이면서 ISH 증폭 → 항HER2 치료 대상',0],
+  ['[판정] HER2-low (유방)','TEXT','IHC 1+ 또는 2+/ISH 음성 → HER2 항체-약물접합체 적응증 평가',0],
+  ['[판정] 위암','TEXT','위암 전용 IHC 판정기준 적용(유방암 기준과 다름)',0]]],
+ 'PD-L1 IHC':['폐·위·두경부 등',[['관련 종양','TEXT','비소세포폐암, 위·식도암, 두경부편평세포암, 자궁경부암, 삼중음성유방암, 요로상피암 등',0],
+  ['[판정] 비소세포폐암','TEXT','TPS ≥50%: 면역관문억제제 단독 1차 치료 고려(22C3 기준); 1–49%: 병용요법 중심',0],
+  ['[판정] 기타 암종','TEXT','CPS(위·식도·두경부·자궁경부·TNBC) 또는 TC/IC 기준; 항체 클론(22C3, SP263, SP142, 28-8)과 약제별 기준이 다름',0]]],
+ 'MSI tumor':['대장·자궁내막',[['관련 종양','TEXT','대장암(약 15%), 자궁내막암(약 25–30%), 위암, 소장암, 요로상피암(상부), 기타 린치증후군 관련암',0],
+  ['[판정] MSI-H','TEXT','린치증후군 선별(생식세포 검사로 확인) + 면역관문억제제 반응 예측(종양 무관 적응증). 대장암 2–3기에서는 예후 양호·5-FU 단독 보조요법 효과 낮음',0]]],
+ 'MMR IHC':['대장·자궁내막',[['관련 종양','TEXT','대장암, 자궁내막암 등 린치증후군 관련암(MSI 검사와 상호 보완)',0],
+  ['[판정] MLH1/PMS2 동시 소실','TEXT','BRAF V600E 또는 MLH1 프로모터 메틸화 확인 → 양성이면 산발성 가능성 높음',0],
+  ['[판정] MSH2/MSH6 소실, 단독 MSH6·PMS2 소실','TEXT','린치증후군 가능성 높음 → 유전상담·생식세포 검사',0]]],
+ 'Tumor mutational burden':['종양 무관',[['관련 종양','TEXT','흑색종·흡연 관련 폐암·방광암·피부편평세포암에서 높음; dMMR/POLE 변이 종양',0],
+  ['[판정] TMB-high','TEXT','≥10 mut/Mb (FoundationOne CDx 기준) → 면역관문억제제 종양 무관 적응증 평가; 패널·계산법마다 값이 다름',0]]],
+ 'PIK3CA mutation':['유방',[['관련 종양','TEXT','HR 양성/HER2 음성 유방암(약 35–40%), 자궁내막암, 대장암, 두경부암, 자궁경부암; 체세포 모자이크 PIK3CA 관련 과성장 스펙트럼(PROS)',0],
+  ['[판정] HR+/HER2− 진행성 유방암','TEXT','PI3K·AKT 경로 억제제 대상(조직 또는 ctDNA). PI3K 억제제는 고혈당 부작용 빈번 → 치료 전 HbA1c·공복혈당 확인',0]]],
+ 'ESR1 mutation':['유방',[['관련 종양','TEXT','HR 양성 전이성 유방암 — 주로 아로마타제 억제제 치료 중 획득(내분비 저항성)',0],
+  ['[판정] ESR1 변이 검출','TEXT','경구 SERD 등 차세대 내분비 치료 대상 평가. 치료 경과 중 획득되므로 ctDNA(액체생검) 반복 검사가 유용',0]]]};
+ for(const [en,[tag,rows]] of Object.entries(T)){const h=H.find(x=>x.en===en);if(!h)throw Error('V14: missing '+en);
+  h.tag=tag; h.r=rows;
+  h.n='종양 조직 또는 검증된 액체생검(ctDNA). 표적치료 적응증은 암종·약제·국가별 허가 사항과 검사법(동반진단)에 따라 다르므로 최신 NCCN·ESMO 및 국내 허가 기준 확인. <b>V14:</b> 관련 종양·주요 변이 표기 추가(교육용 요약, 개별 원문 대조 전).';}
+})();
+// V15: 종양표지자·유전학 검사 — 관련 암/질환/약물 태그 및 유전성 종양 증후군 관련 종양
+(()=>{
+ const TAG={'AFP':'간암·생식세포종','CEA':'대장·수질암 등','CA19-9':'췌장·담도','CA125':'난소','CA15-3':'유방','PSA':'전립선','Free PSA ratio':'전립선',
+  'NSE':'소세포폐암·NET','CYFRA21-1':'비소세포폐암',
+  'HFE genotyping':'혈색소침착증','UGT1A1 genotype':'길버트·이리노테칸','TPMT genotype':'약물: 티오퓨린','NUDT15 genotype':'약물: 티오퓨린',
+  'DPYD genotype':'약물: 5-FU·카페시타빈','CYP2C19 genotype':'약물: 클로피도그렐 등','CYP2D6 genotype':'약물: 타목시펜·코데인 등',
+  'HLA-B*57:01':'약물: 아바카비르','HLA-B*58:01':'약물: 알로푸리놀','HLA-B*15:02':'약물: 카르바마제핀',
+  'FLT3 ITD TKD':'AML','NPM1 mutation':'AML','CEBPA mutation':'AML','IDH1 mutation':'AML·교종·담관암','IDH2 mutation':'AML·교종',
+  'TP53 mutation':'AML·MDS·CLL·고형암','RUNX1 mutation':'AML·MDS','ASXL1 mutation':'MDS·CMML·CHIP','TET2 mutation':'CMML·MDS·CHIP',
+  'DNMT3A mutation':'AML·CHIP','SF3B1 mutation':'MDS','SRSF2 mutation':'CMML·MDS','U2AF1 mutation':'MDS','EZH2 mutation':'MDS·림프종',
+  'KIT mutation':'비만세포증·GIST·AML','MYD88 L265P':'발덴스트룀','CSF3R mutation':'만성호중구백혈병','PML::RARA':'APL',
+  'RUNX1::RUNX1T1':'AML','CBFB::MYH11':'AML','KMT2A rearrangement':'급성백혈병','IGH clonality':'B세포 림프종','TCR clonality':'T세포 림프종',
+  'Measurable residual disease MRD':'백혈병·골수종',
+  'BRCA1 germline':'유방·난소·췌장·전립선','BRCA2 germline':'유방·난소·췌장·전립선','MLH1 germline':'대장·자궁내막','MSH2 germline':'대장·자궁내막',
+  'MSH6 germline':'대장·자궁내막','PMS2 germline':'대장·자궁내막','APC germline':'대장·갑상선','RET germline':'수질암·갈색세포종',
+  'MEN1 germline':'부갑상선·췌장NET·뇌하수체','VHL germline':'갈색세포종·신장암','SDHB germline':'부신경절종·갈색세포종','SDHD germline':'두경부 부신경절종',
+  'LDLR germline':'가족성 고콜레스테롤혈증','GCK germline':'MODY2','HNF1A germline':'MODY3'};
+ const LYNCH='대장암, 자궁내막암(여성에서 대장암과 비슷하거나 더 높음), 난소·위·소장·상부요로상피·담도·췌장암, 교모세포종; 피지선 종양(Muir-Torre)';
+ const ROW={'BRCA1 germline':'유방암(삼중음성 비율 높음), 난소·난관·복막암, 췌장암, 전립선암',
+  'BRCA2 germline':'유방암(남성 유방암 포함), 난소암, 췌장암, 전립선암(공격적 경과), 흑색종',
+  'MLH1 germline':LYNCH,'MSH2 germline':LYNCH+'; MSH2·EPCAM은 상부요로상피암 위험 특히 높음','MSH6 germline':LYNCH+'; 자궁내막암 비중 높고 발병 연령 늦음','PMS2 germline':LYNCH+'; 침투도 가장 낮음',
+  'APC germline':'대장암(FAP: 치료 안 하면 거의 100%), 십이지장·팽대부암, 갑상선암(체모양-오디모양 변이 유두암), 간모세포종, 데스모이드 종양',
+  'RET germline':'MEN2A: 갑상선 수질암·갈색세포종·원발성 부갑상선기능항진증 / MEN2B: 수질암(조기·공격적)·갈색세포종·점막신경종 / 가족성 수질암. 코돈별 ATA 위험도에 따라 예방적 갑상선절제 시기 결정',
+  'MEN1 germline':'원발성 부갑상선기능항진증(다선 증식, 가장 흔함), 췌장·십이지장 신경내분비종양(가스트린종·인슐린종·비기능성), 뇌하수체 선종(프로락틴종 흔함), 부신피질 종양, 흉선·기관지 카르시노이드',
+  'VHL germline':'갈색세포종(노르에피네프린 분비형, 양측성 흔함)·부신경절종, 투명세포 신장암, 중추신경·망막 혈관모세포종, 췌장 신경내분비종양·낭종, 내림프낭 종양',
+  'SDHB germline':'복부·흉부 부신경절종, 갈색세포종; 전이(악성) 위험 높음; 신장암, GIST(SDH 결핍형), 뇌하수체 선종(드묾)',
+  'SDHD germline':'두경부 부신경절종(다발성 흔함), 갈색세포종; 부계 유전 시에만 발현(모계 각인)'};
+ for(const [en,tag] of Object.entries(TAG)){const h=H.find(x=>x.en===en);if(!h)throw Error('V15: missing '+en);h.tag=tag;
+  if(ROW[en]){h.r=h.r.filter(r=>r[0]!=='관련 종양');h.r.unshift(['관련 종양','TEXT',ROW[en],0]);}}
+})();
 // V10: concise indications for all molecular/pharmacogenetic tests
 const GEN_INDICATIONS={"HFE genotyping": "유전성 혈색소침착증(HFE 관련 철과부하) 진단 평가.", "UGT1A1 genotype": "길버트증후군·크리글러-나자르증후군 감별; 대장암 등에서 이리노테칸 독성 위험 평가.", "TPMT genotype": "염증성 장질환·자가면역질환·급성림프모구백혈병(ALL): 아자티오프린·6-MP 골수독성 위험 평가.", "NUDT15 genotype": "염증성 장질환·자가면역질환·ALL: 티오푸린 관련 골수억제 위험 평가.", "DPYD genotype": "대장암·위암·유방암 등: 5-FU·카페시타빈 중증 독성 위험 평가; DPD 결핍.", "CYP2C19 genotype": "관상동맥질환(PCI/ACS)·일부 뇌졸중 환자의 클로피도그렐 반응 평가; 일부 항우울제·PPI 약물반응 평가.", "CYP2D6 genotype": "우울증 등 정신질환의 일부 항우울제·항정신병약, 유방암 타목시펜 및 코데인·트라마돌 약물반응 평가(약물별 근거 차이).", "HLA-B*57:01": "HIV 감염: 아바카비르 투여 전 과민반응 위험 평가.", "HLA-B*58:01": "통풍: 알로푸리놀 투여 전 중증 피부 이상반응 위험 평가.", "HLA-B*15:02": "뇌전증·삼차신경통 등: 카르바마제핀·옥스카르바제핀 관련 SJS/TEN 위험 평가.", "FLT3 ITD TKD": "급성골수성백혈병(AML): 예후 분류 및 FLT3 억제제 치료 선택.", "NPM1 mutation": "AML: 분자 진단·예후 분류 및 잔존질환(MRD) 추적.", "CEBPA mutation": "AML: 분자 분류 및 예후 평가(특히 bZIP in-frame 변이).", "IDH1 mutation": "AML: 표적치료 선택; 담관암·교종에서도 종양별 IDH1 검사 활용.", "IDH2 mutation": "AML: 표적치료 선택 및 분자 분류; 일부 교종의 분류.", "TP53 mutation": "AML·골수형성이상종양(MDS): 위험도 평가; 생식세포 병적 변이는 리-프라우메니증후군 관련.", "RUNX1 mutation": "AML·MDS: 분자 분류·예후 평가; 생식세포 변이는 가족성 혈소판질환 관련.", "ASXL1 mutation": "MDS·AML·만성골수단핵구백혈병(CMML)·골수섬유증: 분자 위험도 평가.", "TET2 mutation": "CMML·MDS·AML: 클론성 및 분자 분류 평가; CHIP에서도 검출 가능.", "DNMT3A mutation": "AML·MDS: 분자 특성 평가; 클론성 조혈(CHIP)에서도 검출 가능.", "SF3B1 mutation": "MDS(특히 SF3B1 변이형) 및 일부 골수증식종양: 분자 분류.", "SRSF2 mutation": "CMML·MDS·AML: 분자 분류 및 위험도 평가.", "U2AF1 mutation": "MDS·AML·골수섬유증: 분자 위험도 평가.", "EZH2 mutation": "MDS·AML·골수섬유증: 분자 위험도 평가; 일부 림프종의 표적치료 평가.", "KIT mutation": "전신비만세포증·핵심결합인자 AML: 분자 평가; 위장관기질종양(GIST)은 종양 조직 KIT 검사로 치료 선택.", "MYD88 L265P": "발덴스트롬 거대글로불린혈증·림프형질세포림프종: 감별 진단 보조; 일부 B세포 림프종에서도 검출.", "CSF3R mutation": "만성호중구백혈병(CNL): 분자 진단 보조.", "PML::RARA": "급성전골수구백혈병(APL): 진단 및 MRD 추적.", "RUNX1::RUNX1T1": "t(8;21) AML: 분자 진단 및 MRD 추적.", "CBFB::MYH11": "inv(16)/t(16;16) AML: 분자 진단 및 MRD 추적.", "KMT2A rearrangement": "AML·ALL: KMT2A 재배열형 백혈병 분류 및 치료 평가.", "IGH clonality": "B세포 림프종 등 B세포 림프증식질환: 클론성 평가(단독 확진 불가).", "TCR clonality": "T세포 림프종·T세포 림프증식질환: 클론성 평가(단독 확진 불가).", "Measurable residual disease MRD": "AML·ALL·다발골수종 등: 치료반응 및 재발 위험 평가(질환별 검사법 적용).", "BRCA1 germline": "유전성 유방암·난소암 증후군; 췌장암·전립선암 위험 평가 및 일부 표적치료 선택.", "BRCA2 germline": "유전성 유방암·난소암 증후군; 남성 유방암·전립선암·췌장암 위험 및 일부 표적치료 평가.", "MLH1 germline": "린치증후군: 유전성 대장암·자궁내막암 등 위험 평가.", "MSH2 germline": "린치증후군: 대장암·자궁내막암·요로상피암 등 위험 평가.", "MSH6 germline": "린치증후군: 대장암·자궁내막암 등 위험 평가.", "PMS2 germline": "린치증후군: 대장암·자궁내막암 등 위험 평가.", "APC germline": "가족성 선종성 용종증(FAP) 및 감쇠형 FAP: 유전성 대장암 위험 평가.", "RET germline": "다발내분비종양증 2형(MEN2)·유전성 갑상선수질암: 유전 진단 및 가족 검사.", "MEN1 germline": "다발내분비종양증 1형(MEN1): 부갑상선·뇌하수체·췌장/십이지장 신경내분비종양.", "VHL germline": "폰히펠-린다우병: 혈관모세포종·투명세포 신세포암·갈색세포종 등.", "SDHB germline": "유전성 갈색세포종·부신경절종: 전이 위험 평가 및 가족 검사.", "SDHD germline": "유전성 부신경절종·갈색세포종(특히 두경부 부신경절종): 유전 진단 및 가족 검사.", "LDLR germline": "가족성 고콜레스테롤혈증(FH): 유전 진단 및 가족 연쇄검사.", "GCK germline": "GCK-MODY: 경도의 지속적 공복 고혈당을 보이는 단일유전자 당뇨병 감별.", "HNF1A germline": "HNF1A-MODY: 단일유전자 당뇨병 감별 및 치료 선택."};
 for(const h of H.filter(h=>h.c==="gen")){if(!GEN_INDICATIONS[h.en])throw Error("Missing genetic indication: "+h.en);h.n="<b>검사 대상 질환·목적:</b> "+escComment(GEN_INDICATIONS[h.en])+"<br>"+h.n;}
@@ -738,7 +820,7 @@ const searchKeys=h=>{
 const SEARCH_KEYS=H.map(searchKeys);
 // 단어 시작 위치별 정규화 접미사 (예: "Urinary free cortisol" → urinaryfreecortisol, freecortisol, cortisol)
 const wordSuffixes=raw=>{const w=String(raw).normalize('NFKC').split(/[\s\-–—\/(),·:;]+/).filter(Boolean);return w.map((_,i)=>norm(w.slice(i).join('')));};
-const SEARCH_WORDS=H.map(h=>[...new Set([h.ko,h.en,...(h.aliases||[])].flatMap(wordSuffixes))]);
+const SEARCH_WORDS=H.map(h=>[...new Set([h.ko,h.en,h.tag||'',...(h.aliases||[])].flatMap(wordSuffixes))]);
 const hasHangul=s=>/[가-힣]/.test(s);
 const DISEASE_CONCEPTS = [["빈혈", "anemia", "anaemia"], ["철결핍", "iron deficiency", "iron deficiency anemia", "IDA"], ["무과립구증", "agranulocytosis"], ["호중구감소증", "neutropenia"], ["백혈구감소증", "leukopenia", "leucopenia"], ["백혈구증가증", "leukocytosis"], ["혈소판감소증", "thrombocytopenia"], ["혈소판증가증", "thrombocytosis"], ["진성적혈구증가증", "polycythemia vera", "PV", "진성다혈구증"], ["적혈구증가증", "erythrocytosis", "polycythemia"], ["혈우병", "hemophilia", "haemophilia"], ["철과부하", "iron overload"], ["혈색소침착증", "hemochromatosis", "haemochromatosis"], ["당뇨병", "diabetes mellitus", "diabetes"], ["저혈당", "hypoglycemia", "hypoglycaemia"], ["당뇨병성 케톤산증", "diabetic ketoacidosis", "DKA"], ["고삼투압", "hyperosmolar hyperglycemic state", "HHS"], ["갑상선기능저하증", "hypothyroidism"], ["갑상선기능항진증", "hyperthyroidism"], ["그레이브스병", "Graves disease", "Graves"], ["하시모토", "Hashimoto thyroiditis", "Hashimoto"], ["쿠싱", "Cushing syndrome", "Cushing disease"], ["부신기능저하증", "adrenal insufficiency"], ["애디슨병", "Addison disease", "Addison"], ["원발성 알도스테론증", "primary aldosteronism", "primary hyperaldosteronism"], ["갈색세포종", "pheochromocytoma", "phaeochromocytoma"], ["말단비대증", "acromegaly"], ["고프로락틴혈증", "hyperprolactinemia"], ["부갑상선기능항진증", "hyperparathyroidism"], ["부갑상선기능저하증", "hypoparathyroidism"], ["골다공증", "osteoporosis"], ["골연화증", "osteomalacia"], ["저나트륨혈증", "hyponatremia"], ["고나트륨혈증", "hypernatremia"], ["저칼륨혈증", "hypokalemia"], ["고칼륨혈증", "hyperkalemia"], ["저칼슘혈증", "hypocalcemia"], ["고칼슘혈증", "hypercalcemia"], ["저인산혈증", "hypophosphatemia"], ["고인산혈증", "hyperphosphatemia"], ["저마그네슘혈증", "hypomagnesemia"], ["급성 신손상", "급성신손상", "acute kidney injury", "AKI"], ["만성콩팥병", "만성 신장병", "chronic kidney disease", "CKD"], ["신증후군", "nephrotic syndrome"], ["혈뇨", "hematuria"], ["단백뇨", "proteinuria"], ["알부민뇨", "albuminuria"], ["통풍", "gout"], ["윌슨병", "Wilson disease"], ["췌장염", "pancreatitis"], ["췌장 외분비부전", "exocrine pancreatic insufficiency", "EPI"], ["간염", "hepatitis"], ["간경변", "cirrhosis"], ["자가면역간염", "autoimmune hepatitis", "AIH"], ["원발담즙성담관염", "원발성 담즙성 담관염", "primary biliary cholangitis", "PBC"], ["셀리악병", "celiac disease", "coeliac disease"], ["심부전", "heart failure"], ["심근경색", "myocardial infarction", "MI"], ["심근손상", "myocardial injury"], ["이상지질혈증", "dyslipidemia", "dyslipidaemia"], ["고콜레스테롤혈증", "hypercholesterolemia"], ["고중성지방혈증", "hypertriglyceridemia"], ["횡문근융해증", "rhabdomyolysis"], ["패혈증", "sepsis"], ["전신홍반루푸스", "systemic lupus erythematosus", "SLE", "루푸스"], ["류마티스관절염", "류마티스 관절염", "rheumatoid arthritis", "RA"], ["쇼그렌", "Sjogren syndrome", "Sjögren disease"], ["전신경화증", "systemic sclerosis", "scleroderma"], ["중증근무력증", "myasthenia gravis"], ["다발골수종", "multiple myeloma"], ["급성골수성백혈병", "급성 골수성 백혈병", "acute myeloid leukemia", "AML"], ["급성림프모구백혈병", "acute lymphoblastic leukemia", "ALL"], ["만성골수성백혈병", "chronic myeloid leukemia", "CML"], ["급성전골수구백혈병", "acute promyelocytic leukemia", "APL"], ["골수형성이상", "myelodysplastic syndrome", "MDS"], ["본태혈소판증가증", "essential thrombocythemia", "ET"], ["골수섬유증", "myelofibrosis"], ["림프종", "lymphoma"], ["유방암", "breast cancer"], ["난소암", "ovarian cancer"], ["전립선암", "prostate cancer"], ["췌장암", "pancreatic cancer"], ["대장암", "colorectal cancer", "colon cancer"], ["갑상선암", "thyroid cancer"], ["폐암", "lung cancer"], ["린치증후군", "Lynch syndrome"], ["길버트증후군", "Gilbert syndrome"], ["파브리병", "Fabry disease", "Fabry"], ["고셔병", "Gaucher disease", "Gaucher"], ["단풍당뇨증", "maple syrup urine disease", "MSUD"], ["다발내분비종양증", "multiple endocrine neoplasia", "MEN"], ["가족성 고콜레스테롤혈증", "familial hypercholesterolemia", "FH"], ["염증성 장질환", "inflammatory bowel disease", "IBD"], ["뇌전증", "epilepsy"], ["우울증", "depression"], ["혈전성 혈소판감소성 자반증", "thrombotic thrombocytopenic purpura", "TTP"], ["파종혈관내응고", "disseminated intravascular coagulation", "DIC"], ["혈구탐식", "hemophagocytic lymphohistiocytosis", "HLH"]];
 // V12: 내분비 핵심 질환 동의어·관련 검사 보강
@@ -748,7 +830,8 @@ addTerms('쿠싱','Cushing','쿠싱증후군','쿠싱병','고코르티솔혈증
 addTerms('갈색세포종','pheo','PPGL','부신경절종','paraganglioma');
 addTerms('부신기능저하증','Addison','애디슨','부신부전','adrenal insufficiency');
 addTerms('갑상선기능항진증','갑상선중독증','thyrotoxicosis','그레이브스','Graves');
-const CONCEPT_TESTS={'갑상선기능항진증':['TSH (thyrotropin)','Free T4','Free T3','Total T3','TRAb','TSI'],
+addTerms('갑상선암','갑상선 유두암','유두암','갑상선 수질암','수질암','역형성 갑상선암','여포암','PTC','MTC');
+const CONCEPT_TESTS={'갑상선암':['Thyroglobulin (Tg)','Anti-Tg','FNA washout Tg (림프절)','Calcitonin','FNA washout calcitonin','CEA','BRAF tumor mutation','NRAS tumor mutation','RET fusion','NTRK fusion'],'갑상선기능항진증':['TSH (thyrotropin)','Free T4','Free T3','Total T3','TRAb','TSI'],
  '갑상선기능저하증':['TSH (thyrotropin)','Free T4','Anti-TPO','Anti-Tg'],
  '원발성 알도스테론증':['Aldosterone','Plasma renin activity (PRA)','Direct renin concentration (DRC)','Urinary aldosterone','Potassium K'],
  '쿠싱':['Cortisol','Late-night salivary cortisol','Urinary free cortisol (UFC)','ACTH (corticotropin)','DHEA-S','Dexamethasone level'],
@@ -756,7 +839,7 @@ const CONCEPT_TESTS={'갑상선기능항진증':['TSH (thyrotropin)','Free T4','
  '부신기능저하증':['ACTH (corticotropin)','Cortisol','21-hydroxylase antibody','Adrenal cortex antibody','DHEA-S','Plasma renin activity (PRA)','Sodium Na','Inborn errors of metabolism — blood specialty tests']};
 const diseaseNorm=s=>norm(String(s)).replace(/['’]/g,'');
 const plain=s=>String(s||'').replace(/<[^>]*>/g,' ');
-const diseaseText=H.map(h=>[...h.r.filter(r=>kind(r)!=='ref').flatMap(r=>[r[0],r[1]==='TEXT'?r[2]:'']),plain(h.n)].join(' '));
+const diseaseText=H.map(h=>[h.tag||'',...h.r.filter(r=>kind(r)!=='ref'||r[0]==='관련 종양').flatMap(r=>[r[0],r[1]==='TEXT'?r[2]:'']),plain(h.n)].join(' '));
 // 짧은 영문 약어는 대문자 독립 단어로만 일치(단위 mg, mL 등 오검출 방지). '갑상선…'은 '부갑상선…' 안의 일치를 제외.
 function diseaseHas(text,term){const t=String(term);
  if(/^[a-z0-9]{1,5}$/i.test(t)){return new RegExp('(?:^|[^A-Za-z0-9])'+t.toUpperCase()+'(?=$|[^A-Za-z0-9])').test(text);}
@@ -801,7 +884,7 @@ function draw(){const s=norm(q.value);const plan=searchPlan(q.value);const filt=
   const opened=!!s||expanded.has(c);
   th+=`<button type="button" class="tc ${CA===c&&SEL<0?'on':''}" aria-expanded="${opened}" onclick="toggleCat('${c}')">${opened?'▾':'▸'} ${CATS[c]} <span>${g.length}</span></button>`;
   if(!opened)return;
-  g.forEach(v=>{th+=`<div class="th ${SEL===v.i?'on':''}" onclick="pick('${c}',${v.i})" title="${esc(v.h.en)}">${v.h.ko}<i class="dot ${SPEC[v.h.sp][1]}"></i></div>`;});});
+  g.forEach(v=>{th+=`<div class="th ${SEL===v.i?'on':''}" onclick="pick('${c}',${v.i})" title="${esc(v.h.en)}">${v.h.ko}${v.h.tag?`<small class="tg">${v.h.tag}</small>`:''}<i class="dot ${SPEC[v.h.sp][1]}"></i></div>`;});});
  tree.innerHTML=V.length?th:'<div class="note" style="padding:8px">검색 결과 없음</div>';
  document.getElementById('cnt').textContent=V.length+(filt?'':' · '+plan.mode);
  /* 2) 우측: 선택 범위의 값 표 */
@@ -810,7 +893,7 @@ function draw(){const s=norm(q.value);const plan=searchPlan(q.value);const filt=
  let html='',lastCat='';
  R.forEach(({h,rows})=>{
   if(h.c!==lastCat){html+=`<tr><td colspan="3" style="background:#14365e;color:#fff;font-weight:600">${CATS[h.c]}</td></tr>`;lastCat=h.c;}
-  html+=`<tr class="hrow"><td colspan="3">${h.ko} <span class="en">${h.en}</span><span class="badge ${SPEC[h.sp][1]}">${SPEC[h.sp][0]}</span></td></tr>`;
+  html+=`<tr class="hrow"><td colspan="3">${h.ko} <span class="en">${h.en}</span>${h.tag?`<span class="tgh">${h.tag}</span>`:''}<span class="badge ${SPEC[h.sp][1]}">${SPEC[h.sp][0]}</span></td></tr>`;
   rows.forEach((r,i)=>{const d=isDec(r);const lab='<span class="tag '+(d?'tag-d':'tag-r')+'">'+({ref:'참고',dec:'판정',target:'목표',special:'기관별'}[kind(r)])+'</span>'+esc(r[0].replace(/^\[(판정|목표|비표준)\] /,''));
    const src=r[5];const evidence=src?`<a class="src" href="${esc(src[1])}" target="_blank" rel="noopener noreferrer">원문 대조: ${esc(src[0])}</a>`:(d?'<span class="unverified">개별 원문 재대조 미완료</span>':'');
    html+=`<tr class="${d?'dec':''}"><td>${lab}${evidence}</td>${r[1]==='TEXT'?`<td colspan="2" class="criterion-text">${esc(String(r[2]))}</td>`:`<td class="num">${esc(rng(r,h,'c'))}</td><td class="num">${esc(rng(r,h,'s'))}</td>`}</tr>`;});
