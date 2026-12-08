@@ -504,9 +504,18 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const alt = menoAmb ? classify(m==='t'?'z':'t') : null;
   const altTxt = alt && alt.low ? `${m==='t'?'폐경 전이라면 (Z점수)':'폐경 후라면 (T점수)'}: ${alt.title} — ${alt.low.n} ${m==='t'?'Z':'T'} ${f1(alt.low[m==='t'?'z':'t'])}` : null;
   if (menoAmb) warns.push(['b',`${age}세 여성 — 폐경 여부를 나이(50세)로 추정했습니다. 폐경 전/후에 따라 판정 기준(T/Z)이 달라지므로 월경 상태를 확인해 직접 선택하십시오.${alt && alt.low && alt.cat!==cat ? ' <b>두 기준의 판정이 다릅니다.</b>' : ''}`]);
+  // Z점수 판정군에서 이차 원인 체크 (상세 모드)
+  const rfList = (m==='z' && !simple) ? [['rfGC','스테로이드 약'],['rfHypo','성호르몬 부족'],['rfOther','뼈에 영향을 주는 질환·약물']].filter(([id])=>$(id).checked).map(([,n])=>n) : [];
+  if (cat==='zok' && rfList.length) warns.push(['w',`Z점수는 연령 기대치 범위 내이나 이차 원인(${rfList.join('·')})이 있습니다 — 정상으로 해석하지 말고 원인 치료와 1~2년 뒤 골밀도 추적을 고려하십시오.`]);
   // 환자 설명용 문구 (Z점수 판정군)
+  // −2.0 < Z < −1.5: 판정은 "범위 내" 유지, 이차 원인 검사 고려 안내 (ISCD 기준 아님)
+  const zMid = cat==='zok' && low && low.z < -1.5 - 1e-9;
+  if (zMid && !rfList.length) warns.push(['w',`Z점수 ${f1(low.z)} (−2.0 < Z < −1.5): 연령 기대치 범위 내이나 평균보다 낮은 편입니다 — 이차 원인 검사(Ca·P·ALP, 25(OH)D, PTH, 신기능·간기능, TSH, 성호르몬, 복용 약물 등)를 고려하십시오. <span class="hint">※ ISCD 판정 기준이 아닌 일부 기관의 실무 기준(Z < −1.5)</span>`]);
+  const ptKey = cat==='zok' && rfList.length ? 'zokrf' : zMid ? 'zmid' : cat;
   const PT = {
-    zok: '같은 나이·같은 성별인 사람들과 비교하면 <u>보통 범위 안</u>입니다. 나이에 맞는 뼈 상태이며, 점수가 평균보다 조금 낮은 것은 흔하고 정상입니다.',
+    zokrf: `같은 나이·같은 성별인 사람들과 비교하면 아직 <u>보통 범위 안</u>이지만, <u>${rfList.join('·')}</u>처럼 뼈를 약하게 할 수 있는 원인이 있습니다. 그대로 두면 뼈가 더 약해질 수 있어 <u>원인을 치료</u>하고 1~2년 뒤 다시 검사해 변화를 확인합니다.`,
+    zmid: '같은 나이·같은 성별인 사람들과 비교하면 <u>보통 범위 안</u>이지만 <u>평균보다 낮은 편</u>입니다. 뼈에 영향을 주는 다른 원인(호르몬·비타민 D·복용 약물 등)이 없는지 <u>검사를 해보는 것</u>이 좋겠습니다.',
+    zok: `같은 나이·같은 성별인 사람들과 비교하면 <u>보통 범위 안</u>입니다.${low && low.z < 0 ? ' 그러나, 점수가 평균보다 약간 낮은편에 속합니다.' : ''}`,
     zlow: '같은 나이·같은 성별 100명 중 <u>아래쪽 2~3명</u>에 해당할 만큼 뼈가 약합니다. 나이만으로는 설명되지 않아, 뼈를 약하게 하는 <u>다른 원인</u>(호르몬·비타민 D·복용 약물·장 흡수 문제 등)이 있는지 검사합니다. 원인을 치료하면 뼈가 좋아지는 경우가 많습니다.'
   };
   const C = cat ? CAT[cat] : {c:'var(--ln)',b:'var(--sf)'};
@@ -514,7 +523,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   $('verdict').innerHTML = `<div class="k">${G.who}${menoAmb?' (추정)':''}${age!=null?` · ${age}세`:''} · 판정 기준 ${m==='t'?'T점수':'Z점수'}</div>
     <div class="v">${title}</div><div class="d">${desc}</div>
     ${low?`<div class="d" style="margin-top:6px">최저 부위: <b>${low.n}</b> <span class="big">${m.toUpperCase()} ${f1(low[key])}</span></div>${scaleHTML(low[key], m)}`:''}${altTxt?`<div class="d alt">${altTxt}</div>`:''}`;
-  $('ptBox').innerHTML = PT[cat] && !(alt && alt.low && alt.cat!==cat) ? `<div class="pt"><b>💬 환자 설명</b>${PT[cat]}</div>` : '';
+  $('ptBox').innerHTML = PT[ptKey] && !(alt && alt.low && alt.cat!==cat) ? `<div class="pt"><b>💬 환자 설명</b>${PT[ptKey]}</div>` : '';
 
   // 부위표
   const lo=-4.5, hi=2, pos = x => ((Math.max(lo,Math.min(hi,x))-lo)/(hi-lo)*100);
