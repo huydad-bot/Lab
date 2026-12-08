@@ -108,7 +108,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <header>
 <div class="hd-l">
 <h1>성인 진단검사의학 통합 참고범위 · 전문가형</h1>
-<p>혈액 · 소변 · 타액 · 기타 체액 | 관용단위(Conventional) ↔ SI 단위 | 성인 기준 (별도 표기 제외) | v2026-12-08 V15 · 종양·유전 검사 관련 질환 표기</p>
+<p>혈액 · 소변 · 타액 · 기타 체액 | 관용단위(Conventional) ↔ SI 단위 | 성인 기준 (별도 표기 제외) | v2026-12-08 V17.2 · 기관별 목표 표시</p>
 </div>
 <div id="converter">
 <div class="cv-title">⇄ 단위 변환기</div>
@@ -785,6 +785,156 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
   'SDHD germline':'두경부 부신경절종(다발성 흔함), 갈색세포종; 부계 유전 시에만 발현(모계 각인)'};
  for(const [en,tag] of Object.entries(TAG)){const h=H.find(x=>x.en===en);if(!h)throw Error('V15: missing '+en);h.tag=tag;
   if(ROW[en]){h.r=h.r.filter(r=>r[0]!=='관련 종양');h.r.unshift(['관련 종양','TEXT',ROW[en],0]);}}
+})();
+// V16: 소변 전해질·세뇨관 표지자 — 고정 참고범위가 없는 항목은 판정 기준 중심으로 정리
+(()=>{
+ const byEn=en=>{const h=H.find(x=>x.en===en);if(!h)throw Error("V16: missing "+en);return h;};
+ const isPh=r=>r[1]==='TEXT'&&(/^\[비표준\] 검사법별/.test(r[0])||r[0]==='기대 결과 (검사법별)');
+ const NOREF=['참고범위','TEXT','고정 참고범위 없음 — 섭취량·수분 상태에 따라 변동; 아래 판정 기준으로 해석',0];
+ function set(en,cu,su,f,rows,note){const h=byEn(en);h.cu=cu;h.su=su;h.f=f;h.r=[...rows,...h.r.filter(r=>!isPh(r)&&!/^\[판정\] 시스틴뇨증$/.test(r[0]))];
+  h.n=(h.n?h.n+'<br>':'')+'<b>V16:</b> '+note;}
+ const M=(id,l)=>['Mayo Clinic Labs '+l,'https://www.mayocliniclabs.com/test-catalog/overview/'+id];
+ set('Spot urine sodium','mmol/L','mmol/L',1,[NOREF,
+  ['[판정] 유효순환혈액량 감소 시사','<',0,20],
+  ['[판정] 저나트륨혈증에서 SIAD·이뇨제·부신기능저하 쪽 (요삼투압 >100과 함께)','>',30,0],
+  ['[판정] FENa <1% — 신전성 / >2% — 신성(ATN)','TEXT','FENa = (UNa×PCr)/(PNa×UCr)×100; 이뇨제 사용 중에는 FEUrea 사용',0]],
+  '무작위 소변은 반드시 같은 시점의 혈청 값과 함께 해석.');
+ set('Spot urine potassium','mmol/L','mmol/L',1,[NOREF,
+  ['[판정] 저칼륨혈증 — 신장 소실','TEXT','요 K/Cr >13 mEq/g (>1.5 mmol/mmol) 또는 24시간 요 K >20 mmol',0],
+  ['[판정] 저칼륨혈증 — 신외 소실(위장관·섭취 부족·세포 내 이동)','TEXT','요 K/Cr <13 mEq/g 또는 24시간 요 K <15 mmol',0]],
+  '신장 소실이면 혈압·레닌·알도스테론과 산염기 상태로 원발성 알도스테론증·쿠싱·Bartter/Gitelman·이뇨제 감별.');
+ set('Spot urine chloride','mmol/L','mmol/L',1,[NOREF,
+  ['[판정] 대사성 알칼리증 — 클로라이드 반응성 (구토·위흡인·이전 이뇨제)','<',0,20],
+  ['[판정] 대사성 알칼리증 — 클로라이드 저항성 (무기질코르티코이드 과잉, Bartter/Gitelman, 현재 이뇨제)','>',20,0],
+  ['[참고] 요 음이온차','TEXT','UNa + UK − UCl: 음수면 NH4+ 배설 적절(위장관 HCO3 소실), 양수면 원위 RTA 시사',0]],
+  '구토 환자는 요 Na보다 요 Cl이 체액량을 더 잘 반영.');
+ set('Spot urine creatinine','mg/dL','µmol/L',88.4,[['무작위 소변 (성인)','',16,326,null,M(610364,'RA1U 보고서')],
+  ['24시간 배설 (수집 적정성)','TEXT','남 ≈20–25, 여 ≈15–20 mg/kg/일',0]],
+  '주로 단백·알부민·전해질 비(比)의 분모로 사용. 농도가 낮으면(<20 mg/dL) 희석뇨로 비 해석 주의.');
+ set('Urine urea nitrogen','mg/dL','mmol/L',0.357,[NOREF,
+  ['[판정] FEUrea <35% — 신전성 (이뇨제 사용 중에도 유효)','TEXT','FEUrea = (UUN×PCr)/(BUN×UCr)×100; >50%는 신성',0],
+  ['[참고] 질소평형 (24시간 UUN, g/일)','TEXT','질소평형 = 단백 섭취량/6.25 − (24시간 UUN + 4)',0]],
+  '');
+ set('Spot urine phosphate','mg/dL','mmol/L',0.3229,[NOREF,
+  ['[판정] 저인산혈증 — 신장 소실','TEXT','FEPO4 >5% 또는 24시간 요인 >100 mg → FGF23 매개(종양성 골연화증·XLH), PTH 과잉, Fanconi 증후군 감별',0],
+  ['[판정] 저인산혈증 — 신외 원인','TEXT','FEPO4 <5% 또는 24시간 <100 mg → 섭취 부족·흡수 장애·세포 내 이동(재급식, 인슐린)',0],
+  ['[참고] TmP/GFR 성인','TEXT','≈0.8–1.35 mmol/L (Walton–Bijvoet 노모그램 또는 계산)',0]],
+  '공복 두 번째 아침 소변과 동시 혈청 인·크레아티닌으로 FEPO4·TmP/GFR 계산.');
+ set('Urine calcium creatinine ratio','mg/mg','mmol/mmol',2.822,[NOREF,
+  ['[판정] 고칼슘뇨 (무작위·공복 소변, 성인)','>',0.2,0],
+  ['[판정] 칼슘/크레아티닌 청소율비 <0.01 — FHH 시사 (>0.02는 원발성 부갑상선기능항진증 쪽)','TEXT','CCCR = (UCa×SCr)/(SCa×UCr); 0.01–0.02 회색지대 → CASR 유전자 검사',0]],
+  'FHH 감별은 비타민 D 결핍 교정 후, 티아지드·리튬 중단 상태에서 평가.');
+ set('Urine alpha-1 microglobulin','mg/g Cr','mg/g Cr',1,[['A1M/크레아티닌 비 성인 ≥18세','<',0,35,null,M(610364,'RA1U')]],
+  '근위세뇨관 손상 지표. β2M보다 산성뇨에서 안정적.');
+ set('Urine beta-2 microglobulin','µg/L','µg/L',1,[['무작위 소변 (수분 섭취 후 1시간 내 채뇨, NaOH 보존)','≤',0,300,null,M(602026,'B2MU')],
+  ['[참고] 24시간 배설','TEXT','<370 µg/일',0,null,M(602026,'B2MU')]],
+  'pH <6에서 분해되어 거짓 저값. 근위세뇨관 손상·카드뮴/수은 노출 평가.');
+ set('Urine N-acetyl-beta-D-glucosaminidase','U/g Cr','U/g Cr',1,[['참고범위','TEXT','표준 참고범위 미확립 — 검사실 기준',0]],
+  '근위세뇨관 손상 지표(연구·특수검사용). 임상 판정 기준 없음.');
+ set('Urine NGAL','ng/mL','ng/mL',1,[['참고범위','TEXT','표준 참고범위 미확립 — 검사법(플랫폼)별 상이',0],
+  ['[참고] AKI 위험 (메타분석)','TEXT','특이도 95% 절단값 ≈580 ng/mL(중증 AKI 예측, 민감도 낮음); 단독 판정 기준 아님',0,null,['Albert C 등, Am J Kidney Dis 2020 메타분석','https://pmc.ncbi.nlm.nih.gov/articles/PMC8283708']]],
+  'ADQI는 크레아티닌·소변량과 병용 해석을 권고. 같은 목적의 FDA 승인 검사는 [TIMP-2]·[IGFBP7](>0.3 고위험).');
+ set('Urine KIM-1','ng/mL','ng/mL',1,[['참고범위','TEXT','표준 참고범위 미확립 — 연구용 지표',0]],
+  '근위세뇨관 손상 지표. 임상 판정 기준 없음.');
+ set('Urine cystine','mg/24h','µmol/24h',4.17,[['24시간 성인 ≥16세','≤',0,115,'s',M(8376,'CYSQN')],
+  ['[판정] 시스틴뇨증 (동형접합)','TEXT','대개 >400 mg/일(≈1,700 µmol/일); 라이신·오르니틴·아르기닌 동반 증가. 이형접합 보인자는 경도 상승',0,null,M(8376,'CYSQN')],
+  ['[목표] 시스틴 결석 예방','TEXT','요 시스틴 농도 <250 mg/L 유지(수분 섭취 ≥3 L/일, 요 pH ≥7.0)',0]],
+  '');
+ set('Urine ammonium','mmol/일','mmol/일',1,[['24시간 배설 (정상 식이)','TEXT','≈20–40 mmol/일',0],
+  ['[판정] 대사성 산증에서 적절한 신장 반응','TEXT','>40 mmol/일 (중증 산증에서 100–200 이상으로 증가); 낮으면 원위 RTA·신부전',0],
+  ['[참고] 직접 측정 불가 시','TEXT','요 음이온차(UNa+UK−UCl) 또는 요 삼투압차로 추정',0]],
+  '');
+})();
+// V17: 남은 빈칸 항목 — 수치 참고범위(출처) 채움 + 정성검사 기대 결과 명시
+(()=>{
+ const byEn=en=>{const h=H.find(x=>x.en===en);if(!h)throw Error("V17: missing "+en);return h;};
+ const isPh=r=>r[1]==='TEXT'&&(/^\[비표준\] 검사법별/.test(r[0])||r[0]==='기대 결과 (검사법별)');
+ const done=new Set();
+ function set(en,cu,su,f,rows,note){const h=byEn(en);if(cu!==null){h.cu=cu;h.su=su;h.f=f;}h.r=[...rows,...h.r.filter(r=>!isPh(r))];
+  if(note)h.n=(h.n?h.n+'<br>':'')+'<b>V17:</b> '+note;done.add(h);}
+ const M=(id,l)=>['Mayo Clinic Labs '+l,'https://www.mayocliniclabs.com/test-catalog/overview/'+id];
+ const NA=t=>['참고범위','TEXT',t,0];
+ // ── 효소·보체
+ set('G6PD activity','U/g Hb','U/g Hb',1,[['≥12개월','',8.0,11.9,null,['Mayo G6PD1 (U Michigan 경유)','https://mlabs.umich.edu/tests/g-6-pd-enzyme-activity-blood']]],'용혈 직후·망상적혈구 증가 시 위정상 → 수주 후 재검. 라스부리카제 금기 확인.');
+ set('RBC pyruvate kinase','U/g Hb','U/g Hb',1,[['≥12개월','',5.5,12.4,null,['Mayo PK1 (U Michigan 경유)','https://mlabs.umich.edu/tests/pyruvate-kinase-pk-enzyme-activity-blood']]],'최근 수혈 시 해석 불가. 다른 적혈구 효소와 비교.');
+ set('Butyrylcholinesterase','U/L','U/L',1,[['남','',5320,12920,null,M(606604,'PCHE1')],['여 16–39세','',4260,11250,null,M(606604,'PCHE1')],['여 그 외 연령','',5320,12920,null,M(606604,'PCHE1')]],
+  '임신·호르몬 피임제 복용 여성은 더 낮음. 수술 후 무호흡 연장 시 24시간 이후 채혈. 유기인계 노출·간기능 저하에서 감소.');
+ set('CH50','U/mL','U/mL',1,[['성인','≥',41,0,null,M(8167,'COM')]],'얼음에 채취·즉시 냉동하지 않으면 위저값. 0에 가까우면 개별 보체 성분 결핍.');
+ set('AH50','% of normal','% of normal',1,[['성인','≥',46,0,null,['Mayo AH50 (U Michigan 경유)','https://mlabs.umich.edu/tests/complement-total-alternative-pathway-ah50-functional']]],'CH50 정상 + AH50 저하 → 대체경로(factor B·D·properdin·H·I) 결핍; 보체억제제 치료 모니터링.');
+ // ── 내분비
+ set('Cortisol binding globulin CBG','mg/dL','mg/L',10,[['성인','',1.7,3.1,null,['Labcorp CBG (Augusta Health 경유)','https://augustahealth.testcatalog.org/show/CBG']]],'에스트로겐(경구피임제·임신)으로 상승 → 총 코르티솔 상승; 중환자·신증후군·간경변에서 감소.');
+ set('Tartrate resistant acid phosphatase 5b','U/L','U/L',1,[['성인 남 (IDS-iSYS)','',1.4,6.1,null,['IDS-iSYS TRAcP 5b 제품 자료','https://abacusdx.com/media/IDS_Flyer_TRAcP-5b%20BoneTRAP_2019.pdf']],['여 폐경 전 (IDS-iSYS)','',1.2,4.8,null,['IDS-iSYS TRAcP 5b 제품 자료','https://abacusdx.com/media/IDS_Flyer_TRAcP-5b%20BoneTRAP_2019.pdf']],['여 폐경 후 (IDS-iSYS)','',1.1,6.9,null,['IDS-iSYS TRAcP 5b 제품 자료','https://abacusdx.com/media/IDS_Flyer_TRAcP-5b%20BoneTRAP_2019.pdf']]],
+  '신기능 영향이 적어 CKD 골흡수 평가에 유용. 일본 Nittobo 검사법은 범위가 다름(남 1.7–5.9, 폐경 전 1.2–4.4, 폐경 후 2.5–7.6 U/L).');
+ set('Whole PTH (3rd generation)','pg/mL','pmol/L',0.1061,[['성인 (LIAISON 1-84 PTH, 비타민D 충분)','',4.6,26.8,null,['Cavalier 등, AACC 초록 (LIAISON 1-84 PTH)','https://orbi.uliege.be/bitstream/2268/71278/1/Abstract_AACC_PTH_1-84__2.pdf']]],
+  '3세대 검사는 PTH(7-84) 등 단편을 인식하지 않아 intact PTH(2세대)보다 낮게 나옴. 검사법 간 호환 불가 — 반드시 같은 검사법의 참고범위 사용.');
+ set('Macroprolactin','% 회수율','% 회수율',1,[NA('PEG 침전 후 프로락틴 회수율로 판정'),
+  ['[판정] 매크로프로락틴혈증 (매크로프로락틴 우세)','<',0,40,null,['Beltran 등 / SBEM 2023 입장문','https://www.scielo.br/j/aem/a/xPGmdtsf3VSjMnD458gScDF/?lang=en']],
+  ['[판정] 단량체 프로락틴 우세 (진성 고프로락틴혈증)','>',60,0],['[판정] 40–60% 회색지대','TEXT','PEG 후 단량체 프로락틴 절대값을 PEG 처리 참고범위와 비교',0]],
+  '회수율만 보면 매크로프로락틴과 단량체 고프로락틴혈증이 공존하는 경우를 놓칠 수 있어 PEG 후 단량체 농도도 함께 보고하는 것이 권장됨.');
+ for(const [en,l] of [['Synovial glucose','[판정] 감염성·염증성 관절염 평가'],['Pleural cholesterol','[판정] 가성유미흉 평가']]){const h=byEn(en);h.r=h.r.filter(r=>r[0]!==l);}
+ { const m=byEn('Macroprolactin'); m.r=m.r.filter(r=>r[0]!=='[판정] 매크로프로락틴혈증'); }
+ for(const en of ['11-hydroxyandrostenedione','11-ketoandrostenedione','Cortisone','Vitamin D binding protein','Urine retinol binding protein','Acetoacetate'])
+  set(en,null,null,null,[NA('표준 참고범위 미확립 — 검사실(검사법)별 기준 적용')],'');
+ // ── 약물·독성
+ set('Voriconazole','mg/L','mg/L',1,[['[목표] 최저농도(치료·예방)','',1,5.5,null,['Stanford 항진균 TDM 지침','https://med.stanford.edu/content/dam/sm/bugsanddrugs/documents/clinicalpathways/SHC-Antifungal-TDM.pdf']],['[판정] 독성 위험 (환시·신경독성·간독성)','>',5.5,0]],
+  '비선형 약동학 + CYP2C19 다형성 → 투여 5–7일 후 최저농도 측정.');
+ set('Posaconazole','mg/L','mg/L',1,[['[목표] 최저농도 — 예방','>',0.7,0,null,['Stanford Children 아졸 TDM 지침','https://www.stanfordchildrens.org/content-public/pdf/antimicrobial-stewardship-program/azole-antifungal-therapeutic-drug-monitoring-guidance.pdf']],['[목표] 최저농도 — 치료','>',1,0,null,['Stanford Children 아졸 TDM 지침','https://www.stanfordchildrens.org/content-public/pdf/antimicrobial-stewardship-program/azole-antifungal-therapeutic-drug-monitoring-guidance.pdf']]],
+  '일부 전문가는 구제요법에서 >1.25 mg/L. 장기 투여 시 가성 고알도스테론증(고혈압·저칼륨) 보고 — 11β-HSD2 억제.');
+ set('Gentamicin','mg/L','mg/L',1,[['[목표] 고식적 투여 최고농도 — 폐렴','',8,10,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 고식적 투여 최고농도 — 균혈증·복강 감염','',6,8,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 고식적 투여 최고농도 — 요로 기원 패혈증·연조직염','',5,7,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 그람양성 상승작용(심내막염)','',3,4,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 최저농도 — 폐렴·균혈증·복강 감염 (≈1 권장)','',0.5,2,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 최저농도 — 기타 감염','',0.5,1,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 1일 1회 투여 최저농도 (최소 <2, 가능하면 <0.5–1)','<',0,1,null,['Gentamicin TDM 리뷰 (Clin Pharmacokinet 2022)','https://link.springer.com/10.1007/s40262-022-01143-0']]],'토브라마이신과 동일 기준. 확장간격 투여는 노모그램(Hartford 등)으로 간격 조정. 신독성·이독성 모니터링.');
+ set('Tobramycin','mg/L','mg/L',1,[['[목표] 고식적 투여 최고농도 — 폐렴','',8,10,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 고식적 투여 최고농도 — 균혈증·복강 감염','',6,8,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 고식적 투여 최고농도 — 요로 기원 패혈증·연조직염','',5,7,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 그람양성 상승작용(심내막염)','',3,4,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 최저농도 — 폐렴·균혈증·복강 감염 (≈1 권장)','',0.5,2,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 최저농도 — 기타 감염','',0.5,1,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 1일 1회 투여 최저농도 (최소 <2, 가능하면 <0.5–1)','<',0,1,null,['Gentamicin TDM 리뷰 (Clin Pharmacokinet 2022)','https://link.springer.com/10.1007/s40262-022-01143-0']]],'');
+ set('Amikacin','mg/L','mg/L',1,[['[목표] 고식적 투여 최고농도','',20,40,null,['Legacy aminoglycoside 리뷰 (Pharmacotherapy 2018)','https://deepblue.lib.umich.edu/bitstream/handle/2027.42/147085/phar2193.pdf?sequence=1']],['[목표] 고식적 투여 최저농도','',2,4,null,['Wake Forest 아미노글리코사이드 모니터링','https://school.wakehealth.edu/-/media/WakeForest/School/Files/Centers-and-Institutes/CAUSE/Aminoglycoside-Monitoring.pdf?la=en']],['[목표] 1일 1회 투여 최고농도 (1시간 후)','≥',35,0,null,['NHS Grampian 아미카신 TDM 지침','https://www.nhsgrampian.org/globalassets/foidocument/foi-public-documents1---all-documents/guide_amikacin_tdm.pdf']],['[목표] 1일 1회 투여 최저농도','<',0,5,null,['NHS Grampian 아미카신 TDM 지침','https://www.nhsgrampian.org/globalassets/foidocument/foi-public-documents1---all-documents/guide_amikacin_tdm.pdf']],['[판정] 신독성 위험','>',5,0,null,['Duszynska 등, Crit Care 2013','https://www.pubmed.gov/23886243/']]],'Cmax/MIC ≥8–10 목표. 기관 프로토콜 우선.');
+ set('Sirolimus','ng/mL','ng/mL',1,[['[목표] 신장이식 최저농도 (고위험·CsA 중단 후 등, 미국 허가사항)','',5,15,null,['Sirolimus 제품설명서 (DailyMed)','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09f24e7a-0bea-4e02-b557-c60eb842d41a']],['[참고] 저용량 tacrolimus 병용 시 (임상시험 예)','',4,8,null,['NCT03468478','https://clinicaltrials.gov/study/NCT03468478']]],'칼시뉴린 억제제 병용 여부·이식 장기·시기별로 목표가 다름 — 기관 프로토콜 우선. 고지혈증·고혈당 부작용.');
+ set('Everolimus','ng/mL','ng/mL',1,[['[목표] 신장·간 이식 최저농도 (Zortress 허가사항)','',3,8,null,['Zortress 제품설명서 (FDA)','https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021560s034lbl.pdf']]],'항암 용도에서는 일상적 TDM 하지 않음. 고혈당·고지혈증·구내염 부작용.');
+ set('Ethanol','mg/dL','mmol/L',0.2171,[NA('미검출 (정상)'),['[판정] 국내 음주운전 면허정지 (혈중알코올농도 0.03% 이상)','≥',30,0,null,['찾기쉬운 생활법령 (도로교통법 시행규칙 별표 28)','https://www.easylaw.go.kr/CSA/template/hwp/csm/684/1-1-2-16/parsed/content.view.html']],['[판정] 국내 음주운전 면허취소 (0.08% 이상)','≥',80,0,null,['뉴시스 2019-06-25 (개정 도로교통법)','https://www.newsis.com/view/NISX20190625_0000690999']],['[판정] 치명적일 수 있음 (호흡 억제)','>',300,0,null,['Medscape Ethanol Level (300–400 mg/dL)','https://www.lb7.uscourts.gov/documents/16c26914.pdf']]],'삼투압차 계산: 에탄올(mg/dL)/3.7(또는 4.6).');
+ set('Methanol','mg/dL','mg/dL',1,[NA('미검출 (정상)'),['[판정] 해독제(fomepizole) 치료 기준 (예측 최고농도)','>',20,0,null,['Utah Poison Control — fomepizole 적응증','https://poisoncontrol.utah.edu/news/2023/09/fomepizole-antidote']],['[판정] 체외치료(투석) — fomepizole 사용 중 (EXTRIP)','>',70,0,null,['EXTRIP 메탄올 권고 (Crit Care Med 2015)','https://www.pubmed.gov/25493973/']],['[판정] 체외치료 — 에탄올 사용 중 / ADH 차단제 없음 (EXTRIP)','TEXT','>60 mg/dL / >50 mg/dL',0,null,['EXTRIP 메탄올 권고 (Crit Care Med 2015)','https://www.pubmed.gov/25493973/']]],'농도와 무관하게 대사성 산증·시력장애가 있으면 투석. 음이온차·삼투압차 동시 확인.');
+ set('Ethylene glycol','mg/dL','mg/dL',1,[NA('미검출 (정상)'),['[판정] 해독제(fomepizole) 치료 기준 (예측 최고농도)','>',20,0,null,['Utah Poison Control — fomepizole 적응증','https://poisoncontrol.utah.edu/news/2023/09/fomepizole-antidote']],['[판정] 체외치료 제안 (fomepizole 사용 중, EXTRIP 2023)','TEXT','EG >50 mmol/L(≈310 mg/dL) 또는 삼투압차 >50; 글리콜산 >12 mmol/L 또는 음이온차 >27',0,null,['EXTRIP 에틸렌글리콜 권고 (Crit Care 2023)','https://pmc.ncbi.nlm.nih.gov/articles/PMC9921105/']]],'음이온차·삼투압차 동시 확인. 수산칼슘 결정뇨는 보조 소견.');
+ // ── 혈액·감염 수치
+ set('HbS','%','%',1,[['정상','TEXT','0% (검출 안 됨)',0],['[판정] 겸상적혈구 형질 (보인자)','TEXT','HbS 약 35–45% (HbA:HbS ≈60:40)',0,null,['Laboratory Guide to Clinical Hematology — Sickle Cell Trait','https://openeducationalberta.ca/mlsci/?p=446']],['[판정] 겸상적혈구빈혈 (HbSS)','TEXT','HbS >90%, HbA 없음',0,null,['WebPath (HPLC 예시)','https://www.tau.ac.il/medicine/tau-only/webpath/hemehtml/heme231.htm']]],'수혈 후 해석 주의. 한국인에서는 드묾.');
+ set('HIV viral load','copies/mL','copies/mL',1,[['[목표] 치료 중 바이러스 억제','TEXT','미검출 (검출한계 미만, 대개 <20–50)',0,null,['DHHS 성인 ARV 지침 — 바이러스학적 실패','https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/virologic-failure']],['[판정] 바이러스학적 실패 (200 미만으로 억제 실패·유지 실패)','≥',200,0,null,['DHHS 성인 ARV 지침 — 바이러스학적 실패','https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/virologic-failure']]],'');
+ set('FE urate','%','%',1,[NA('고정 참고범위 없음 — 저나트륨혈증 감별에 사용'),['[판정] 이뇨제 복용 중 저나트륨혈증 — SIAD (양성예측도 100%)','≥',12,0,null,['Fenske 등, JCEM 2008','https://www.pubmed.gov/18477658/']],['[판정] 이뇨제 복용 중 — SIAD 배제','<',0,8,null,['Fenske 등 (Nat Clin Pract Endocrinol Metab 해설)','https://dx.doi.org/10.1038/ncpendmet0973']]],'SIAD와 신장 염분 소실(RSW) 모두 FEurate >11%로 증가 — SIAD는 나트륨 교정 후 정상화, RSW는 지속. 유전성 신성 저요산혈증(URAT1)에서도 현저한 상승.');
+ // ── 체액
+ set('Pleural ADA','U/L','U/L',1,[['[판정] 결핵성 흉막염 시사 (림프구 우세 삼출액; 민감도 93%·특이도 90%)','≥',40,0,null,['Aggarwal 등, PLoS ONE 2019 메타분석','https://pmc.ncbi.nlm.nih.gov/articles/PMC6435228']]],'고유병률 지역에서 진단적 가치 높음. 농흉·림프종·류마티스 흉막염에서도 상승 가능.');
+ set('Pleural glucose','mg/dL','mmol/L',0.0555,[['정상','TEXT','혈청 포도당과 비슷',0],['[판정] 흉수 포도당 감소 — 복잡성 폐렴연관 흉수·농흉·류마티스·결핵·악성·식도파열','<',0,60,null,['UCSF Hospital Handbook — Pleural Effusions','https://hospitalhandbook.ucsf.edu/node/3031']],['[판정] BTS: 복잡성 폐렴연관 흉수 (pH <7.2, LDH >1000과 함께)','<',0,40,null,['BTS 흉막감염 지침 2010','https://files.sld.cu/renacip/files/2014/12/pleural-infection-bts-2010-pleural-infection.pdf']]],'류마티스 흉막염·농흉은 대개 <10 mg/dL.');
+ set('Pleural amylase','U/L','U/L',1,[['[판정] 흉수 아밀라아제 상승','TEXT','식도 파열(타액형), 췌장염·췌장 가성낭종 누공, 악성 흉수',0,null,['UCSF Hospital Handbook — Pleural Effusions','https://hospitalhandbook.ucsf.edu/node/3031']]],'');
+ set('Pleural cholesterol','mg/dL','mmol/L',0.02586,[['[판정] 가성유미흉 (콜레스테롤 결정 동반)','>',200,0,null,['McMaster Textbook — Pleural Fluid Analysis','https://empendium.com/mcmtextbook/chapter/B31.1269.3.205.4.']],['[판정] 가성유미흉 — 가장 민감한 지표','TEXT','콜레스테롤/TG 비 >1 (민감도 97%), 콜레스테롤 결정 (90%)',0,null,['Lama 등, J Thorac Dis 2016 체계적 고찰','https://jtd.amegroups.org/article/view/8714']]],'진성 유미흉은 TG >110 mg/dL + 킬로미크론.');
+ set('Ascites total protein','g/dL','g/L',10,[['[판정] SBP 일차 예방 고려 (+ 신기능 저하·Na ≤130 또는 빌리루빈 ≥3 등)','<',0,1.5,null,['AASLD 예방 기준 요약 (Antimicrob Steward Healthc Epidemiol)','https://www.cambridge.org:443/core/product/B69935A71D56DA28DD02C50327CFF7D3/core-reader']],['[판정] SAAG ≥1.1 + 총단백 ≥2.5 — 심장성 복수 (후기 Budd-Chiari 포함)','≥',2.5,0,null,['AASLD 2021 복수 진료지침 요약','https://med.aws.emory.edu/departments/medicine/_documents/hang-aasld-practice-guidance-ascites,-sbp,--hrs-va']]],'SAAG ≥1.1 + 총단백 <2.5는 간경변 문맥고혈압형.');
+ set('Ascites amylase','U/L','U/L',1,[['[판정] 췌장성 복수 시사','TEXT','복수 아밀라아제 >1,000 U/L 또는 혈청의 3–6배 이상 + 총단백 >3 g/dL + SAAG <1.1',0,null,['StatPearls — Pancreatic Ascites','https://statpearls.com/point-of-care/26568']]],'');
+ set('Synovial glucose','mg/dL','mmol/L',0.0555,[['정상 (비염증성 포함)','TEXT','혈청 포도당과 비슷',0,null,['McMaster Textbook — Synovial Fluid Analysis','https://empendium.com/mcmtextbook/chapter/B31.1269.3.205.7.']],['[판정] 염증성 관절액','TEXT','혈청보다 낮음 (차이 <50 mg/dL)',0,null,['McMaster Textbook — Synovial Fluid Analysis','https://empendium.com/mcmtextbook/chapter/B31.1269.3.205.7.']],['[판정] 감염성 관절액','TEXT','혈청보다 현저히 낮음 (차이 >50 mg/dL)',0,null,['McMaster Textbook — Synovial Fluid Analysis','https://empendium.com/mcmtextbook/chapter/B31.1269.3.205.7.']]],'단독 진단 불가 — 세포수·배양·결정 검사와 함께.');
+ set('BAL differential','%','%',1,[['대식세포 (비흡연 성인)','',72,96,null,['Heron 등, PLoS ONE 2012 (비흡연 건강인 5–95 백분위)','https://pmc.ncbi.nlm.nih.gov/articles/PMC3432041']],['림프구','',2,26,null,['Heron 등, PLoS ONE 2012 (비흡연 건강인 5–95 백분위)','https://pmc.ncbi.nlm.nih.gov/articles/PMC3432041']],['호중구','≤',0,4,null,['Heron 등, PLoS ONE 2012 (비흡연 건강인 5–95 백분위)','https://pmc.ncbi.nlm.nih.gov/articles/PMC3432041']],['호산구','≤',0,1,null,['Heron 등, PLoS ONE 2012 (비흡연 건강인 5–95 백분위)','https://pmc.ncbi.nlm.nih.gov/articles/PMC3432041']]],'림프구 증가: 과민성 폐렴·사르코이드증·약물; 호중구 증가: 급성 폐손상·흡인·세균 감염·IPF (ATS 2012 BAL 지침 참조).');
+ set('Sperm vitality','%','%',1,[['WHO 2021 하위 5백분위','≥',54,0]],'');
+ set('Sperm progressive motility','%','%',1,[['WHO 2021 하위 5백분위','≥',30,0]],'');
+ set('CSF serum albumin quotient','×10⁻³','×10⁻³',1,[['연령별 상한 (대규모 대조군)','TEXT','Qalb 상한 = 나이/25 + 8 (×10⁻³) (예: 50세 = 10)',0,null,['Hegen 등, Clin Chem Lab Med 2016','https://www.degruyterbrill.com/document/doi/10.1515/cclm-2015-0253/html']]],'혈액-뇌척수액 장벽 기능 평가. 혈청과 같은 시점 채취.');
+ for(const en of ['CSF amyloid beta 42','CSF Abeta42 Abeta40 ratio','CSF total tau','CSF phosphorylated tau','CSF neurofilament light'])
+  set(en,null,null,null,[NA('표준 참고범위 미확립 — 제조사(Lumipulse·Elecsys 등) 절단값 적용')],'');
+
+ // ── 정성검사·유전검사: 기대(정상) 결과 명시
+ const SPECIAL={
+  'Peripheral blood smear':'정상 형태 (모세포·이형세포·파편적혈구 없음)','Urine glucose':'음성','Urine ketones':'음성','Urine bilirubin':'음성','Urine nitrite':'음성',
+  'Leukocyte esterase':'음성','Urine occult blood':'음성','Urine dipstick protein':'음성 (미량 trace는 농축뇨에서 가능)','Cellular casts':'없음 (초자 원주 소수는 정상)',
+  'Urine crystals':'없음 또는 소수 (수산칼슘·요산·인산염 결정은 정상에서도 보임; 시스틴 결정은 항상 비정상)','Urine immunofixation':'단클론 띠 없음','Urine myoglobin':'음성',
+  'SPEP':'M-단백(단클론 띠) 없음 — 분획별 수치는 검사실 기준','Serum immunofixation':'단클론 띠 없음','Cryoglobulin':'음성 (37°C 유지 채혈·운반 필수)',
+  'ABO typing':'A·B·O·AB형 판정 (정상·비정상 개념 없음)','RhD typing':'RhD 양성/음성 판정 (한국인 RhD 음성 약 0.15–0.30%; 혈청학적 음성의 15–17%는 Asian-type DEL)','RBC antibody screen':'음성','Crossmatch':'적합 (응집·용혈 없음)','Platelet antibody':'음성',
+  'Blood culture':'균 성장 없음 (5일 배양)','Urine culture':'균 성장 없음 또는 유의하지 않은 성장 (대개 <10³–10⁵ CFU/mL, 채뇨 방법별)','Sputum culture':'병원균 미분리 (구강 상재균 제외)',
+  'Stool culture':'병원균 미분리 (정상 장내균 제외)','Mycobacterial culture':'균 성장 없음 (6–8주 배양)','CSF culture':'균 성장 없음','Synovial culture':'균 성장 없음','Ascites culture':'균 성장 없음',
+  'Stool ova and parasites':'충란·기생충 미검출','Malaria smear':'음성 (원충 미검출)','AFB smear sputum':'음성','Urea breath test':'음성 (PPI 2주·항생제 4주 중단 후 검사)',
+  'HAV IgG':'음성 = 면역 없음 (양성은 과거 감염 또는 예방접종; 국내 전체 양성률 약 52–56%, 20–40대에서 낮음)','EBV VCA IgG':'음성 = 감염력 없음 (성인 90% 이상 양성)','EBNA IgG':'음성 = 감염력 없음 (성인 대부분 양성)',
+  'Anti-HBe':'음성 (HBV 미감염자)','HLA-B27':'음성 (한국인 일반인구 양성 약 2.3–7%)'};
+ const genNormal=h=>/genotype/i.test(h.en)?'정상 대사자 유전형 (예: *1/*1) — 변이형이면 약물 용량 조절·대체 약제':/^HLA-B\*/.test(h.en)?'음성 (해당 대립유전자 없음)':'병적 변이 미검출 (정상) — VUS는 판정 근거 아님';
+ for(const h of H){ if(done.has(h)||!h.r.some(isPh))continue;
+  let t=SPECIAL[h.en];
+  if(!t){ if(h.c==='gen')t=genNormal(h);
+   else if(/PCR|RNA|DNA|NAAT|RT-QuIC|viral load|MRD/i.test(h.en))t='미검출 (정상)';
+   else if(/V617F|CALR|MPL|BCR::ABL1|Leiden|G20210A|PNH/i.test(h.en))t='미검출 (정상)';
+   else if(/culture/i.test(h.en))t='균 성장 없음';
+   else t='음성 (정상)'; }
+  h.r=[['참고범위','TEXT',t,0],...h.r.filter(r=>!isPh(r))]; }
+})();
+// V17.2: 기관별 목표가 다른 수치 표시
+(()=>{const T=' (기관별 상이)';
+ for(const h of H){const tdm=h.c==='TDM'||h.en==='Anti-Xa';
+  for(const r of h.r){if(r[0].includes('기관별'))continue;
+   if(tdm&&/^\[(목표|참고)\]/.test(r[0]))r[0]+=T;
+   else if(h.en==='CSF serum albumin quotient'&&/상한/.test(r[0]))r[0]+=' (검사실별 공식 상이)';}}
 })();
 // V10: concise indications for all molecular/pharmacogenetic tests
 const GEN_INDICATIONS={"HFE genotyping": "유전성 혈색소침착증(HFE 관련 철과부하) 진단 평가.", "UGT1A1 genotype": "길버트증후군·크리글러-나자르증후군 감별; 대장암 등에서 이리노테칸 독성 위험 평가.", "TPMT genotype": "염증성 장질환·자가면역질환·급성림프모구백혈병(ALL): 아자티오프린·6-MP 골수독성 위험 평가.", "NUDT15 genotype": "염증성 장질환·자가면역질환·ALL: 티오푸린 관련 골수억제 위험 평가.", "DPYD genotype": "대장암·위암·유방암 등: 5-FU·카페시타빈 중증 독성 위험 평가; DPD 결핍.", "CYP2C19 genotype": "관상동맥질환(PCI/ACS)·일부 뇌졸중 환자의 클로피도그렐 반응 평가; 일부 항우울제·PPI 약물반응 평가.", "CYP2D6 genotype": "우울증 등 정신질환의 일부 항우울제·항정신병약, 유방암 타목시펜 및 코데인·트라마돌 약물반응 평가(약물별 근거 차이).", "HLA-B*57:01": "HIV 감염: 아바카비르 투여 전 과민반응 위험 평가.", "HLA-B*58:01": "통풍: 알로푸리놀 투여 전 중증 피부 이상반응 위험 평가.", "HLA-B*15:02": "뇌전증·삼차신경통 등: 카르바마제핀·옥스카르바제핀 관련 SJS/TEN 위험 평가.", "FLT3 ITD TKD": "급성골수성백혈병(AML): 예후 분류 및 FLT3 억제제 치료 선택.", "NPM1 mutation": "AML: 분자 진단·예후 분류 및 잔존질환(MRD) 추적.", "CEBPA mutation": "AML: 분자 분류 및 예후 평가(특히 bZIP in-frame 변이).", "IDH1 mutation": "AML: 표적치료 선택; 담관암·교종에서도 종양별 IDH1 검사 활용.", "IDH2 mutation": "AML: 표적치료 선택 및 분자 분류; 일부 교종의 분류.", "TP53 mutation": "AML·골수형성이상종양(MDS): 위험도 평가; 생식세포 병적 변이는 리-프라우메니증후군 관련.", "RUNX1 mutation": "AML·MDS: 분자 분류·예후 평가; 생식세포 변이는 가족성 혈소판질환 관련.", "ASXL1 mutation": "MDS·AML·만성골수단핵구백혈병(CMML)·골수섬유증: 분자 위험도 평가.", "TET2 mutation": "CMML·MDS·AML: 클론성 및 분자 분류 평가; CHIP에서도 검출 가능.", "DNMT3A mutation": "AML·MDS: 분자 특성 평가; 클론성 조혈(CHIP)에서도 검출 가능.", "SF3B1 mutation": "MDS(특히 SF3B1 변이형) 및 일부 골수증식종양: 분자 분류.", "SRSF2 mutation": "CMML·MDS·AML: 분자 분류 및 위험도 평가.", "U2AF1 mutation": "MDS·AML·골수섬유증: 분자 위험도 평가.", "EZH2 mutation": "MDS·AML·골수섬유증: 분자 위험도 평가; 일부 림프종의 표적치료 평가.", "KIT mutation": "전신비만세포증·핵심결합인자 AML: 분자 평가; 위장관기질종양(GIST)은 종양 조직 KIT 검사로 치료 선택.", "MYD88 L265P": "발덴스트롬 거대글로불린혈증·림프형질세포림프종: 감별 진단 보조; 일부 B세포 림프종에서도 검출.", "CSF3R mutation": "만성호중구백혈병(CNL): 분자 진단 보조.", "PML::RARA": "급성전골수구백혈병(APL): 진단 및 MRD 추적.", "RUNX1::RUNX1T1": "t(8;21) AML: 분자 진단 및 MRD 추적.", "CBFB::MYH11": "inv(16)/t(16;16) AML: 분자 진단 및 MRD 추적.", "KMT2A rearrangement": "AML·ALL: KMT2A 재배열형 백혈병 분류 및 치료 평가.", "IGH clonality": "B세포 림프종 등 B세포 림프증식질환: 클론성 평가(단독 확진 불가).", "TCR clonality": "T세포 림프종·T세포 림프증식질환: 클론성 평가(단독 확진 불가).", "Measurable residual disease MRD": "AML·ALL·다발골수종 등: 치료반응 및 재발 위험 평가(질환별 검사법 적용).", "BRCA1 germline": "유전성 유방암·난소암 증후군; 췌장암·전립선암 위험 평가 및 일부 표적치료 선택.", "BRCA2 germline": "유전성 유방암·난소암 증후군; 남성 유방암·전립선암·췌장암 위험 및 일부 표적치료 평가.", "MLH1 germline": "린치증후군: 유전성 대장암·자궁내막암 등 위험 평가.", "MSH2 germline": "린치증후군: 대장암·자궁내막암·요로상피암 등 위험 평가.", "MSH6 germline": "린치증후군: 대장암·자궁내막암 등 위험 평가.", "PMS2 germline": "린치증후군: 대장암·자궁내막암 등 위험 평가.", "APC germline": "가족성 선종성 용종증(FAP) 및 감쇠형 FAP: 유전성 대장암 위험 평가.", "RET germline": "다발내분비종양증 2형(MEN2)·유전성 갑상선수질암: 유전 진단 및 가족 검사.", "MEN1 germline": "다발내분비종양증 1형(MEN1): 부갑상선·뇌하수체·췌장/십이지장 신경내분비종양.", "VHL germline": "폰히펠-린다우병: 혈관모세포종·투명세포 신세포암·갈색세포종 등.", "SDHB germline": "유전성 갈색세포종·부신경절종: 전이 위험 평가 및 가족 검사.", "SDHD germline": "유전성 부신경절종·갈색세포종(특히 두경부 부신경절종): 유전 진단 및 가족 검사.", "LDLR germline": "가족성 고콜레스테롤혈증(FH): 유전 진단 및 가족 연쇄검사.", "GCK germline": "GCK-MODY: 경도의 지속적 공복 고혈당을 보이는 단일유전자 당뇨병 감별.", "HNF1A germline": "HNF1A-MODY: 단일유전자 당뇨병 감별 및 치료 선택."};
