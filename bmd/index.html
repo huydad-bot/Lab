@@ -442,7 +442,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (anyScore && num('age')==null && $('age').value.trim()==='' && (sex==='M' || !menoTouched)) hold.push(sex==='M' ? '나이를 입력하십시오.' : '나이를 입력하거나 폐경 전/후를 직접 선택하십시오.');
   if (sp && sp.holdMsg) hold.push(sp.holdMsg);
   if (sp && sp.missing.length) hold.push(`요추 ${sp.missing.join('·')} 값이 비어 있습니다. 값을 입력하거나 제외 사유를 선택하십시오.`);
-  if (sp && sp.auto.length) warns.push([sp.autoLow.length?'b':'w',`${sp.auto.join('·')}: 인접 요추와 T점수 차이 ${thr==='ge'?'≥':'>'} 1.0으로 자동 제외했습니다. 영상에서 이상이 없으면 제외 사유/상태에서 "확인 후 유지"를 선택하십시오.${sp.autoLow.length?` ⚠ ${sp.autoLow.join('·')}는 가장 낮은 요추입니다 — 영상에서 구조적 이상이 확인될 때만 제외하십시오.`:''}`]);
+  if (sp && sp.auto.length) warns.push([sp.autoLow.length?'b':'w dt',`${sp.auto.join('·')}: 인접 요추와 T점수 차이 ${thr==='ge'?'≥':'>'} 1.0으로 자동 제외했습니다. 영상에서 이상이 없으면 제외 사유/상태에서 "확인 후 유지"를 선택하십시오.${sp.autoLow.length?` ⚠ ${sp.autoLow.join('·')}는 가장 낮은 요추입니다 — 영상에서 구조적 이상이 확인될 때만 제외하십시오.`:''}`]);
   if (comboMsg) warns.push(['w', comboMsg]);
   if (sp && sp.noT && !sp.missing.length) warns.push(['w',`${sp.inc.filter(v=>v.t==null).map(v=>v.k).join('·')} T점수가 없어 인접 요추 차이(T점수끼리 비교) 검토를 하지 않았습니다.`]);
   if (diffMsg) warns.push(['w', diffMsg]);
@@ -540,8 +540,8 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const spT = sp && sp.usable ? sp.t : null, fnT = sites.filter(s=>/^FN/.test(s.k) && s.t!=null).map(s=>s.t);
   if (spT!=null && fnT.length) { const d = r1(Math.min(...fnT) - spT); if (d>=1.0-1e-9) notes.push(['w',`요추 T점수가 대퇴골경부보다 ${d.toFixed(1)} 낮음 (≥ 1.0): FRAX 주요골다공증골절위험 상향 보정을 고려하십시오.`]); }
   const spApprox = sp && (m==='t' ? sp.approxT : sp.approxZ);
-  if (spApprox && low && low.k==='LSP') warns.push(['w',`요추 ${sp.label} 값은 자동 계산(개별 점수 평균)입니다 — 확정 판정에는 장비값을 "${sp.nEx?'제외 후 합계':'L1–L4 합계'}" 칸에 입력하십시오.`]);
-  if (spApprox && low && low.k==='LSP') { const cut = m==='t' ? [-2.5,-1.0] : [-2.0]; const nc = cut.filter(c=>Math.abs(low[key]-c)<=0.15); if (nc.length) warns.push(['b',`자동 계산값이 판정 경계(${nc.map(f1).join(', ')}) 근처여서 장비값에 따라 판정이 바뀔 수 있습니다.`]); }
+  if (spApprox && low && low.k==='LSP') warns.push(['w dt',`요추 ${sp.label} 값은 자동 계산(개별 점수 평균)입니다 — 확정 판정에는 장비값을 "${sp.nEx?'제외 후 합계':'L1–L4 합계'}" 칸에 입력하십시오.`]);
+  if (spApprox && low && low.k==='LSP') { const cut = m==='t' ? [-2.5,-1.0] : [-2.0]; const nc = cut.filter(c=>Math.abs(low[key]-c)<=0.15); if (nc.length) warns.push(['b dt',`자동 계산값이 판정 경계(${nc.map(f1).join(', ')}) 근처여서 장비값에 따라 판정이 바뀔 수 있습니다.`]); }
   if (fx!=='none' && G.m==='t') notes.push(['b','취약골절 병력: 골밀도와 무관하게 골다공증 치료 대상입니다. 최근 골절(특히 2년 이내)은 초고위험군 평가와 골형성촉진제 우선 고려 대상인지 검토하십시오.']);
   if (m==='t' && cat==='pen' && fx==='none') notes.push(['','골감소증: FRAX(fraxplus.org, 대한민국) 10년 골절위험으로 치료 필요성을 평가하십시오. (국내 치료 기준 미정립, 미국·캐나다: 대퇴골절 ≥ 3% 또는 주요골절 ≥ 20%)']);
   if (!notes.length) notes.push(['g','특이 소견 없음']);
@@ -568,7 +568,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   ins.push(['',`추적검사 간격: ${allNorm?'정상 골밀도 → 2년':'1년 이상'} (스테로이드 3개월 이상·부갑상선항진증 약물치료 시 별도 기준)`]);
   $('ins').innerHTML = ins.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
 
-  if (m==='z' && !G.ped && !menoAmb) { const ts = sites.filter(s=>s.t!=null).map(s=>s.t); if (ts.length && Math.min(...ts) <= -2.5) warns.push(['w',`${G.who}은 Z점수로 판정합니다 — T점수(최저 ${f1(Math.min(...ts))})는 판정에 사용하지 않습니다.`]); }
+  if (m==='z' && !G.ped && !menoAmb) { const ts = sites.filter(s=>s.t!=null).map(s=>s.t); warns.push(['w',`${G.who}은 Z점수로 판정합니다${ts.length ? ` — T점수(최저 ${f1(Math.min(...ts))})는 판정에 사용하지 않습니다` : ''}.`]); }
   if (low && low.k==='RAD') warns.push(['w','최저 부위가 요골 1/3입니다 — 지침상 진단에는 쓰지만 급여 기준(중심골)에는 포함되지 않습니다.']);
   if (sp && sp.keep.length) warns.push(['w',`${sp.keep.join('·')}: 인접 요추와 차이가 기준을 넘지만 판독자 확인으로 포함했습니다.`]);
   if (!low) warns.unshift(['b',`${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다 — ${m==='t'?'T':'Z'}점수를 입력하십시오.`]);
