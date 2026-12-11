@@ -129,13 +129,13 @@ table.dig td.c{text-align:center;font-variant-numeric:tabular-nums}
 @media print{header,nav,#gl{display:none!important}.wrap{display:block}section.sec{break-inside:avoid-page}}
 </style>
 </head>
-<body class="m-both">
+<body class="m-ko">
 <header>
   <h1>ISCD 2023 성인 공식입장 <small>International Society for Clinical Densitometry · 2023 Adult Official Positions (2023년 8월 24일 승인)</small></h1>
   <div class="bar">
     <button class="btn" id="tocbtn" type="button">☰ 목차</button>
     <input type="search" id="q" placeholder="검색 (한글·영문, 예: TBS, LSC, 요골)">
-    <span class="seg" id="mode"><button data-m="both" class="on" type="button">한+영</button><button data-m="ko" type="button">한글</button><button data-m="en" type="button">English</button></span>
+    <span class="seg" id="mode"><button data-m="both" type="button">한+영</button><button data-m="ko" class="on" type="button">한글</button><button data-m="en" type="button">English</button></span>
     <button class="btn" id="onlynew" type="button">2019 이후 신규·개정만</button>
     <button class="btn" id="glbtn" type="button">약어</button>
     <span class="cnt" id="cnt"></span>
@@ -186,7 +186,7 @@ const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 function setMode(m){document.body.classList.remove('m-both','m-ko','m-en');document.body.classList.add('m-'+m);
   document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));LS('iscd-mode',m);}
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-setMode(LS('iscd-mode')||'both');
+setMode('ko');   // 열 때마다 한글로 시작
 $('#onlynew').onclick=function(){this.classList.toggle('on');document.body.classList.toggle('only-new',this.classList.contains('on'));refresh();};
 $('#tocbtn').onclick=e=>{e.stopPropagation();toc.classList.toggle('on');};
 toc.addEventListener('click',e=>{if(e.target.closest('a'))toc.classList.remove('on');});
