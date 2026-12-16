@@ -69,6 +69,7 @@ table.in input.lsc{width:3.8em}
 .verdict .k{font-size:.8rem;font-weight:700;color:var(--mu)}
 .verdict .v{font-size:clamp(1.5rem,3vw,2.05rem);font-weight:800;line-height:1.2;color:var(--vc,var(--ink));margin:4px 0 6px}
 .verdict .d{font-size:.93rem}
+.ins td{vertical-align:top;font-size:.82rem}.ins td:nth-child(1){width:38%;font-weight:700}.ins td:nth-child(1) small{display:block;font-weight:500;color:var(--mu);font-size:.74rem;margin-top:2px}.ins td:nth-child(2){white-space:nowrap}.ins .tag{white-space:normal}.ins .tag{margin:1px 2px 1px 0}
 .dec{margin-top:8px;padding:7px 11px;border-radius:8px;font-size:.95rem;border-left:4px solid var(--ac);background:var(--sf)}
 .dec-g{border-color:var(--ok)}.dec-w{border-color:var(--wn)}.dec-b{border-color:var(--bd)}.dec-p{border-color:var(--pu)}
 .notes{margin:0;padding:0;list-style:none}
@@ -128,6 +129,7 @@ dialog th{background:var(--acs)}
         <option value="holiday">비스포스포네이트 휴약기 중</option>
       </select>
     </div>
+    <div class="row"><span class="lab">환자</span><select id="pt"><option value="F">폐경 후 여성</option><option value="M">남성</option><option value="Fpre">폐경 전 여성</option></select><input type="number" id="age" min="18" max="110" step="1" placeholder="나이"> <span class="hint" style="margin:0">세</span></div>
     <div class="row"><span class="lab" id="durLab">치료 기간</span><input type="number" id="months" min="0" max="240" step="1" placeholder="개월"> <span class="hint" style="margin:0">개월</span></div>
     <div class="row"><span class="lab">치료 중 새 골절</span>
       <select id="fx"><option value="0">없음</option><option value="1">1개</option><option value="2">2개 이상</option></select>
@@ -137,6 +139,8 @@ dialog th{background:var(--acs)}
     <div style="margin-top:8px">
       <label class="chk"><input type="checkbox" id="hxMajor"><span>과거 대퇴골절 또는 척추골절 병력</span></label>
       <label class="chk"><input type="checkbox" id="hxSec"><span>이차골다공증·만성질환·장기 스테로이드 사용</span></label>
+      <div class="row" style="margin:6px 0 0"><span class="lab">골다공증성 골절<br>총 개수</span><select id="fxTot"><option value="">— (치료 중 골절만) —</option><option value="0">0개</option><option value="1">1개</option><option value="2">2개 이상</option></select><span class="hint" style="margin:0">과거 포함 · 급여 인정 부위(대퇴골·척추·요골·상완골·골반골·천골·발목)</span></div>
+      <label class="chk"><input type="checkbox" id="bpNo"><span>비스포스포네이트 사용 불가 (전신 과민반응, eGFR &lt; 30, 약물관련 악골괴사, 비전형대퇴골절)</span></label>
     </div>
   </section>
 
@@ -392,7 +396,7 @@ function render(){
       } else if (goalState==='notmet') {
         const t = T181[dk], unlikely = t && ((preTH!=null && preTH < t[0]-1e-9) || (preLS!=null && preLS < t[1]-1e-9));
         if (mo!=null && mo>=36) dec = ['치료 강화','약 3년 치료에도 목표 미달성 — 더 강력한 약제로 변경 또는 골형성촉진제 추가/전환 고려(제18장).','p'];
-        else if (unlikely) dec = ['치료 강화 고려',`치료 시작 시 T(${preTH!=null?'대퇴골전체 '+f1(preTH):''}${preLS!=null?' 요추 '+f1(preLS):''})가 ${t[2]}로 약 3년 내 목표 달성 확률 50% 이상인 범위(대퇴골전체 ≥ ${t[0]}, 요추 ≥ ${t[1]})보다 낮음 — 더 강력한 약제 또는 골형성촉진제 선행 순차치료 고려(표 18-1).`,'p'];
+        else if (unlikely) dec = ['치료 강화 고려',`치료 시작 시 T(${preTH!=null?'대퇴골전체 '+f1(preTH):''}${preLS!=null?' 요추 '+f1(preLS):''})가 ${t[2]}으로 약 3년 내 목표 달성 확률 50% 이상인 범위(대퇴골전체 ≥ ${t[0].toFixed(1)}, 요추 ≥ ${t[1].toFixed(1)})보다 낮음 — 더 강력한 약제 또는 골형성촉진제 선행 순차치료 고려(표 18-1).`,'p'];
         else dec = ['현재 약제 지속','반응이 있고 치료 기간이 짧음 — 약 3년 내 목표 달성을 기대하며 지속, 매년 재평가. 3년에도 미달성이면 치료 강화(제18장).','g'];
       } else dec = ['현재 약제 지속','반응 있음 — 치료 시작 1–2년 후 DXA로 목표 달성 여부를 평가하십시오(제18장).','g'];
     }
@@ -416,7 +420,8 @@ function render(){
     if (cat==='insuf' && D.c==='ana') recs.push(['w','이행도·주사 방법·칼슘/비타민D·이차 원인을 확인하십시오. 골형성촉진제 사용 중 치료실패의 정의는 확립되지 않았습니다.']);
     if (goalTxt) recs.push([goalState==='notmet'?'p':'g', goalTxt]);
     // 휴약기 (제21장)
-    if (D.bp && mo!=null) {
+    // 약제 변경·치료 강화가 결정된 경우 휴약기 안내는 해당 없음
+    if (D.bp && mo!=null && !(dec && /강화|변경/.test(dec[0]))) {
       const yrs = D.hol/12;
       if (mo >= D.hol) {
         const hi = []; if (sites.some(s=>s.t1!=null&&s.t1<=-2.5)) hi.push('치료 후에도 T ≤ −2.5'); if ($('hxMajor').checked) hi.push('과거 대퇴·척추골절'); if ($('hxSec').checked) hi.push('이차골다공증·장기 스테로이드'); if (fx>0) hi.push('치료 중 골절');
@@ -430,12 +435,51 @@ function render(){
     if (cat==='restart') recs.push(['b','비스포스포네이트 재치료 또는 골절위험에 맞춘 약제 선택(고위험군 알고리즘, 제19장).']);
     if (D.c!=='hol') recs.push(['','추적: DXA는 치료 시작 1–2년 후 같은 기기로, VFA로 무증상 척추골절 확인, 골표지자는 이행도·반응 확인에 보조로 사용(제18장).']);
   }
+  // ---- 초고위험군 (표 19-1) ----
+  const age = num('age'), pt = $('pt').value, fxTotSel = $('fxTot').value, fxTot = fxTotSel==='' ? fx : Math.max(+fxTotSel, fx);
+  const preFN = (sites.find(s=>s.k==='FN')||{}).t0;
+  const vhr = [];
+  const preMin = [preTH, preLS, preFN].filter(v=>v!=null);
+  if (D && D.c!=='hol') {
+    if (preMin.length && Math.min(...preMin) <= -3.0+1e-9) vhr.push(`치료 시작 시 T ≤ −3.0 (${f1(Math.min(...preMin))})`);
+    else if (sites.some(s=>s.t1!=null && s.t1<=-3.0+1e-9)) vhr.push(`현재 T ≤ −3.0 (${f1(Math.min(...sites.filter(s=>s.t1!=null).map(s=>s.t1)))})`);
+    if (fx>0) vhr.push('골다공증 치료 중 발생한 골절');
+    if (fxTot>=2) vhr.push('다발골절');
+    if (fx>0 && $('hxSec').checked) vhr.push('뼈에 나쁜 약제(스테로이드 등) 사용 중 골절');
+  }
+  // ---- 강화·변경 시 선택지별 급여 가능 여부 (제34장, 고시 제2026-42호·제2022-207호) ----
+  if (dec && /강화|변경|순차/.test(dec[0]) && D && D.c!=='hol') {
+    const cen = sites.filter(s=>s.t1!=null && (s.k==='LS'||s.k==='TH'||s.k==='FN')), lowT = cen.length ? Math.min(...cen.map(s=>s.t1)) : null;
+    const tOK = lowT!=null ? lowT<=-2.5+1e-9 : null;
+    const priorAR = D.c==='ar' && dk!=='dmab' && dk!=='hrt';   // 기존 BP 또는 SERM
+    const ineff = priorAR && mo!=null && mo>=12 && fx>0;      // 효과 없음 = 1년 이상 충분한 투여에도 새 골절
+    const bpNo = $('bpNo').checked;
+    const ck = (v, txt) => v===null ? `<span class="tag t-na">? ${txt}</span>` : v ? `<span class="tag t-up">✓ ${txt}</span>` : `<span class="tag t-dn">✗ ${txt}</span>`;
+    const ageOK = age==null ? null : age>=65, pmw = pt==='F';
+    const failOK = (D.bp || dk==='serm') ? (ineff || bpNo) : bpNo ? true : null;
+    const failRomo = D.bp ? (ineff || bpNo) : bpNo ? true : null;
+    const all = arr => arr.includes(false) ? false : arr.includes(null) ? null : true;
+    const res = v => v===true ? '<b style="color:var(--ok)">급여 가능</b>' : v===false ? '<b style="color:var(--bd)">급여 불가(비급여)</b>' : '<b style="color:var(--wn)">확인 필요</b>';
+    const dmabOK = tOK===true || fxTot>0 ? true : tOK===false ? false : null;
+    const rows = [];
+    if (dk!=='dmab') rows.push(['데노수맙', res(dmabOK), [ck(tOK,'중심골 T ≤ −2.5'), fxTot>0?ck(true,'또는 골다공증성 골절'):''].join(' '), 'T ≤ −2.5는 1년(2회), 골절은 3년(6회) 단위, 추적에서 T ≤ −2.5면 계속']);
+    if (dk!=='ivBP') rows.push(['졸레드로네이트', res(dmabOK), ck(tOK,'중심골 T ≤ −2.5 또는 골절'), 'T ≤ −2.5 1회, 골절 3회']);
+    const tp = all([ageOK, tOK, fxTot>=2, failOK]);
+    rows.push(['테리파라타이드 (포스테오)', res(tp), [ck(ageOK,'65세 이상'), ck(tOK,'T ≤ −2.5'), ck(fxTot>=2,'골다공증성 골절 2개 이상'), ck(failOK,'BP·SERM 1년 이상 투여 중 새 골절 또는 BP 사용 불가')].join(' '), '최대 24개월, 일생 1회']);
+    if (pt!=='M') { const tb = all([ageOK, pmw, tOK, fxTot>=2, failOK]);
+      rows.push(['테리파라타이드 아세테이트 (테리본)', res(tb), [ck(ageOK&&pmw,'65세 이상 폐경 후 여성'), ck(tOK,'T ≤ −2.5'), ck(fxTot>=2,'골절 2개 이상'), ck(failOK,'BP·SERM 효과 없음/사용 불가')].join(' '), '최대 72주, 일생 1회']);
+      const rm = all([ageOK, pmw, tOK, fxTot>=2, failRomo]);
+      rows.push(['로모소주맙', res(rm), [ck(ageOK&&pmw,'65세 이상 폐경 후 여성'), ck(tOK,'T ≤ −2.5'), ck(fxTot>=2,'골절 2개 이상'), ck(failRomo,'BP 1년 이상 투여 중 새 골절 또는 사용 불가')].join(' '), '12회, 1년 이내 심근경색·뇌졸중 주의, 종료 후 1개월 내 골흡수억제제 전환']); }
+    if (dk==='dmab') rows.unshift(['※ 데노수맙 → 테리파라타이드 단독','<b style="color:var(--bd)">금기</b>','','데노수맙 유지하며 추가 또는 로모소주맙']);
+    recs.push(['p', `<b>강화·변경 선택지의 급여 가능 여부</b> (진료지침 2026 제34장)<table class="out ins"><tr><th>약제</th><th>급여</th><th>조건</th></tr>${rows.map(r=>`<tr><td>${r[0]}${r[3]?`<small>${r[3]}</small>`:''}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><span class="hint">급여상 "효과 없음"은 1년 이상 충분히 투여했는데도 새 골절이 생긴 경우입니다. 과거 골절은 골다공증성 골절 자료를 첨부해야 합니다. 나이·골절 총수를 입력하면 판정이 정확해집니다.</span>`]);
+  }
+  if (vhr.length) recs.unshift(['b', `<b>초고위험군</b> (<span class="tr">표 19-1</span>): ${vhr.join(', ')} — 골형성촉진제를 일차 약제로 우선 고려하는 군입니다(제19장). 급여 조건은 아래 표를 확인하십시오.`]);
   if (dec) recs.unshift([dec[2], `<b>치료 결정: ${dec[0]}</b> — ${dec[1]}`]);
   $('recs').innerHTML = recs.length ? recs.map(([c,t])=>`<li class="${c}">${t}</li>`).join('') : '<li>—</li>';
 
   const [vc,vb] = V[cat]||V.hold;
   $('verdict').style.setProperty('--vc',vc); $('verdict').style.setProperty('--vb',vb);
-  $('verdict').innerHTML = `<div class="k">${D?D.n:'약제 미선택'}${mo!=null?` · ${dk==='holiday'?'휴약':'치료'} ${mo}개월`:''}${D&&D.c==='ar'&&cat==='fail'&&!preOK?' · 판단 전 확인 미완료':''}</div><div class="v">${title}</div>${desc?`<div class="d">${desc}</div>`:''}${basis?`<div class="hint">${basis}</div>`:''}${goalLabel?`<div class="d" style="margin-top:6px">치료목표: <b>${goalLabel}</b></div>`:''}${dec?`<div class="dec dec-${dec[2]}">치료 결정: <b>${dec[0]}</b></div>`:''}`;
+  $('verdict').innerHTML = `<div class="k">${D?D.n:'약제 미선택'}${mo!=null?` · ${dk==='holiday'?'휴약':'치료'} ${mo}개월`:''}${D&&D.c==='ar'&&cat==='fail'&&!preOK?' · 판단 전 확인 미완료':''}</div><div class="v">${title}</div>${desc?`<div class="d">${desc}</div>`:''}${basis?`<div class="hint">${basis}</div>`:''}${goalLabel?`<div class="d" style="margin-top:6px">치료목표: <b>${goalLabel}</b></div>`:''}${vhr.length?`<div class="d" style="margin-top:6px"><span class="tag t-dn">초고위험군</span> <span class="hint">${vhr.join(' · ')}</span></div>`:''}${dec?`<div class="dec dec-${dec[2]}">치료 결정: <b>${dec[0]}</b></div>`:''}`;
 
   // ---- EMR ----
   if (D && cat!=='hold') {
@@ -446,6 +490,7 @@ function render(){
     emr.push(`치료 중 새 골절: ${['없음','1개','2개 이상'][fx]}`);
     emr.push(`→ ${title}${desc?': '+desc.replace(/<[^>]+>/g,''):''}`);
     if (goalLabel) emr.push(`치료목표: ${goalLabel}`);
+    if (vhr.length) emr.push(`초고위험군(표 19-1): ${vhr.join(', ')}`);
     if (dec) emr.push(`치료 결정: ${dec[0]} — ${dec[1].replace(/<[^>]+>/g,'')}`);
     emr.push('(대한골대사학회 골다공증 진료지침 2026)');
     $('emr').textContent = emr.join('\n'); $('cpBtn').disabled=false;
@@ -462,11 +507,29 @@ const TABLES = {
   <tr><th>도달 목표</th><td>β-CTX &lt; 0.261 ng/mL<br>P1NP &lt; 40 µg/L</td><td>정상 상한치 이상 상승</td></tr></table>
   <p class="hint">기저치가 없으면 비스포스포네이트는 폐경전 여성 정상 범위 중앙값 이하(국내 CTX 0.261 ng/mL, P1NP 40 µg/L 이하)를 의미 있는 반응으로 판단. 테리파라타이드는 정상 상한(69 µg/L) 이상 증가 시 적정. 골절 후 6개월까지 골표지자 상승 가능. 로모소주맙은 치료목표치 미확립.</p>`],
  '7-2':['표 7-2. 이차골다공증 감별을 위한 기본 검사','제7장, 48쪽',`<table><tr><th>검사항목</th><th>감별질환</th></tr><tr><td>일반혈액검사</td><td>빈혈, 백혈병</td></tr><tr><td>간기능검사/신기능검사</td><td>간기능부전/신기능부전</td></tr><tr><td>알칼리성인산염분해효소</td><td>파제트병, 골연화증</td></tr><tr><td>총 단백질, 알부민</td><td>다발골수종(빈혈, 알부민/글로블린 비율 역전)</td></tr><tr><td>칼슘, 인</td><td>부갑상선항진증, 부갑상선저하증, 골연화증</td></tr><tr><td>갑상선기능검사(TSH, 유리 T4)</td><td>갑상선기능항진증</td></tr><tr><td>24시간 소변 칼슘, 나트륨, 크레아티닌</td><td>고칼슘뇨증</td></tr><tr><td>부갑상선호르몬(PTH)</td><td>부갑상선항진증, 부갑상선저하증</td></tr><tr><td>25(OH)D농도</td><td>비타민D 결핍증, 골연화증</td></tr><tr><td>총 테스토스테론, 성선자극호르몬</td><td>남성 성선저하증</td></tr></table>`],
+ '19-1':['표 19-1. 골절위험군 분류','제19장, 128쪽',`<table><tr><th>저위험군</th><td>취약골절이 없고, 골밀도 T점수 −1.0 이상, FRAX 10년 대퇴골절위험 &lt; 3%, 주요골다공증골절위험 &lt; 20%</td></tr>
+  <tr><th>중위험군</th><td>취약골절이 없고, T점수 −1.0 미만 −2.5 초과, FRAX 대퇴골절 &lt; 3%, 주요골절 &lt; 20%</td></tr>
+  <tr><th>고위험군</th><td>취약골절이 있거나, T점수 −2.5 이하, 혹은 FRAX 대퇴골절 3% 이상 또는 주요골절 20% 이상</td></tr>
+  <tr><th>초고위험군</th><td>최근 12개월 내 취약골절, 골다공증 치료 중 발생한 골절, 다발골절, 뼈에 나쁜 영향을 미치는 약제 사용 중 발생한 골절(예: 글루코코티코이드), 골밀도 T점수 −3.0 이하, 낙상의 고위험군 또는 손상을 동반한 낙상, FRAX 골절위험이 매우 높은 경우(대퇴골절 4.5% 이상 또는 주요골절 30% 이상)</td></tr></table>
+  <p class="hint">초고위험군: 테리파라타이드·로모소주맙을 일차 약제로 우선 고려, 데노수맙·졸레드로네이트도 사용 가능(제19장).</p>`],
  '18-1':['표 18-1. 약 3년 치료 후 T점수 > −2.5 달성 확률 ≥ 50%인 최저 기저 T점수','제18장, 123쪽',`<table><tr><th>치료법</th><th>대퇴골전체</th><th>요추</th></tr><tr><td>알렌드로네이트 단독</td><td>−2.7</td><td>−3.0</td></tr><tr><td>데노수맙 단독</td><td>−2.8</td><td>−3.1</td></tr><tr><td>로모소주맙 → 알렌드로네이트</td><td>−2.9</td><td>−3.5</td></tr><tr><td>아발로파라타이드 → 알렌드로네이트</td><td>−2.9</td><td>−3.5</td></tr><tr><td>로모소주맙 → 데노수맙</td><td>−3.1</td><td>−3.7</td></tr></table><p class="hint">기저 T점수가 목표와 차이가 크면 골형성촉진제 선행 순차치료를 적극 고려(제18장).</p>`],
 };
+const TREF_RE = /표 (\d+-\d+(?:·(?:표 )?\d+-\d+)*)/g;
 function linkTables(root){
+  // 1) 표시용 span.tr → 버튼
   root.querySelectorAll('span.tr').forEach(sp => { const k = sp.textContent.replace('표','').trim(); if (!TABLES[k]) return;
     const b = document.createElement('button'); b.type='button'; b.className='tref'; b.dataset.t=k; b.textContent=sp.textContent; sp.replaceWith(b); });
+  // 2) 본문 텍스트의 "표 X-Y" → 버튼 (등록된 표만)
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    !n.nodeValue.includes('표 ') || n.parentElement.closest('pre,script,style,button,textarea,select,option,.tref,#tblDlg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n => {
+    const t = n.nodeValue; TREF_RE.lastIndex = 0; if (!TREF_RE.test(t)) return; TREF_RE.lastIndex = 0;
+    let hit = false;
+    const html = escH(t).replace(TREF_RE, m => m.replace(/\d+-\d+/g, k => TABLES[k] ? (hit = true, `<button type="button" class="tref" data-t="${k}" title="${TABLES[k][0]} 보기">${k}</button>`) : k));
+    if (!hit) return;
+    const sp = document.createElement('span'); sp.innerHTML = html; n.replaceWith(...sp.childNodes);
+  });
 }
 document.addEventListener('click', e => { const b = e.target.closest('.tref'); if (!b) return;
   const [t,src,body] = TABLES[b.dataset.t]; $('tblTtl').textContent=t; $('tblBody').innerHTML = body+`<p class="hint" style="margin-top:10px">출처: 대한골대사학회 골다공증 진료지침 2026, ${src}</p>`; $('tblDlg').showModal(); });
@@ -547,7 +610,7 @@ const EX = [
    {drug:'oralBP',months:4,ctx0:0.60,ctx1:0.25,btmMo:3},1,{fxEarly:1}],
  ['경구 비스포스포네이트','oralBP-hol','5년째 연례 검사 · 휴약기 고려','66세 여성, 치료 시작 시 대퇴골전체 T −2.6. 알렌드로네이트 5년 2개월, 이번 연례 검사 대퇴골전체 −2.0(작년 −2.1), 골절력 없음. <b>예상: 목표 달성, 휴약기 고려 가능</b>.',
    {drug:'oralBP',months:62,interval:12,b0_TH:0.693,b1_TH:0.700,t0_TH:-2.1,t1_TH:-2.0,b0_LS:0.835,b1_LS:0.842,t0_LS:-2.1,t1_LS:-2.0,pre_TH:-2.6,pre_LS:-2.4}],
- ['경구 비스포스포네이트','oralBP-nohol','6년째 연례 검사 · 휴약기 부적합','75세 여성, 과거 척추골절, 알렌드로네이트 6년, 대퇴골전체 T −2.7 지속, CTX 0.20(억제 유지). <b>예상: 약 3년 이상 치료에도 목표 미달성 → 치료 강화(타 기전 약제 전환) 고려, 휴약기 부적합</b>.',
+ ['경구 비스포스포네이트','oralBP-nohol','6년째 연례 검사 · 목표 미달성 → 치료 강화','75세 여성, 과거 척추골절, 알렌드로네이트 6년, 대퇴골전체 T −2.7 지속, CTX 0.20(억제 유지). <b>예상: 약 3년 이상 치료에도 목표 미달성 → 치료 강화(타 기전 약제 전환). 고위험 요인이 있어 휴약 대상도 아님</b>.',
    {drug:'oralBP',months:72,interval:12,b0_TH:0.630,b1_TH:0.633,t0_TH:-2.7,t1_TH:-2.7,ctx1:0.20,pre_TH:-3.0},0,{hxMajor:1}],
  ['주사 비스포스포네이트','ivBP-1y','졸레드로네이트 1년 · 반응 양호','71세 여성, 치료 시작 시 대퇴골전체 T −2.8. 졸레드로네이트 1회 후 1년, 요추 +4.4%, 대퇴골전체 +2.1%(−2.6), CTX −70%. <b>예상: 치료 반응 있음, 목표는 아직 미달성 → 지속 후 매년 평가</b>.',
    {drug:'ivBP',months:12,interval:12,b0_TH:0.625,b1_TH:0.638,t0_TH:-2.8,t1_TH:-2.6,b0_LS:0.760,b1_LS:0.793,t0_LS:-2.8,t1_LS:-2.5,ctx0:0.50,ctx1:0.15,btmMo:6}],
@@ -586,6 +649,7 @@ $('exSel').addEventListener('change', e => {
   if (!ex) { $('exDesc').hidden = true; return; }
   const [, , , desc, v, fx=0, opt={}] = ex;
   for (const k in v) { if (k==='drug') $('drug').value = v[k]; else $(k).value = v[k]; }
+  const am = desc.match(/(\d+)세 (여성|남성)/); if (am && v.age==null) { $('age').value = am[1]; $('pt').value = am[2]==='남성' ? 'M' : 'F'; }
   $('fx').value = String(fx); $('fxEarly').checked = !!opt.fxEarly; $('hxMajor').checked = !!opt.hxMajor; $('hxSec').checked = !!opt.hxSec; $('consec').checked = !!opt.consec;
   document.querySelectorAll('.pre').forEach(c => c.checked = !!opt.pre);
   $('exDesc').innerHTML = desc; $('exDesc').hidden = false; render();
