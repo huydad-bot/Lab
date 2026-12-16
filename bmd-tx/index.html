@@ -33,6 +33,7 @@ header .glN{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;
 .glHd{position:sticky;top:0;background:var(--acs);color:var(--ac);font-weight:700;font-size:.78rem;padding:6px 12px}
 .glIt{padding:8px 12px;border-bottom:1px solid var(--ln)}.glIt b{color:var(--ac)}
 .glA{display:inline-block;margin-left:6px;font-size:.74rem;color:var(--mu)}
+.glL{display:inline-block;margin-top:3px;font-size:.8rem;color:var(--ac);font-weight:700;text-decoration:underline}
 .glBox mark{background:#FFE58A;color:#16212B;border-radius:2px}
 section.card.exCard{background:var(--acs);border:1.5px solid var(--ac)}
 .exCard select{width:100%;font-weight:600;border-color:var(--ac)}
@@ -583,6 +584,7 @@ document.querySelectorAll('dialog').forEach(d => { d.addEventListener('click', e
 $('helpBtn').addEventListener('click', () => $('helpDlg').showModal());
 // ===== 용어 검색 =====
 const GLOSS = [
+ ['FRAX','FRAX®, FRAXplus®, 골절위험평가, fracture risk assessment','WHO의 10년 골절 확률 계산 도구 — 주요골다공증골절(척추·대퇴·요골·상완골)과 대퇴골절 확률을 계산. 골밀도는 대퇴골경부만 입력. 골절위험군 분류(<span class="tr">표 19-1</span>)와 치료 대상 선정에 쓰며, 이미 치료 중인 환자의 반응 평가 도구는 아님. FRAXplus®는 최근 골절, 글루코코티코이드 용량, 요추-대퇴 T점수 불일치, TBS, 낙상, 당뇨병 유병기간 등을 추가 보정(제6장).','https://www.fraxplus.org/calculation-tool'],
  ['LSC','최소유의변화값, least significant change','이 값 이상의 변화여야 의미 있는 변화로 인정. 기관 정밀오차 × 2.77(약 2.8)로 구하며, 30명 2회 또는 15명 3회 반복 측정으로 정밀도를 얻음. ISCD 허용 상한: 요추 5.3%, 대퇴골전체 5.0%, 대퇴골경부 6.9%(제4장).'],
  ['정밀오차','precision error, CV','같은 사람을 반복 측정할 때의 오차. LSC 계산의 기초이며 검사자마다 구함.'],
  ['RCV','참고변화값, reference change value','골표지자의 생물학적·분석 변동을 넘는 변화 기준. β-CTX 30%, P1NP 20%, TRACP5b 14–26%, BALP 20–24%(표 5-2).'],
@@ -620,7 +622,7 @@ const glShow = () => {
     .map(g => [g, !q ? 0 : g[0].toLowerCase().includes(q) ? 0 : g[1].toLowerCase().includes(q) ? 1 : 2]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
   const hl = t => { t = escH(t); if (!q) return t; const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'); return t.replace(re, m=>`<mark>${m}</mark>`); };
   $('glBox').innerHTML = `<div class="glHd">${q?`"${escH(raw)}" 검색 결과 ${hit.length}개`:`전체 용어 ${GLOSS.length}개`}</div>` +
-    (hit.length ? hit.map(([t,a,d]) => `<div class="glIt"><b>${hl(t)}</b><span class="glA">${hl(a)}</span><div>${hl(d)}</div></div>`).join('') : '<div class="glIt">일치하는 용어가 없습니다.</div>');
+    (hit.length ? hit.map(([t,a,d,u]) => `<div class="glIt"><b>${hl(t)}</b><span class="glA">${hl(a)}</span><div>${hl(d.replace(/<[^>]+>/g,''))}</div>${u?`<a class="glL" href="${u}" target="_blank" rel="noopener">🔗 ${u.replace('https://','')}</a>`:''}</div>`).join('') : '<div class="glIt">일치하는 용어가 없습니다.</div>');
   $('glBox').hidden = false; linkTables($('glBox'));
 };
 $('glQ').addEventListener('input', e => { e.stopPropagation(); glShow(); });
