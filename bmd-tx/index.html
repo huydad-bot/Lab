@@ -136,7 +136,7 @@ dialog th{background:var(--acs)}
         <tr><td>대퇴골경부<small>Femoral neck</small></td><td><input type="number" id="i_tFN" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_zFN" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_bFN" step="0.001" min="0.2" max="2.5"></td></tr>
       </tbody>
     </table></div>
-    <p class="hint">폐경 후 여성·50세 이상 남성은 T점수, 폐경 전 여성·50세 미만 남성은 Z점수로 평가합니다. BMD(g/cm²)는 치료반응 평가로 넘길 때 기저값으로 쓰입니다.</p>
+    <p class="hint">폐경 후 여성·50세 이상 남성은 T점수, 폐경 전 여성·50세 미만 남성은 Z점수로 평가합니다. 폐경 후 여성·50세 이상 남성의 Z점수는 선택 입력 — 진단·치료 결정에는 쓰지 않고, Z ≤ −2.0이면 이차 원인 검사 단서로만 씁니다. BMD(g/cm²)는 치료반응 평가로 넘길 때 기저값으로 쓰입니다.</p>
   </section>
   <section class="card">
     <h2><span class="n">3</span>골절</h2>
@@ -1233,7 +1233,14 @@ function renderInit(){
   // ===== 기본 관리 =====
   if (cat && cat!=='hold') {
     base.push(['', '칼슘(식이 포함)·비타민D 충분히, 규칙적 운동(근력·균형), 금연·절주, 낙상 예방.']);
-    base.push(['', `이차 원인 기본 검사(<span class="tr">표 7-2</span>)${young?' — 특히 중요':''}. 치료 전 골표지자(β-CTX·P1NP, 공복 오전 채혈)를 측정해 두면 반응 평가가 정확해집니다.`]);
+    // 이차 원인 검사: 치료 대상(고위험 이상·GIOP 치료·젊은 환자)이거나 Z ≤ −2.0·골절·급격한 골소실 의심일 때. 저·중위험군은 선별적으로
+    const needTx = effCat==='hr' || effCat==='vhr' || giopTreat || cat==='young' || (male && hypog) || earlyMeno;
+    const lowZ = minZ!=null && minZ<=-2.0+1e-9;
+    if (needTx || lowZ || anyFx) {
+      base.push(['', `이차 원인 기본 검사(<span class="tr">표 7-2</span>)${young?' — 특히 중요':lowZ?` — Z ${f1(minZ)} ≤ −2.0(연령 기대치 이하)${young?'':': 폐경 후 여성·50세 이상 남성에서 진단·치료 기준은 아니지만 이차 원인의 단서'}`:''}.${(effCat==='hr'||effCat==='vhr'||giopTreat)?' 치료 전 골표지자(β-CTX·P1NP, 공복 오전 채혈)를 측정해 두면 반응 평가가 정확해집니다.':''}`]);
+    } else {
+      base.push(['', `이차 원인 검사는 <b>일상적으로 모두 할 필요는 없습니다</b> — 병력·진찰에서 의심 소견(체중 감소, 내분비·위장관·신장 질환, 약제 등)이 있거나, Z ≤ −2.0, 추적에서 예상보다 빠른 골소실이 있을 때 <span class="tr">표 7-2</span> 검사를 시행합니다. 기본으로는 혈청 칼슘·크레아티닌·25(OH)D 정도면 충분합니다.${provisional?'':''} 약물치료 대상이 아니므로 골표지자 측정도 필요하지 않습니다.`]);
+    }
     if (effCat==='hr' || effCat==='vhr' || giopTreat) {
       base.push(['', 'VFA 또는 척추 측면 X선으로 무증상 척추골절 확인(골절 수가 급여·위험군을 바꿀 수 있음).']);
       // 추적·투약 안내는 사용 가능한 후보 약제(선택 약제가 있으면 그 약제)만 대상으로
