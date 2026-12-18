@@ -960,8 +960,9 @@ function renderInit(){
   ['aln','ris','ibn','zol','dmab','serm','hrt','tptd','teri','romo'].forEach(k=>U[k]={st:'ok',note:[]});
   if (bpHyp) ['aln','ris','ibn','zol'].forEach(k=>use(k,'no','BP 과민반응'));
   if (onj) { ['aln','ris','ibn','zol'].forEach(k=>use(k,'no','MRONJ·비전형대퇴골절')); use('dmab','warn','MRONJ·비전형대퇴골절은 데노수맙에서도 발생 — 개별 평가'); }
-  if (renal!=null && renal<35) { use('aln','no',`${renalLbl} < 35 권장되지 않음`); use('zol','no',`${renalLbl} < 35 금기`); }
-  if (renal!=null && renal<30) { use('ris','no',`${renalLbl} < 30 권장되지 않음`); use('ibn','no',`${renalLbl} < 30 권장되지 않음`); }
+  if (renal!=null && renal<35) { use('aln','no',`${renalLbl}: 35 미만 권장되지 않음`); use('zol','no',`${renalLbl}: 35 미만 금기`); }
+  if (renal!=null && renal>=30 && renal<35) { use('ris','warn',`${renalLbl}: 30–34 사용 가능(용량 조절 불필요) — 경계 신기능, 정기 모니터링·30 미만이면 중단`); use('ibn','warn',`${renalLbl}: 30–34 사용 가능 — 경계 신기능, 정기 모니터링`); }
+  if (renal!=null && renal<30) { use('ris','no',`${renalLbl}: 30 미만 금기(중증 신장애)`); use('ibn','no',`${renalLbl}: 30 미만 권장되지 않음`); }
   if (eso) { use('aln','warn','식도 질환·직립 불가 — 경구 대신 주사 BP 고려'); use('ris','warn','식도 질환·직립 불가'); }
   if (!pmw) { use('ibn','na','허가: 폐경 후 여성'); use('serm','na','허가: 폐경 후 여성'); }
   if (male) use('hrt','na','남성 해당 없음');
@@ -1022,7 +1023,7 @@ function renderInit(){
   }
   if (cat==='young' && gcOn) drugs.push(['w', `글루코코르티코이드 사용 중인 ${title}: 취약골절이 있거나 Z < −3.0(급여 기준)·급격한 골소실이 있으면 경구 비스포스포네이트 등 약물치료를 고려합니다(ACR 2022). 가임기 여성은 약제 선택에 주의하십시오.`]);
   if (cat && cat!=='hold') {
-    if (hypoCa) drugs.push(['w', '저칼슘혈증·비타민D 결핍을 먼저 교정한 뒤 시작하십시오(특히 데노수맙·졸레드로네이트·로모소주맙).']);
+    if (hypoCa) { const hc = ['dmab','zol','romo'].filter(can).map(k=>DN[k]); drugs.push(['w', `저칼슘혈증·비타민D 결핍을 먼저 교정한 뒤 시작하십시오${hc.length?`(특히 ${hc.join('·')})`:''}.`]); }
     if ((effCat==='vhr'||effCat==='hr') && can('dmab')) drugs.push(['', '데노수맙을 선택하면 중단 시 반동성 골소실이 있으므로 장기 계획(중단 시 6개월 시점 BP 전환)을 함께 세우십시오.']);
     if (fxConflict) drugs.push(['w', '골절 총 개수를 0개로 골랐지만 골절 항목이 체크되어 있어 1개 이상으로 계산했습니다.']);
   }
@@ -1082,8 +1083,20 @@ function renderInit(){
     base.push(['', `이차 원인 기본 검사(<span class="tr">표 7-2</span>)${young?' — 특히 중요':''}. 치료 전 골표지자(β-CTX·P1NP, 공복 오전 채혈)를 측정해 두면 반응 평가가 정확해집니다.`]);
     if (effCat==='hr' || effCat==='vhr' || giopTreat) {
       base.push(['', 'VFA 또는 척추 측면 X선으로 무증상 척추골절 확인(골절 수가 급여·위험군을 바꿀 수 있음).']);
-      base.push(['', '추적: 골표지자 골흡수억제제 3–6개월(CTX)·6개월(P1NP), 테리파라타이드 1–3개월, 로모소주맙 1개월(<span class="tr">표 5-3</span>). DXA는 치료 시작 1–2년 후 같은 기기로(급여 추적 간격 1년 이상).']);
-      base.push(['', '경구 비스포스포네이트: 아침 공복, 물 한 컵, 30분 이상 직립. 주사 골흡수억제제 전 치과 상태 확인(약물관련 악골괴사).']);
+      // 추적·투약 안내는 사용 가능한 후보 약제(선택 약제가 있으면 그 약제)만 대상으로
+      const CH = {oralBP:['aln','ris','ibn'], ivBP:['zol'], ibnIV:['ibn'], dmab:['dmab'], serm:['serm'], hrt:['hrt'], tptd:['tptd'], teri:['teri'], romo:['romo']};
+      const pool = effCat==='vhr' ? ['romo','tptd','teri','dmab','zol'] : effCat==='hr' ? ['aln','ris','zol','dmab','ibn','serm'] : ['aln','ris','zol','dmab'].concat(giop==='vhr'?['tptd','romo']:[]);
+      const choice = $('i_choice').value, cand = (choice ? CH[choice] : pool).filter(can);
+      const has = (...ks) => ks.some(k=>cand.includes(k));
+      const btm = [has('aln','ris','ibn','zol','dmab','serm','hrt') ? '골흡수억제제 CTX 3–6개월·P1NP 6개월' : null, has('tptd','teri') ? '테리파라타이드 P1NP 1–3개월' : null, has('romo') ? '로모소주맙 1개월' : null].filter(Boolean);
+      base.push(['', `추적: ${btm.length?`골표지자 ${btm.join(', ')}(<span class="tr">표 5-3</span>). `:''}DXA는 치료 시작 1–2년 후 같은 기기로(급여 추적 간격 1년 이상).`]);
+      const adm = [has('aln','ris') || (has('ibn') && choice!=='ibnIV') ? '경구 비스포스포네이트: 아침 공복, 물 한 컵, 30분 이상 직립.' : null,
+        has('zol','dmab') || choice==='ibnIV' ? '주사 골흡수억제제 시작 전 치과 상태 확인(약물관련 악골괴사).' : null,
+        has('dmab') ? '데노수맙: 시작 전 혈청 칼슘·비타민D 확인, 6개월마다 지연 없이 투여.' : null,
+        has('zol') ? '졸레드로네이트: 투여 전 신기능(CrCl) 확인, 첫 투여 후 급성기 반응(발열·근육통) 설명.' : null,
+        has('tptd','teri') ? '테리파라타이드: 투여 후 혈청 칼슘 확인, 기립성 저혈압 주의.' : null,
+        has('romo') ? '로모소주맙: 심혈관 위험 재확인, 매월 피하주사 12회.' : null].filter(Boolean);
+      if (adm.length) base.push(['', adm.join(' ')]);
     }
     $('iBase').innerHTML = base.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
   } else $('iBase').innerHTML = '<li>—</li>';
