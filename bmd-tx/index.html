@@ -96,6 +96,7 @@ header .mode{display:flex;gap:6px;margin:6px 0 4px}header .mode .hbtn{font-size:
 main[hidden]{display:none}
 .ins.testo td:nth-child(2){white-space:normal}.ins.testo td:nth-child(1){width:34%}
 .helpTabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px;position:sticky;top:0;background:var(--sf);padding:6px 0;z-index:1}.helpTabs .sb[aria-pressed=true]{background:var(--ac);color:#fff}
+#qnaDlg details{border:1px solid var(--ln);border-radius:8px;margin:6px 0;background:var(--sf)}#qnaDlg summary{cursor:pointer;padding:8px 12px;font-weight:700;list-style-position:inside}#qnaDlg details[open] summary{border-bottom:1px solid var(--ln);background:var(--acs)}#qnaDlg details>div{padding:4px 14px 10px}#qnaDlg details p{margin:6px 0}#qnaDlg mark{background:#FFE58A;color:#16212B}
 dialog::backdrop{background:rgba(10,20,30,.45)}
 dialog .hd{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--sf)}
 dialog .hd h2{margin:0;font-size:1.05rem}
@@ -110,7 +111,7 @@ dialog th{background:var(--acs)}
 </head>
 <body>
 <header>
-  <div class="ttl"><h1>골다공증 초기 치료·치료반응 평가</h1><button type="button" class="hbtn" id="helpBtn">사용법</button><a class="hbtn" href="https://huydad-bot.github.io/Lab/bmd/" target="_blank" rel="noopener" title="골밀도 자동 판정 프로그램 열기">진단</a><div class="gl"><input type="search" id="glQ" placeholder="용어 검색 (예: LSC)" aria-label="용어 검색" autocomplete="off"><span class="glN" id="glN" title="등록된 용어 수"></span><div class="glBox" id="glBox" hidden></div></div></div>
+  <div class="ttl"><h1>골다공증 초기 치료·치료반응 평가</h1><button type="button" class="hbtn" id="helpBtn">사용법</button><button type="button" class="hbtn" id="qnaBtn">Q&amp;A</button><a class="hbtn" href="https://huydad-bot.github.io/Lab/bmd/" target="_blank" rel="noopener" title="골밀도 자동 판정 프로그램 열기">진단</a><div class="gl"><input type="search" id="glQ" placeholder="용어 검색 (예: LSC)" aria-label="용어 검색" autocomplete="off"><span class="glN" id="glN" title="등록된 용어 수"></span><div class="glBox" id="glBox" hidden></div></div></div>
   <div class="mode" role="group" aria-label="모드"><button type="button" class="hbtn" data-mode="init" aria-pressed="true">① 초기 치료</button><button type="button" class="hbtn" data-mode="eval" aria-pressed="false">② 치료반응 평가</button></div>
   <div class="sub">골절위험군에 따른 초기 약제 선택과, 치료 전후 골밀도·골표지자·골절로 치료 효과·반응 부족·약제 변경을 판단 · 대한골대사학회 골다공증 진료지침 2026 (제4·5·18~21장)</div>
   <div class="sub">대한골대사학회 공식 승인 프로그램은 아닙니다.</div>
@@ -318,7 +319,7 @@ dialog th{background:var(--acs)}
   <h3>화면 구성 (공통)</h3>
   <ul>
     <li><b>모드</b>: 머리글의 [① 초기 치료]와 [② 치료반응 평가]로 전환합니다. 주소 끝에 #init 또는 #eval을 붙이면 해당 모드로 바로 열립니다. [사용법]은 현재 모드의 사용법을 먼저 보여 줍니다.</li>
-    <li><b>머리글</b>: [사용법], [진단](골밀도 자동 판정 프로그램을 새 탭으로 열기), 용어 검색창(골밀도·골표지자·치료전략·골절위험군 등 27개, 예: LSC, 위험군).</li>
+    <li><b>머리글</b>: [사용법], [Q&amp;A](자주 묻는 질문 25개 — 검색 가능), [진단](골밀도 자동 판정 프로그램을 새 탭으로 열기), 용어 검색창(골밀도·골표지자·치료전략·골절위험군 등 27개, 예: LSC, 위험군).</li>
     <li><b>표 번호</b>: 화면의 "표 5-3·7-2·18-1·19-1"을 누르면 진료지침 2026의 해당 표가 열립니다.</li>
     <li><b>예시 증례</b>(각 모드 맨 위 상자): 고르면 입력이 채워지고 설명과 예상 결과가 표시됩니다. 수치는 판정 기준을 보여 주기 위한 가상 값입니다.</li>
     <li><b>급여 조건 표기</b>: <span class="tag t-up">✓ 충족</span> <span class="tag t-need">+ 추가로 필요</span> <span class="tag t-q">? 입력값 없음</span> <span class="tag t-alt">다른 조건으로 충족된 대안</span> <span class="tag t-dn">✗ 그 사유로 급여 불가</span>. "또는"은 하나만 충족하면 되고, 나머지는 모두 필요합니다. "판정 보류"는 기준은 정해져 있으나 판정할 값이 입력되지 않은 경우입니다.</li>
@@ -439,6 +440,115 @@ dialog th{background:var(--acs)}
   </ul>
   </div>
   <p class="hint" style="margin-top:14px">제작: 경북대학교병원 내분비대사내과 김정국 (jugkim@knu.ac.kr)</p>
+</div></dialog>
+<dialog id="qnaDlg"><div class="hd"><h2>자주 묻는 질문 (Q&amp;A)</h2><button type="button" class="x" data-close>✕</button></div><div class="bd">
+  <input type="search" id="qnaQ" placeholder="질문 검색 (예: 골표지자, Z점수, 급여)" aria-label="질문 검색" style="width:100%;padding:7px 10px;border:1.5px solid var(--ln);border-radius:8px;background:var(--sf);margin:6px 0 4px">
+  <p class="hint" id="qnaN" style="margin:0 0 6px"></p>
+  <div id="qnaList">
+
+  <h3>검사·평가</h3>
+  <details><summary>골다공증 치료에서 골표지자의 변화를 꼭 확인해야 하나요?</summary><div>
+    <p>꼭 필요하지는 않습니다. 치료 효과의 기본 판단은 <b>골절 발생과 골밀도(DXA)</b>이고, 골표지자는 목적이 분명할 때 고르는 보조 지표입니다.</p>
+    <ul><li><b>유용</b>: 경구 비스포스포네이트 시작 시 치료 전과 3–6개월 CTX(이행도·흡수 확인), 테리파라타이드 1–3개월 P1NP, 반응 부족·치료실패 판단(제20장 ②·③), 휴약기 감시·데노수맙 중단 후 전환 시기.</li>
+    <li><b>불필요한 경우가 많음</b>: 정해진 시기에 맞춰 투여 중인 졸레드로네이트·데노수맙, 장기간 안정적인 환자, 약물치료 대상이 아닌 저·중위험군.</li>
+    <li><b>해석 한계</b>: 공복·오전 채혈 필요, 최근 골절 후 6개월까지 상승, 신기능 저하 시 CTX 상승, 기관 간 차이, 급여는 치료 전 1회·치료 후 연 2회 이내, 치료 전 값이 없으면 변화량 판단 불가.</li></ul>
+    <p>이 프로그램은 골표지자 없이도 골밀도·골절로 반응과 치료실패를 판정합니다.</p></div></details>
+
+  <details><summary>골감소증(중위험군) 여성에게 이차 원인 검사가 기본인가요?</summary><div>
+    <p>일상적으로 모두 할 필요는 없습니다. 이차 원인 검사(<span class="tr">표 7-2</span>)는 치료를 시작할 때, 병력·진찰에서 의심 소견(체중 감소, 내분비·위장관·신장 질환, 약제 등)이 있을 때, Z ≤ −2.0, 추적에서 예상보다 빠른 골소실이 있을 때 시행합니다. 약물치료 대상이 아닌 저·중위험군은 혈청 칼슘·크레아티닌·25(OH)D 정도면 충분합니다.</p></div></details>
+
+  <details><summary>폐경 후 여성에서도 Z점수가 의미가 있나요?</summary><div>
+    <p>진단·위험군·치료 결정에는 쓰지 않습니다(T점수로 판단). 다만 <b>Z ≤ −2.0</b>이면 같은 나이 평균보다 유난히 낮다는 뜻이므로 <b>이차 원인을 찾는 단서</b>로 의미가 있습니다. 폐경 전 여성·50세 미만 남성은 Z점수로 평가합니다(ISCD).</p></div></details>
+
+  <details><summary>FRAX만 높고 T점수는 −2.5보다 높으면 어떻게 되나요?</summary><div>
+    <p>FRAX 대퇴골절 ≥ 3% 또는 주요골절 ≥ 20%이면 고위험군(<span class="tr">표 19-1</span>)으로 약물치료를 고려합니다. 그러나 일반 급여 기준은 <b>중심골 T ≤ −2.5 또는 골다공증성 골절</b>이므로, FRAX만으로 고위험인 경우는 비급여입니다.</p></div></details>
+
+  <h3>치료반응·치료실패</h3>
+  <details><summary>검사 간격이 24개월이고 골밀도가 한 번 감소했으면 "2년 연속 감소"인가요?</summary><div>
+    <p>아닙니다. 치료실패 ②의 골밀도 기준은 <b>연속된 연례 검사 두 번 모두</b>에서 LSC 이상 감소입니다. 24개월 간격의 1회 감소는 중간 검사를 확인해야 하며, 프로그램은 "2년 연속 감소"를 체크해야만 인정합니다.</p></div></details>
+
+  <details><summary>치료 시작 6개월 이내에 생긴 골절도 치료실패인가요?</summary><div>
+    <p>약제의 골절 예방 효과는 최소 6개월 이후 나타나므로 치료실패로 볼지 논란이 있습니다(제20장). 프로그램은 6개월 이내 골절만으로 기준을 충족하면 <b>"치료실패 판단 유보 → 신속 재평가"</b>로 표시합니다. 위험이 낮다는 뜻은 아니므로 초고위험군으로 골절위험을 바로 재평가합니다.</p></div></details>
+
+  <details><summary>치료실패 기준을 충족했는데 왜 "잠정"이라고 나오나요?</summary><div>
+    <p>4번 "치료실패 판단 전 확인" 5항목(이행도·칼슘/비타민D·이차 원인·저충격 골절·기술적 오류)이 모두 체크되지 않았기 때문입니다. 이때 치료 결정은 "원인 확인 후 변경 결정"으로 나옵니다.</p></div></details>
+
+  <details><summary>데노수맙 실패 시 테리파라타이드로 바꾸면 되나요?</summary><div>
+    <p>단독 전환은 권고하지 않습니다. DATA-Switch에서 데노수맙 → 테리파라타이드 전환 후 골소실이 확인되었고 골절위험 증가 우려가 있습니다. 데노수맙 유지 + 테리파라타이드 추가 또는 로모소주맙 변경을 개별 판단합니다. 데노수맙을 중단할 때는 마지막 투여 6개월 시점에 비스포스포네이트로 전환합니다(7개월 이상 지연 금지).</p></div></details>
+
+  <details><summary>휴약 중 BMD가 3.5% 감소했는데 LSC는 4%입니다. 재개해야 하나요?</summary><div>
+    <p>대략 3% 이상 감소는 재치료 근거가 될 수 있지만 LSC 미만이면 측정 오차와 구분이 어렵습니다. 다른 근거(새 골절, T ≤ −2.5)가 없으면 프로그램은 <b>"재개 고려·재평가"</b>로 표시합니다 — 골절위험·골표지자와 함께 판단하거나 1년 내 같은 기기로 재검합니다.</p></div></details>
+
+  <details><summary>치료실패 시 EMR의 "대체 약제"는 어떻게 정해지나요?</summary><div>
+    <p>제20장 변경 전략 → 초고위험군이면 골형성촉진제 우선 → 급여 여부 → 6번 "약제 변경 시 확인"(신기능·과거 BP 효과 없음·식도 질환·GC 급여 기준·MRONJ·심혈관·저칼슘혈증·테리파라타이드 사용 제한·골형성촉진제 사용력) 순으로 고려합니다. 우선 약제가 비급여이면 급여되는 약제를 먼저 제시하고, 금기 약제는 "제외", 주의 약제는 "주의"로 표시합니다.</p></div></details>
+
+  <h3>약제 선택·금기</h3>
+  <details><summary>eGFR 30 미만이면 리세드로네이트를 쓸 수 있나요? 30–34는요?</summary><div>
+    <p>CrCl &lt; 30은 리세드로네이트 금기(중증 신장애)입니다. 30–34는 용량 조절 없이 사용 가능하지만 경계 신기능이므로 "주의"로 표시합니다. 알렌드로네이트는 35 미만 비권장, 졸레드로네이트는 35 미만 금기입니다. BP 허가 기준은 CrCl이므로 고령·저체중이면 CrCl을 함께 입력하십시오.</p></div></details>
+
+  <details><summary>eGFR 30 미만이면 어떤 약을 쓰나요?</summary><div>
+    <p>먼저 단순 골다공증인지 <b>CKD-MBD</b>인지 평가합니다(Ca·P·iPTH·ALP·25(OH)D). 테리파라타이드는 중증 신장애 금기, 데노수맙·로모소주맙은 저칼슘혈증 위험이 있어 칼슘 교정·집중 모니터링 후 고려합니다. 급여상으로는 eGFR &lt; 30이 "BP 사용 불가"에 해당해 골형성촉진제 급여 조건을 충족할 수 있습니다.</p></div></details>
+
+  <details><summary>78세 여성, 최근 대퇴골절이 있는데 SERM이나 여성호르몬을 쓸 수 있나요?</summary><div>
+    <p>쓰지 않습니다. SERM은 대퇴골절·비척추골절 감소 근거가 없어 초고위험군·대퇴골절 위험이 높은 환자에 <b>부적합</b>하고, 중증 신장애·부동(정맥혈전) 상태도 문제입니다. 여성호르몬은 60세 이상(또는 폐경 10년 이상)에서 골다공증 치료 목적으로 새로 시작하지 않습니다.</p></div></details>
+
+  <details><summary>폐경 전 여성의 성선기능저하(조기난소부전 등)에는 무엇을 쓰나요? SERM은요?</summary><div>
+    <p><b>에스트로겐 대체가 1차 치료</b>입니다 — 평균 폐경 연령(약 50세)까지, 자궁이 있으면 프로게스토젠 병용(예: 페모스톤 2/10 순차, 프로기노바·디비겔 + 듀파스톤). SERM은 폐경 후 여성 약제로 가임기에는 쓰지 않고(임신 시 금기), 에스트로겐 결핍을 교정하지 못하며 혈관운동증상을 악화시킬 수 있어 권고하지 않습니다.</p></div></details>
+
+  <details><summary>50세 미만 남성의 성선저하증에는 무엇을 쓰나요?</summary><div>
+    <p><b>테스토스테론 대체가 1차</b>입니다 — 네비도주(10–14주 간격), 예나스테론주(2–3주), 데포남성주, 토스트렉스겔, 나테스토나잘겔. 아침 테스토스테론 2회로 결핍 확인 후 시작, 목표 약 300–1050 ng/dL, 금기 전립샘암·남성 유방암, 적혈구용적률·PSA 추적. 가임을 원하면 성선자극호르몬 치료를 고려합니다. 50세 이상 고위험군은 골다공증 약제가 우선이고 테스토스테론은 병행합니다.</p></div></details>
+
+  <details><summary>글루코코르티코이드를 쓰는 환자는 일반 위험군과 다르게 보나요?</summary><div>
+    <p>네. 프로그램은 ACR 2022 GIOP 위험도를 일반 위험군과 별도로 판정해 더 높은 쪽을 따릅니다. 중등도 이상이면 약물치료를 권고합니다(경구 BP 우선). 급여는 6개월 내 90일 초과·prednisolone 누적 450 mg 이상이면서 T &lt; −1.5(폐경 전 여성·50세 미만 남성은 Z &lt; −3.0)일 때 알렌드로네이트·리세드로네이트·<b>졸레드로네이트</b>·데노수맙이 인정됩니다.</p></div></details>
+
+  <h3>급여</h3>
+  <details><summary>로모소주맙을 남성에게 쓸 수 있나요?</summary><div>
+    <p>식약처 허가는 있습니다(골절 위험이 높은 남성 골다공증의 골밀도 증가). 허가 범위 내 사용이지만 급여는 폐경 후 여성만 인정되어 남성은 약값 전액 본인부담입니다.</p></div></details>
+
+  <details><summary>초고위험군인데 왜 골형성촉진제가 비급여로 나오나요?</summary><div>
+    <p>테리파라타이드·테리본·로모소주맙 급여에는 65세 이상, T ≤ −2.5, 골다공증성 골절 2개 이상, <b>BP 효과 없음(1년 이상 투여 후 새 골절) 또는 BP 사용 불가</b>(과민반응, eGFR &lt; 30, MRONJ, 비전형대퇴골절)가 모두 필요합니다. 처음 치료하는 환자는 대개 마지막 조건을 충족하지 못합니다. 비급여로 시작하거나 급여되는 데노수맙·졸레드로네이트로 시작하는 방안을 상의합니다. SERM 실패는 BP 사용 불가인 경우에만 인정됩니다.</p></div></details>
+
+  <details><summary>"판정 보류"는 보험이 될지 모른다는 뜻인가요?</summary><div>
+    <p>아닙니다. 고시 기준은 정해져 있으나 <b>판정에 필요한 값(T점수·나이 등)이 입력되지 않은</b> 경우입니다. 예: 폐경 전 여성도 일반 급여는 폐경 여부와 관계없이 중심골 T ≤ −2.5(또는 골절)이므로 T점수를 넣으면 판정됩니다. Z점수(&lt; −3.0)는 글루코코르티코이드 급여 기준에서만 씁니다.</p></div></details>
+
+  <details><summary>급여 조건의 ✓, +, ?, 회색, ✗는 무슨 뜻인가요?</summary><div>
+    <p><span class="tag t-up">✓ 충족</span> <span class="tag t-need">+ 추가로 필요(미충족)</span> <span class="tag t-q">? 입력값 없음</span> <span class="tag t-alt">다른 조건으로 이미 충족된 대안</span> <span class="tag t-dn">✗ 그 사유로 급여 불가</span>. "또는"으로 이어진 조건은 하나만 충족하면 되고, 나머지는 모두 필요합니다.</p></div></details>
+
+  <details><summary>로모소주맙 종료 후 순차치료도 급여가 되나요?</summary><div>
+    <p>종료 후 BMD가 기저치 대비 동일 또는 개선이면 마지막 투여일로부터 1개월 이내 시작하는 알렌드로네이트 경구 또는 데노수맙이 최대 12개월 인정됩니다(고시 제2026-42호). 졸레드로네이트 등은 이 경로에 없어 일반 기준을 따릅니다.</p></div></details>
+
+  <details><summary>치료 후 T점수가 −2.5보다 좋아지면 급여가 끊기나요? (데노수맙 포함)</summary><div>
+    <p>추적 T점수에 따라 다릅니다(고시 제2026-42호). 비스포스포네이트·SERM·데노수맙 모두 같은 구조입니다.</p>
+    <table class="out" style="margin:6px 0"><tr><th>추적 T점수</th><th>추가 급여</th></tr>
+      <tr><td>≤ −2.5</td><td>계속 급여(1년 단위, 데노수맙은 1년·2회 단위로 추적검사에서 확인)</td></tr>
+      <tr><td><b>−2.5 초과 −2.0 이하</b></td><td><b>1년씩 연속 최대 2년</b>(데노수맙 4회) — 1년마다 추적 DXA로 확인</td></tr>
+      <tr><td>&gt; −2.0</td><td>T점수 기준 연장 없음 → 비급여</td></tr></table>
+    <ul><li>처음에 <b>T ≤ −2.5를 근거로 시작한 경우</b>에 해당합니다. 골절을 근거로 시작했다면 3년(데노수맙 6회)은 T점수와 관계없이 인정됩니다.</li>
+    <li>이 2년 안에서 랄록시펜·바제독시펜·비스포스포네이트 개별 성분·데노수맙 사이 <b>교체투여</b>가 인정됩니다. 따라서 데노수맙 중단 시 필요한 <b>BP 전환(마지막 투여 6개월 시점)도 이 기간 안에서는 급여</b>입니다.</li>
+    <li>T가 −2.0을 넘게 좋아지면 이후 투여는 T점수 기준으로 비급여입니다. 데노수맙 사용 중이라면 중단 후 BP 전환도 비급여가 되므로 중단 계획과 비용을 미리 설명하십시오.</li>
+    <li>글루코코르티코이드 유발 골다공증은 별도 기준: 기준이 유지되면 1년 단위로 계속 인정되고, 데노수맙 종료 후 7개월 이내 BP(알렌드로네이트·리세드로네이트·졸레드로네이트) 전환 시 12개월 인정.</li></ul></div></details>
+
+  <details><summary>약제별 1년 치료 비용(약값)은 얼마인가요?</summary><div>
+    <p>건강보험 <b>상한금액 × 1년 사용량</b>으로 계산한 약값과, 요양기관 종별 <b>환자 본인부담액</b>(약값만, 동 지역 일반 외래 기준)입니다. 진찰료·주사 행위료·검사료는 제외했습니다.</p>
+    <div class="scroll"><table class="out ins4" style="margin:6px 0;table-layout:auto"><tr><th>약제</th><th>1년 약값</th><th>의원</th><th>병원</th><th>종합병원</th><th>상급종합</th></tr><tr><td>리세드로네이트 150 mg 월 1회 (악토제닉정)<small style="display:block;color:var(--mu);font-size:.72rem">13,926원/정 (2026.1.1) × 12정 · 원외처방(약국)</small></td><td><b>17만</b></td><td>5.0만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>5.0만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>6.7만<small style="display:block;color:var(--mu);font-size:.7rem">40%</small></td><td>8.4만<small style="display:block;color:var(--mu);font-size:.7rem">50%</small></td></tr><tr><td>졸레드로네이트 5 mg 연 1회 (대웅졸레드론산)<small style="display:block;color:var(--mu);font-size:.72rem">163,259원/병 (2026.1.1) × 1병 · 원내 투여</small></td><td><b>16만</b></td><td>4.9만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>6.5만<small style="display:block;color:var(--mu);font-size:.7rem">40%</small></td><td>8.2만<small style="display:block;color:var(--mu);font-size:.7rem">50%</small></td><td>9.8만<small style="display:block;color:var(--mu);font-size:.7rem">60%</small></td></tr><tr><td>랄록시펜 60 mg 매일 (에비스타정)<small style="display:block;color:var(--mu);font-size:.72rem">704원/정 (2020.8.1) × 365정 · 원외처방(약국)</small></td><td><b>26만</b></td><td>7.7만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>7.7만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>10만<small style="display:block;color:var(--mu);font-size:.7rem">40%</small></td><td>13만<small style="display:block;color:var(--mu);font-size:.7rem">50%</small></td></tr><tr><td>알렌드로네이트 70 mg 주 1회 (포사맥스정)<small style="display:block;color:var(--mu);font-size:.72rem">5,119원/정 (2026.1.1) × 52정 · 원외처방(약국)</small></td><td><b>27만</b></td><td>8.0만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>8.0만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>11만<small style="display:block;color:var(--mu);font-size:.7rem">40%</small></td><td>13만<small style="display:block;color:var(--mu);font-size:.7rem">50%</small></td></tr><tr><td>데노수맙 60 mg 6개월 1회 (프롤리아)<small style="display:block;color:var(--mu);font-size:.72rem">156,100원 (2024.5.1) × 2회 · 원내 투여</small></td><td><b>31만</b></td><td>9.4만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>12만<small style="display:block;color:var(--mu);font-size:.7rem">40%</small></td><td>16만<small style="display:block;color:var(--mu);font-size:.7rem">50%</small></td><td>19만<small style="display:block;color:var(--mu);font-size:.7rem">60%</small></td></tr><tr><td>테리파라타이드 매일 자가주사 (포스테오, 1펜 28일분)<small style="display:block;color:var(--mu);font-size:.72rem">228,158원/펜 (2026.1.1) × 약 13펜 · 원외처방(약국)</small></td><td><b>297만</b></td><td>89만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>89만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>119만<small style="display:block;color:var(--mu);font-size:.7rem">40%</small></td><td>148만<small style="display:block;color:var(--mu);font-size:.7rem">50%</small></td></tr><tr><td>로모소주맙 월 1회 210 mg (이베니티 105 mg × 2)<small style="display:block;color:var(--mu);font-size:.72rem">123,700원/시린지 (2020 등재가) × 24시린지 · 원내 투여</small></td><td><b>297만</b></td><td>89만<small style="display:block;color:var(--mu);font-size:.7rem">30%</small></td><td>119만<small style="display:block;color:var(--mu);font-size:.7rem">40%</small></td><td>148만<small style="display:block;color:var(--mu);font-size:.7rem">50%</small></td><td>178만<small style="display:block;color:var(--mu);font-size:.7rem">60%</small></td></tr></table></div>
+    <ul style="font-size:.86rem"><li><b>원외처방 약(경구약·포스테오 자가주사)</b>: 약국 본인부담 30%. 다만 골다공증은 "경증질환 약제비 차등" 대상이어서 <b>종합병원 처방 40%, 상급종합병원 처방 50%</b>입니다.</li>
+    <li><b>원내 투여 주사(졸레드로네이트·데노수맙·로모소주맙)</b>: 외래 본인부담률 — 의원 30%, 병원 40%, 종합병원 50%, 상급종합병원 60%(상급종합은 진찰료 전액 별도).</li>
+    <li>읍·면 지역 병원·종합병원은 5%p 낮고(35%·45%), 65세 이상 의원 외래 정액·감면, 의료급여·차상위·산정특례 환자는 다릅니다. 본인부담상한제 적용 시 연간 부담이 더 줄 수 있습니다.</li></ul>
+    <p class="hint">출처: 약학정보원 급여정보, 제약사 공개 가격, 국민건강보험법 시행령 본인일부부담금 기준, 언론 보도(2026년 12월 확인). 이베니티는 2020년 등재가로 이후 조정되었을 수 있고, 데노수맙은 바이오시밀러 출시로 제품별로 더 저렴할 수 있습니다. 바제독시펜·이반드로네이트와 복제약 가격은 확인하지 못했습니다. 약가는 수시로 바뀌므로 심평원 약제급여목록에서 최신 금액을 확인하십시오.</p></div></details>
+
+  <details><summary>골밀도를 2년 간격으로 검사하면서 약을 2년간 급여로 쓸 수 있나요?</summary><div>
+    <p><b>시작 근거에 따라 다릅니다</b>(고시 제2026-42호).</p>
+    <table class="out" style="margin:6px 0"><tr><th>시작 근거</th><th>인정 기간</th><th>2년 간격 DXA로 2년 투약</th></tr>
+      <tr><td>중심골 T ≤ −2.5 (골절 없음)</td><td>1년 (데노수맙 2회)</td><td><b>불가</b> — 2년째 투약에는 1년 시점 추적 DXA에서 T ≤ −2.5 확인 필요</td></tr>
+      <tr><td>골다공증성 골절</td><td>3년 (데노수맙 6회)</td><td><b>가능</b> — 3년 동안 추적 DXA 없이 인정</td></tr>
+      <tr><td>추적 T −2.5 초과 −2.0 이하</td><td>1년씩 연속 2년</td><td>해마다 추적 DXA로 확인 필요</td></tr></table>
+    <p>T점수로 시작한 환자는 <b>1년마다 DXA</b>를 찍어야 급여가 끊기지 않습니다. 추적 DXA 급여 간격은 1년 이상이며, T ≤ −3.0이거나 스테로이드 3개월 이상 사용 환자는 첫 1년 6개월마다 가능합니다.</p></div></details>
+
+  <h3>프로그램 사용</h3>
+  <details><summary>[치료 시작 후 → 치료반응 평가로]를 누르면 무엇이 넘어가나요?</summary><div>
+    <p>환자·나이, 선택 약제·목표 T점수, 치료 시작 시 T점수·BMD·골표지자, 골절 총 개수·병력, 위험인자, BP 사용 불가, 6번 "약제 변경 시 확인" 항목이 같은 환자의 기저값으로 채워집니다. 평가 화면에서는 치료 기간·새 골절·추적 결과만 넣으면 됩니다. 기존 평가 입력은 지워지며, 새로고침하면 모두 사라집니다(서버 저장 없음).</p></div></details>
+
+  </div>
 </div></dialog>
 <dialog id="tblDlg"><div class="hd"><h2 id="tblTtl">표</h2><button type="button" class="x" data-close>✕</button></div><div class="bd" id="tblBody"></div></dialog>
 
@@ -853,6 +963,14 @@ const showHelp = m => { document.querySelectorAll('[data-help]').forEach(el=>el.
   document.querySelectorAll('[data-help-tab]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.helpTab===m)));
   $('helpTtl').textContent = '사용법 — ' + {init:'초기 치료', eval:'치료반응 평가', common:'공통'}[m]; $('helpDlg').querySelector('.bd').scrollTop = 0; };
 document.querySelectorAll('[data-help-tab]').forEach(b=>b.addEventListener('click', () => showHelp(b.dataset.helpTab)));
+// ===== Q&A =====
+const qnaItems = [...document.querySelectorAll('#qnaList details')], qnaHd = [...document.querySelectorAll('#qnaList h3')];
+const qnaFilter = () => { const q = $('qnaQ').value.trim().toLowerCase(); let n = 0;
+  qnaItems.forEach(d => { const hit = !q || d.textContent.toLowerCase().includes(q); d.hidden = !hit; if (hit) n++; if (q && hit) d.open = true; else if (!q) d.open = false; });
+  qnaHd.forEach(h => { let el = h.nextElementSibling, any = false; while (el && el.tagName==='DETAILS') { if (!el.hidden) any = true; el = el.nextElementSibling; } h.hidden = !any; });
+  $('qnaN').textContent = q ? `"${$('qnaQ').value.trim()}" 관련 ${n}개` : `질문 ${qnaItems.length}개 — 누르면 답이 펼쳐집니다`; };
+$('qnaQ').addEventListener('input', e => { e.stopPropagation(); qnaFilter(); });
+$('qnaBtn').addEventListener('click', () => { $('qnaQ').value=''; qnaFilter(); $('qnaDlg').showModal(); linkTables($('qnaDlg')); });
 $('helpBtn').addEventListener('click', () => { showHelp($('initMain').hidden ? 'eval' : 'init'); $('helpDlg').showModal(); });
 // ===== 용어 검색 =====
 const GLOSS = [
