@@ -94,6 +94,7 @@ button.tref:hover{color:var(--wn);background:var(--wnb)}
 dialog{max-width:min(760px,94vw);width:100%;border:1px solid var(--ln);border-radius:14px;padding:0;background:var(--sf);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.3)}
 header .mode{display:flex;gap:6px;margin:6px 0 4px}header .mode .hbtn{font-size:.88rem;padding:4px 14px}header .mode .hbtn[aria-pressed=true]{background:#fff;color:var(--ac);border-color:#fff}
 main[hidden]{display:none}
+.ins.testo td:nth-child(2){white-space:normal}.ins.testo td:nth-child(1){width:34%}
 .helpTabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px;position:sticky;top:0;background:var(--sf);padding:6px 0;z-index:1}.helpTabs .sb[aria-pressed=true]{background:var(--ac);color:#fff}
 dialog::backdrop{background:rgba(10,20,30,.45)}
 dialog .hd{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--sf)}
@@ -117,7 +118,7 @@ dialog th{background:var(--acs)}
 <main id="initMain">
 <div>
   <section class="card exCard">
-    <h2>초기 치료 예시 <span class="hint" style="font-weight:500">골절위험군·금기·급여 상황별 16개 — 고르면 아래 입력이 채워집니다</span></h2>
+    <h2>초기 치료 예시 <span class="hint" style="font-weight:500">골절위험군·금기·급여 상황별 17개 — 고르면 아래 입력이 채워집니다</span></h2>
     <select id="iExSel" aria-label="초기 치료 예시 선택"><option value="">— 예시를 고르면 값이 채워집니다 —</option></select><div id="iExDesc" class="exDesc" hidden></div>
   </section>
   <section class="card">
@@ -163,6 +164,7 @@ dialog th{background:var(--acs)}
     <label class="chk"><input type="checkbox" id="i_eso"><span>식도 질환(협착·이완불능 등) 또는 30분 이상 직립 불가</span></label>
     <label class="chk"><input type="checkbox" id="i_cv"><span>최근 1년 내 심근경색 또는 뇌졸중</span></label>
     <label class="chk"><input type="checkbox" id="i_cvRisk"><span>심혈관 고위험 (관상동맥질환·뇌혈관질환 병력 등)</span></label>
+    <label class="chk"><input type="checkbox" id="i_hypog"><span>성선기능저하증 — 여성: 조기난소부전(40세 이전)·조기 폐경(45세 이전)·무월경, 남성: 남성 성선저하증</span></label>
     <label class="chk"><input type="checkbox" id="i_vte"><span>정맥혈전색전증 병력</span></label>
     <label class="chk"><input type="checkbox" id="i_hypoCa"><span>교정되지 않은 저칼슘혈증 또는 비타민D 결핍</span></label>
     <label class="chk"><input type="checkbox" id="i_pthCI"><span>테리파라타이드 사용 제한 (고칼슘혈증, 뼈 방사선치료 병력, 파제트병, 원인 불명 ALP 상승, 골 악성종양·골전이, 임신·수유)</span></label>
@@ -334,7 +336,7 @@ dialog th{background:var(--acs)}
     <li><b>약제 선택에 영향을 주는 상태</b>: 신기능, BP 과민반응·MRONJ·비전형대퇴골절, 과거 BP 효과 없음, 식도 질환, 심혈관, 정맥혈전색전증, 저칼슘혈증, 테리파라타이드 사용 제한, 골형성촉진제 사용력.</li>
     <li><b>치료 시작</b>(선택): 실제 선택한 약제·목표 T점수·치료 전 골표지자 → [치료 시작 후 → 치료반응 평가로]로 넘깁니다.</li>
   </ol>
-  <p style="margin:6px 0 0">결과: 골절위험군 → 약제 선택 → 약제별 사용 가능성·급여 → 치료목표 → 기본 관리·추적 → EMR 요약. 예시 증례 16개.</p>
+  <p style="margin:6px 0 0">결과: 골절위험군 → 약제 선택 → 약제별 사용 가능성·급여 → 치료목표 → 기본 관리·추적 → EMR 요약. 예시 증례 17개. 폐경 전 여성·50세 미만 남성에서 <b>성선기능저하증</b>을 체크하면 여성은 에스트로겐 대체, 남성은 테스토스테론 대체를 1차로 제시합니다.</p>
   <h3>초기 치료 — 판정 기준</h3>
   <ul>
     <li><b>판정 3단계</b>: ① 임상적 위험군·적응증 → ② 약제별 허가·금기("의학적 사용": 가능/주의/부적합/금기·비권장/해당 없음 — 부적합은 금기는 아니나 위험군·골절 부위에 맞지 않는 경우, 예: 초고위험군·대퇴골절 위험에서 SERM, 60세 이상에서 여성호르몬) → ③ 건강보험 급여를 따로 판정합니다. 급여 기준을 수치상 충족해도 금기이면 "수치 기준만 충족"으로 표시합니다.</li>
@@ -1077,7 +1079,9 @@ function renderInit(){
   if (eso) { use('aln','warn','식도 질환·직립 불가 — 경구 대신 주사 BP 고려'); use('ris','warn','식도 질환·직립 불가'); }
   if (!pmw) { use('ibn','na','허가: 폐경 후 여성'); use('serm','na','허가: 폐경 후 여성'); }
   if (male) use('hrt','na','남성 해당 없음');
-  if (pt==='Fpre') use('hrt','na','폐경 전 여성 해당 없음');
+  const hypog = ck('i_hypog'), earlyMeno = hypog && !male && (pt==='Fpre' || (age!=null && age<50));   // 조기난소부전·조기 폐경 등
+  if (pt==='Fpre' && !hypog) use('hrt','na','폐경 전 여성 해당 없음(성선기능저하 없으면)');
+  if (earlyMeno) U.hrt.note.push('성선기능저하(조기난소부전 등): 평균 폐경 연령(약 50세)까지 에스트로겐 대체 권고 — 골 보호의 1차 치료');
   if (vte) { use('serm','no','정맥혈전색전증 병력'); use('hrt','no','정맥혈전색전증 병력'); }
   if (cvRisk && !cv) { use('romo','warn','심혈관 고위험 — 이득·위험 평가 후'); use('hrt','warn','심혈관 고위험'); }
   if (cv) use('romo','no','최근 1년 내 심근경색·뇌졸중');
@@ -1100,6 +1104,25 @@ function renderInit(){
   if (sevCKD) use('serm','no','중증 신장애 — 사용하지 않음(허가사항 확인)');
   if (cv || cvRisk) use('serm','warn','뇌졸중·심혈관 위험 — 랄록시펜은 치명적 뇌졸중 증가 보고');
   if (recent && (hip||vert)) { use('serm','warn','최근 골절·부동 — 정맥혈전색전증 위험'); use('hrt','warn','최근 골절·부동 — 정맥혈전색전증 위험'); }
+  // 남성 성선저하증: 테스토스테론 대체 (국내 허가 제품, 약학정보원)
+  const TESTO = `<table class="out ins testo" style="margin-top:6px"><tr><th>제품(성분)</th><th>투여</th></tr>
+    <tr><td>예나스테론주<small>테스토스테론 에난테이트 250 mg/mL</small></td><td>근육주사, 보통 2–3주 간격 — 주사 기간 끝의 혈중 농도로 간격 조절</td></tr>
+    <tr><td>데포남성주<small>테스토스테론 시피오네이트</small></td><td>근육주사, 2–3주 간격</td></tr>
+    <tr><td>네비도주<small>테스토스테론 운데카노에이트 1000 mg/4 mL</small></td><td>근육주사, 10–14주 간격(첫 두 번은 6주 간격 가능) — 농도 변동이 적음</td></tr>
+    <tr><td>토스트렉스겔 2%<small>테스토스테론 겔 (1펌프 10 mg)</small></td><td>1일 1회 3 g(60 mg) 복부·허벅지 안쪽, 14일 후 농도로 2–4 g 조절 · 피부 접촉으로 여성·소아 노출 주의</td></tr>
+    <tr><td>나테스토나잘겔<small>테스토스테론 비강 겔</small></td><td>1회 11 mg 양쪽 코, 1일 2–3회</td></tr></table>
+    <p class="hint" style="margin:4px 0 0">시작 전 아침 테스토스테론 2회 이상으로 결핍 확인, 원인(일차성·이차성) 평가. 목표 혈중 농도 약 300–1050 ng/dL. 금기: 전립샘암(의심 포함)·남성 유방암. 추적: 적혈구용적률, PSA(40세 이상), 지질, 수면무호흡·정맥혈전색전증 주의. 가임 희망 시에는 테스토스테론 대신 성선자극호르몬 치료를 고려. 급여는 제품·적응증별로 확인(골다공증 급여 기준과 별개).</p>`;
+  // 여성호르몬: 국내 주요 제품 (약학정보원)
+  const HRTP = `<table class="out ins testo" style="margin-top:6px"><tr><th>제품(성분)</th><th>용도·투여</th></tr>
+    <tr><td>프로기노바정<small>에스트라디올 발레레이트 2 mg</small></td><td>에스트로겐 단독 — 자궁이 있으면 프로게스토젠(듀파스톤 등)을 매달 10–14일 병용</td></tr>
+    <tr><td>디비겔 0.1%<small>에스트라디올 겔 1 mg/포</small></td><td>경피 에스트로겐 — 1일 1회 피부 도포, 간 초회통과가 없어 정맥혈전 위험이 적음. 자궁이 있으면 프로게스토젠 병용</td></tr>
+    <tr><td>페모스톤정 1/10 · 2/10<small>에스트라디올 1·2 mg + 디드로게스테론 10 mg</small></td><td>순차요법(28일 중 14일 병용) — 월경 양상 출혈 유지, 조기난소부전·폐경 초기에 적합</td></tr>
+    <tr><td>페모스톤콘티정<small>에스트라디올 1 mg + 디드로게스테론 5 mg</small></td><td>지속 병용요법 — 출혈 없는 요법, 폐경 1년 이후</td></tr>
+    <tr><td>안젤릭정<small>에스트라디올 1 mg + 드로스피레논 2 mg</small></td><td>지속 병용요법 — 폐경 1년 이후</td></tr>
+    <tr><td>듀파스톤정<small>디드로게스테론 10 mg</small></td><td>프로게스토젠 — 에스트로겐 단독제와 병용해 자궁내막 보호</td></tr></table>
+    <p class="hint" style="margin:4px 0 0">자궁이 있으면 반드시 프로게스토젠을 병용합니다. 조기난소부전은 폐경 여성보다 높은 용량(예: 에스트라디올 2 mg)이 필요할 수 있으며 평균 폐경 연령(약 50세)까지 유지합니다. 금기: 유방암·에스트로겐 의존성 종양, 원인 불명 질출혈, 정맥혈전색전증·혈전성향, 활동성 간질환, 최근 심근경색·뇌졸중. 정맥혈전 위험이 있으면 경피 제제를 우선합니다.</p>`;
+  const EMR_E = '에스트로겐 대체 1차(평균 폐경 연령까지), 자궁 있으면 프로게스토젠 병용 — 예: 페모스톤 2/10 순차, 또는 프로기노바·디비겔 + 듀파스톤. 확인: 유방암·혈전·간질환·원인 불명 질출혈, 혈전 위험 시 경피 제제';
+  const EMR_T = '테스토스테론 대체 1차 — 예: 네비도(10–14주)·예나스테론(2–3주)·토스트렉스겔. 목표 300–1050 ng/dL, 금기 전립샘암·남성 유방암, 적혈구용적률·PSA 추적';
   const can = k => U[k].st==='ok' || U[k].st==='warn';
   const DN = {aln:'알렌드로네이트', ris:'리세드로네이트', ibn:'이반드로네이트', zol:'졸레드로네이트', dmab:'데노수맙', serm:'SERM(랄록시펜·바제독시펜)', hrt:'여성호르몬', tptd:'테리파라타이드(포스테오)', teri:'테리파라타이드 아세테이트(테리본)', romo:'로모소주맙'};
   const nm = k => DN[k] + (U[k].st==='warn' ? '<sup style="color:var(--wn)">주의</sup>' : '');
@@ -1132,6 +1155,10 @@ function renderInit(){
     drugs.push(['', '<b>약물치료는 일반적으로 필요하지 않음</b> (중위험군, 제19장) — 1년에 한 번 골절위험 재평가. 임상 판단으로 SERM·비스포스포네이트를 쓸 수 있으나 T > −2.5이면 일반 급여 대상이 아닙니다.']);
   } else if (effCat==='low') {
     drugs.push(['g', `<b>약물치료 불필요</b> (저위험군, 제19장) — 2년에 한 번 골절위험 평가.${provisional?' FRAX 평가 후 확정하십시오.':''}`]);
+  } else if (cat==='young' && hypog) {
+    drugs.push(male ? ['g', `<b>남성 성선저하증</b>: 원인 평가 후 <b>테스토스테론 대체</b>가 골밀도 보호의 1차 치료입니다. 취약골절이 있거나 골밀도가 계속 낮으면 비스포스포네이트 추가를 개별 판단합니다.${TESTO}`, EMR_T]
+      : ['g', `<b>성선기능저하(조기난소부전·무월경 등)</b>: <b>에스트로겐 대체</b>${can('hrt')?'':'(현재 금기·주의 사유 확인)'}가 골밀도 보호의 1차 치료입니다 — 평균 폐경 연령(약 50세)까지, 자궁이 있으면 프로게스토젠 병용. 경구피임약보다 생리적 용량의 에스트라디올(경피 포함)이 권장되며, 기능성 시상하부 무월경은 에너지 결핍 등 원인 교정이 우선입니다. 비스포스포네이트는 임신 계획이 있는 여성에서 신중히(뼈에 장기 잔류).${can('hrt')?HRTP:''}`, EMR_E]);
+    drugs.push(['', '이차 원인 평가(<span class="tr">표 7-2</span>)를 함께 진행하십시오.']);
   } else if (cat==='young') {
     drugs.push(['w', '이차 원인을 찾아 교정하는 것이 우선입니다(<span class="tr">표 7-2</span>). 약물치료는 취약골절이 있거나 이차 원인이 지속되는 경우 전문의가 개별 판단합니다.']);
   }
@@ -1140,6 +1167,8 @@ function renderInit(){
     if (giopTreat) drugs.unshift(['w', `${gTxt}: <b>약물치료 권고</b>. 경구 비스포스포네이트(${list(['aln','ris'])||'제한'}) 우선, 대안 ${list(['zol','dmab'])||'제한'}${giop==='vhr'?`, 초고위험이면 ${list(['tptd','romo'])||'골형성촉진제(제한)'} 고려`:''}. 칼슘·비타민D와 함께 GC는 최소 용량으로.${IRANK[giop]>IRANK[cat]?` 일반 위험군(${INAME[cat]})보다 높아 GIOP 기준을 따릅니다.`:''}`]);
     else drugs.unshift(['', `${gTxt}: 약물치료 없이 칼슘·비타민D, 1–3년마다 재평가(GC 지속 시).`]);
   }
+  if (male && hypog && cat!=='young' && cat!=='hold') drugs.push(['g', `<b>남성 성선저하증 동반</b>: 위험군에 따른 골다공증 약제와 함께 <b>테스토스테론 대체</b>를 고려합니다(테스토스테론 단독으로는 골절 감소 근거가 부족하므로 고위험군 이상은 골다공증 약제가 우선).${TESTO}`, '테스토스테론 대체 병행 고려(골다공증 약제 우선) — '+EMR_T]);
+  if (earlyMeno && cat!=='young' && cat!=='hold' && can('hrt')) drugs.push(['g', '<b>조기 폐경·조기난소부전</b>(50세 미만): 평균 폐경 연령(약 50세)까지 <b>에스트로겐 대체</b>를 기본으로 하고, 위험군에 따라 골다공증 약제를 함께 고려합니다.'+HRTP, '조기 폐경: '+EMR_E]);
   if (cat==='young' && gcOn) drugs.push(['w', `글루코코르티코이드 사용 중인 ${title}: 취약골절이 있거나 Z < −3.0(급여 기준)·급격한 골소실이 있으면 경구 비스포스포네이트 등 약물치료를 고려합니다(ACR 2022). 가임기 여성은 약제 선택에 주의하십시오.`]);
   if (cat && cat!=='hold') {
     if (hypoCa) { const hc = ['dmab','zol','romo'].filter(can).map(k=>DN[k]); drugs.push(['w', `저칼슘혈증·비타민D 결핍을 먼저 교정한 뒤 시작하십시오${hc.length?`(특히 ${hc.join('·')})`:''}.`]); }
@@ -1169,7 +1198,7 @@ function renderInit(){
       ['dmab','데노수맙', or(t25, anyFx, gcIns?gcOK:false), condOr([[t25,'중심골 T ≤ −2.5 (1년·2회)'], [anyFx,'골절 (3년·6회)'], gcItem]), 'GC 유발은 종료 후 7개월 이내 BP 전환 12개월'],
     ];
     if (pmw) rows.push(['ibn','이반드로네이트', or(t25, anyFx), condOr([[t25,'중심골 T ≤ −2.5'], [anyFx,'골절']]), ''], ['serm','SERM', or(t25, anyFx), condOr([[t25,'중심골 T ≤ −2.5'], [anyFx,'골절']]), '']);
-    if (pmw) rows.push(['hrt','여성호르몬', t10, condAnd([[t10,'T ≤ −1.0']]), '']);
+    if (pmw || earlyMeno) rows.push(['hrt','여성호르몬', t10, condAnd([[t10,'T ≤ −1.0']]), earlyMeno?'골다공증 급여 기준(T ≤ −1.0)과 별개로 조기난소부전 등 원래 적응증으로 처방 가능 — 해당 적응증 급여는 별도 확인':'']);
     rows.push(['tptd','테리파라타이드 (포스테오)', prevTptd||prevTeri ? false : and(ageOK, t25, fxTot>=2, fail), condAnd([[ageOK,'65세 이상'], [t25,'T ≤ −2.5'], [fxTot>=2,'골절 2개 이상'], [fail,'BP 효과 없음 또는 사용 불가']], prevNo('tptd')), '최대 24개월, 일생 1회']);
     if (!male) rows.push(['teri','테리파라타이드 아세테이트 (테리본)', prevTptd||prevTeri ? false : and(ageOK, pmw, t25, fxTot>=2, fail), condAnd([[ageOK&&pmw,'65세 이상 폐경 후 여성'], [t25,'T ≤ −2.5'], [fxTot>=2,'골절 2개 이상'], [fail,'BP 효과 없음 또는 사용 불가']], prevNo('teri')), '최대 72주, 일생 1회']);
     rows.push(['romo', male?'로모소주맙 (남성)':'로모소주맙', male||prevRomo ? false : and(ageOK, pmw, t25, fxTot>=2, fail), male ? condAnd([], ['급여는 폐경 후 여성만 — 약값 전액 본인부담']) : condAnd([[ageOK&&pmw,'65세 이상 폐경 후 여성'], [t25,'T ≤ −2.5'], [fxTot>=2,'골절 2개 이상'], [fail,'BP 효과 없음 또는 사용 불가']], prevNo('romo')), male?'허가: 골절 위험이 높은 남성 골다공증의 골밀도 증가':'일생 12회, 종료 후 BMD 유지·개선 시 1개월 내 알렌드로네이트·데노수맙 전환 12개월']);
@@ -1237,8 +1266,8 @@ function renderInit(){
     if (gcOn) emr.push(`글루코코르티코이드: ${gcDose!=null?gcDose+' mg/일':''}${gcCum!=null?` 1년 누적 ${gcCum} g`:''}${giop?` → GIOP ${INAME[giop]}`:''}`);
     if (renalLbl) emr.push(`신기능: ${renalLbl}`);
     if (diag && cat!=='young') emr.push(`진단: ${diag}`);
-    emr.push(`골절위험군: ${title}${why.length?' — '+why.join(', '):''}`);
-    drugs.forEach(([,t])=>emr.push('· '+t.replace(/<[^>]+>/g,'')));
+    emr.push(cat==='young' ? `평가: ${title} — ${diag}, T점수 알고리즘 미적용` : `골절위험군: ${title}${why.length?' — '+why.join(', '):''}`);
+    drugs.forEach(([,t,sh])=>emr.push('· '+(sh || t.replace(/<table[\s\S]*?<\/table>[\s\S]*?(<\/p>|$)/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim())));
     if ($('i_choice').value) emr.push(`선택 약제: ${$('i_choice').selectedOptions[0].textContent}${goalSel?`, 목표 T > ${(+goalSel).toFixed(1)}`:''}`);
     emr.push('(대한골대사학회 골다공증 진료지침 2026, 고시 제2026-42호)');
     $('iEmr').textContent = emr.join('\n'); $('iCpBtn').disabled=false;
@@ -1279,6 +1308,8 @@ const IEX = [
   {i_pt:'M',i_age:62,i_tLS:-1.8,i_tTH:-1.6,i_tFN:-1.7,i_gcDose:7.5,i_egfr:80},{i_gc:1}],
  ['gc-young','글루코코르티코이드 · 45세 남성, Z −3.2','45세 남성, prednisolone 20 mg 4개월째, 요추 Z −3.2, 골절 없음. <b>예상: T점수 알고리즘 미적용, GC 급여 기준(Z < −3.0) 충족 → 약물치료 고려</b>.',
   {i_pt:'M',i_age:45,i_zLS:-3.2,i_zTH:-2.1,i_gcDose:20},{i_gc:1}],
+ ['poi','폐경 전 여성 · 조기난소부전 (호르몬 대체)','36세 여성, 조기난소부전(무월경 2년), 요추 Z −2.2, 대퇴골전체 Z −1.5, 골절 없음. <b>예상: T점수 알고리즘 미적용, 에스트로겐 대체가 1차(평균 폐경 연령까지)</b>.',
+  {i_pt:'Fpre',i_age:36,i_zLS:-2.2,i_zTH:-1.5},{i_hypog:1}],
  ['pre','폐경 전 여성 · Z점수 저하','42세 폐경 전 여성, 요추 Z −2.4, 대퇴골전체 Z −1.6, 골절 없음. <b>예상: T점수 알고리즘 미적용 → 이차 원인 평가 우선</b>.',
   {i_pt:'Fpre',i_age:42,i_zLS:-2.4,i_zTH:-1.6}],
 ];
