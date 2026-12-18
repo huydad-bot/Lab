@@ -70,7 +70,8 @@ table.in input.lsc{width:3.8em}
 .verdict .k{font-size:.8rem;font-weight:700;color:var(--mu)}
 .verdict .v{font-size:clamp(1.5rem,3vw,2.05rem);font-weight:800;line-height:1.2;color:var(--vc,var(--ink));margin:4px 0 6px}
 .verdict .d{font-size:.93rem}
-.ins td{vertical-align:top;font-size:.82rem}.ins td:nth-child(1){width:38%;font-weight:700}.ins td:nth-child(1) small{display:block;font-weight:500;color:var(--mu);font-size:.74rem;margin-top:2px}.ins td:nth-child(2){white-space:nowrap}.ins .tag{white-space:normal}.ins .tag{margin:1px 2px 1px 0}
+.ins4{table-layout:fixed}.ins4 th,.ins4 td{word-break:keep-all;overflow-wrap:break-word;vertical-align:top}.ins.ins4 td:nth-child(1){width:auto;font-weight:700}.ins.ins4 td:nth-child(2),.ins.ins4 td:nth-child(3){white-space:normal}.ins4 td:nth-child(3){text-align:center}.ins4 th:nth-child(3){text-align:center}.ins4 .tag{white-space:nowrap;margin:1px 2px 2px 0}.ins4 td:nth-child(4) .tag{white-space:normal;text-align:left}
+.ins td{word-break:keep-all;overflow-wrap:break-word;vertical-align:top;font-size:.82rem}.ins td:nth-child(1){width:38%;font-weight:700}.ins td:nth-child(1) small{display:block;font-weight:500;color:var(--mu);font-size:.74rem;margin-top:2px}.ins td:nth-child(2){white-space:nowrap}.ins .tag{white-space:normal}.ins .tag{margin:1px 2px 1px 0}
 .dec{margin-top:8px;padding:7px 11px;border-radius:8px;font-size:.95rem;border-left:4px solid var(--ac);background:var(--sf)}
 .dec-g{border-color:var(--ok)}.dec-w{border-color:var(--wn)}.dec-b{border-color:var(--bd)}.dec-p{border-color:var(--pu)}
 .notes{margin:0;padding:0;list-style:none}
@@ -1045,7 +1046,7 @@ function renderInit(){
     const anaRows = rows.filter(r=>['tptd','teri','romo'].includes(r[0]));
     const anaNo = effCat==='vhr' && !anaRows.some(r=>r[2]===true && can(r[0]));
     const arIns = rows.filter(r=>['aln','ris','zol','dmab'].includes(r[0])).some(r=>r[2]===true);
-    $('iIns').className=''; $('iIns').innerHTML = `<table class="out ins"><tr><th>약제</th><th>의학적 사용</th><th>급여</th><th>급여 조건</th></tr>${rows.map(r=>`<tr><td>${r[1]}${r[4]?`<small>${r[4]}</small>`:''}</td><td>${US(r[0])}</td><td>${res(r[2])}${r[2]===true&&U[r[0]].st==='no'?'<small style="display:block;color:var(--bd);font-size:.72rem">수치 기준만 충족</small>':''}</td><td>${r[3].filter(Boolean).join(' ')}</td></tr>`).join('')}</table>`
+    $('iIns').className=''; $('iIns').innerHTML = `<div class="scroll"><table class="out ins ins4"><colgroup><col style="width:25%"><col style="width:23%"><col style="width:13%"><col style="width:39%"></colgroup><tr><th>약제</th><th>의학적 사용</th><th>급여</th><th>급여 조건</th></tr>${rows.map(r=>`<tr><td>${r[1]}${r[4]?`<small>${r[4]}</small>`:''}</td><td>${US(r[0])}</td><td>${res(r[2])}${r[2]===true&&U[r[0]].st==='no'?'<small style="display:block;color:var(--bd);font-size:.72rem">수치 기준만 충족</small>':''}</td><td>${r[3].filter(Boolean).join(' ')}</td></tr>`).join('')}</table></div>`
       + (anaNo ? `<p style="margin:8px 0 0;padding:9px 12px;border-radius:8px;border-left:4px solid var(--wn);background:var(--wnb);font-size:.88rem"><b>초고위험군이지만 사용 가능한 골형성촉진제가 급여 조건을 충족하지 않음</b> — 급여에는 65세 이상, T ≤ −2.5, 골절 2개 이상, BP 효과 없음 또는 사용 불가가 모두 필요합니다. 비급여로 시작하거나 급여되는 데노수맙·졸레드로네이트로 시작하는 방안을 환자와 상의하십시오.</p>` : '')
       + ((effCat==='hr'||effCat==='vhr') && !arIns ? `<p style="margin:8px 0 0;padding:9px 12px;border-radius:8px;border-left:4px solid var(--wn);background:var(--wnb);font-size:.88rem"><b>임상적 고위험이지만 일반 급여 기준(T ≤ −2.5 또는 골다공증성 골절) 미충족</b> — FRAX만으로 고위험인 경우 등은 비급여입니다.</p>` : '')
       + `<p class="hint">"의학적 사용"은 허가사항의 주요 금기·주의만 반영합니다. 과거 골절은 골다공증성 골절 자료를 첨부해야 하며, 말초골 등 중심골 외 부위는 T ≤ −3.0일 때 6개월 이내만 인정됩니다.</p>`;
