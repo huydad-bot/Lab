@@ -276,7 +276,8 @@ dialog th{background:var(--acs)}
   <h3>7. 초고위험군과 급여</h3>
   <ul>
     <li><b>초고위험군</b>(<span class="tr">표 19-1</span>): 치료 시작 시 T ≤ −3.0, 치료 중 골절, 최근 12개월 내 취약골절, 다발골절, 스테로이드 등 사용 중 골절, 낙상 고위험·손상 동반 낙상이 있으면 표시합니다(FRAX 기준은 입력하지 않음). 골형성촉진제를 일차 약제로 우선 고려하는 군입니다(제19장). 골절위험군 정의는 용어 검색에서 "위험군"으로 볼 수 있습니다.</li>
-    <li><b>강화·변경 선택지의 급여 가능 여부</b>(제34장): 데노수맙·졸레드로네이트(T ≤ −2.5 또는 골절), 테리파라타이드(65세 이상 + T ≤ −2.5 + 골절 2개 이상 + BP·SERM 효과 없음 또는 BP 사용 불가), 테리본·로모소주맙(위 조건 + 폐경 후 여성)을 조건별 ✓/✗/?로 보여 줍니다. 급여상 "효과 없음"은 1년 이상 충분히 투여했는데도 새 골절이 생긴 경우입니다.</li>
+    <li><b>급여 기준</b>: 보건복지부 고시 제2026-42호(2026.3.1 시행)를 반영했습니다. ① 테리파라타이드·테리본의 SERM 실패는 비스포스포네이트를 쓸 수 없는 환자(전신 과민반응, eGFR &lt; 30, MRONJ, 비전형대퇴골절)에서만 인정, ② 로모소주맙 종료 후 BMD가 기저치 대비 동일·개선이면 1개월 이내 알렌드로네이트 경구·데노수맙 전환 12개월, ③ 최초 T ≤ −2.5로 시작해 추적 T가 −2.5 초과 −2.0 이하이면 1년씩 연속 2년 추가 및 랄록시펜·바제독시펜·BP·데노수맙 교체 가능, ④ "효과 없음"은 1년 이상 투여 후 새 골절, ⑤ 글루코코르티코이드 유발 골다공증의 데노수맙 급여와 종료 후 7개월 이내 BP 전환 12개월.</li>
+    <li><b>강화·변경 선택지의 급여 가능 여부</b>: 데노수맙·졸레드로네이트(T ≤ −2.5 또는 골절), 테리파라타이드(65세 이상 + T ≤ −2.5 + 골절 2개 이상 + BP·SERM 효과 없음 또는 BP 사용 불가), 테리본·로모소주맙(위 조건 + 폐경 후 여성)을 조건별 ✓/✗/?로 보여 줍니다. 급여상 "효과 없음"은 1년 이상 충분히 투여했는데도 새 골절이 생긴 경우입니다.</li>
   </ul>
 
   <h3>8. 휴약기 (제21장)</h3>
@@ -444,7 +445,7 @@ function render(){
   let dec = null;   // [제목, 설명, 색]
   const hiRisk = []; if (sites.some(s=>s.t1!=null&&s.t1<=-2.5)) hiRisk.push('치료 후에도 T ≤ −2.5'); if ($('hxMajor').checked) hiRisk.push('과거 대퇴·척추골절'); if ($('hxSec').checked) hiRisk.push('이차골다공증·장기 스테로이드'); if (fx>0) hiRisk.push('치료 중 골절');
   const T181 = {oralBP:[-2.7,-3.0,'알렌드로네이트 단독(리세드로네이트·이반드로네이트는 참고값)'], dmab:[-2.8,-3.1,'데노수맙 단독']};   // 표 18-1: 약 3년 치료 후 T > −2.5 달성 확률 ≥ 50%인 최저 기저 T (대퇴골전체, 요추)
-  if (D && cat!=='hold') {
+  if (D && (cat!=='hold' || (D.c==='ana' && mo!=null && mo>=D.course))) {   // 골형성촉진제 기간 종료는 반응 판단 보류여도 순차치료 결정
     if (D.c==='hol') dec = cat==='restart' ? ['치료 재개','휴약기 재치료 기준 충족 — 비스포스포네이트 재치료 또는 골절위험에 맞춘 약제 선택(제19·21장).','b'] : ['휴약 유지','1–2년마다 골밀도·골표지자로 재평가(제21장).','g'];
     else if (D.c==='ana' && mo!=null && mo>=D.course) dec = ['골흡수억제제로 순차치료',`권장 기간 도달 — 반응과 관계없이 지체 없이 ${goalState==='met'?'비스포스포네이트(목표 근접·달성)':'데노수맙(목표 미도달)'} 등으로 전환(제18·19장).${cat==='insuf'?' 치료 중 골절·반응 부족의 원인(이행도·주사 방법·이차 원인)도 함께 평가하십시오.':''}`,'p'];
     else if (cat==='fail') dec = preOK ? ['약제 변경','치료실패 정의 충족 — 아래 권고의 변경 전략 참조(제20장).','b']
@@ -503,7 +504,7 @@ function render(){
           : ['g',`<b>휴약기 고려 가능</b>: ${dk==='oralBP'?'경구 5년':'주사 3년'} 이상 치료, 고위험 요인 없음 → 1–3년 휴약(리세드로네이트·이반드로네이트는 짧게), 매년 골밀도·골표지자, 1–2년마다 재평가. 휴약은 치료 종료가 아닌 감시 단계임을 설명하고 허벅지·서혜부 통증 시 즉시 내원(비전형대퇴골절) 교육(제21장).`]);
       } else recs.push(['',`휴약기 검토 시점: ${dk==='oralBP'?'경구':'주사'} 비스포스포네이트 ${yrs}년(${D.hol}개월) 이상 치료 후 — 현재 ${mo}개월.`]);
     }
-    if (dk==='dmab') recs.push(['b','<b>데노수맙 중단 주의</b>: 중단 시 급격한 골소실과 다발척추골절 위험. 중단하려면 마지막 투여 6개월 시점에 비스포스포네이트로 전환(7개월 이상 지연 금지, 제19장).']);
+    if (dk==='dmab') recs.push(['b','<b>데노수맙 중단 주의</b>: 중단 시 급격한 골소실과 다발척추골절 위험. 중단하려면 마지막 투여 6개월 시점에 비스포스포네이트로 전환(7개월 이상 지연 금지, 제19장). <span class="hint">급여: 일반 골다공증은 비스포스포네이트 일반 기준(T ≤ −2.5·골절, −2.5 < T ≤ −2.0은 연속 2년 내 교체투여)을 따르고, 글루코코르티코이드 유발 골다공증은 데노수맙 종료 후 마지막 투여일로부터 <b>7개월 이내</b> 시작하면 알렌드로네이트·리세드로네이트 경구·졸레드로네이트로 전환 12개월 인정(고시 제2026-42호).</span>']);
     if (D.c==='ana' && mo!=null) { const done = mo >= D.course;
       recs.push([done?'w':'',`${D.n} 권장 기간 ${D.course===24?'2년':'1년'}${done?' 도달':''} — 종료 후 골흡수억제제(데노수맙 또는 비스포스포네이트)로 <b>지체 없이</b> 순차 치료. 목표 미도달이면 데노수맙, 근접하면 비스포스포네이트 고려(제18·19장).`]); }
     if (cat==='restart') recs.push(['b','비스포스포네이트 재치료 또는 골절위험에 맞춘 약제 선택(고위험군 알고리즘, 제19장).']);
@@ -523,32 +524,49 @@ function render(){
     if ($('hxFall').checked) vhr.push('낙상 고위험군·손상 동반 낙상');
     if (fx>0 && $('hxSec').checked) vhr.push('뼈에 나쁜 약제(스테로이드 등) 사용 중 골절');
   }
-  // ---- 강화·변경 시 선택지별 급여 가능 여부 (제34장, 고시 제2026-42호·제2022-207호) ----
+  // ---- 급여 (고시 제2026-42호, 2026.3.1 시행) ----
+  const cen = sites.filter(s=>s.t1!=null && (s.k==='LS'||s.k==='TH'||s.k==='FN')), lowT = cen.length ? Math.min(...cen.map(s=>s.t1)) : null;
+  const tOK = lowT!=null ? lowT<=-2.5+1e-9 : null;
+  const tMid = lowT!=null && lowT>-2.5+1e-9 && lowT<=-2.0+1e-9;            // −2.5 < T ≤ −2.0
+  const contDrug = ['oralBP','ivBP','dmab','serm'].includes(dk);             // 연속 추가투여·교체투여 대상(랄록시펜·바제독시펜·BP·데노수맙)
+  if (D && contDrug && lowT!=null && !(dec && /강화|변경|순차|휴약기 고려/.test(dec[0]))) {
+    if (tMid) recs.push(['',`<b>급여 연장</b>: 추적 T ${f1(lowT)}(−2.5 초과 −2.0 이하) — 최초 중심골 T ≤ −2.5로 투여를 시작한 경우 1년${dk==='dmab'?'(2회)':''}씩 <b>연속 2년까지</b> 추가 인정되며, 그 2년 안에서 랄록시펜·바제독시펜·비스포스포네이트 개별 성분·데노수맙 사이 교체투여 가능(고시 제2026-42호). 골절을 근거로 시작했다면 3년 이내는 골절 기준으로 인정.`]);
+    else if (lowT>-2.0+1e-9) recs.push(['w',`<b>급여 연장</b>: 추적 T ${f1(lowT)} > −2.0 — T점수 기준의 연장·추가투여 대상이 아닙니다. 골절을 근거로 투여를 시작했다면 3년 이내만 인정되고, 이후 계속 투여는 비급여일 수 있습니다(고시 제2026-42호).`]);
+  }
+  // ---- 강화·변경 시 선택지별 급여 가능 여부 ----
   if (dec && /강화|변경|순차/.test(dec[0]) && D && D.c!=='hol') {
-    const cen = sites.filter(s=>s.t1!=null && (s.k==='LS'||s.k==='TH'||s.k==='FN')), lowT = cen.length ? Math.min(...cen.map(s=>s.t1)) : null;
-    const tOK = lowT!=null ? lowT<=-2.5+1e-9 : null;
     const priorAR = D.c==='ar' && dk!=='dmab' && dk!=='hrt';   // 기존 BP 또는 SERM
     const ineff = !(priorAR && mo!=null && mo>=12 && fx>0) ? false : fxMo==null ? null : fxMo>=12;   // 효과 없음 = 1년 이상 충분한 투여 후 새 골절 (발생 시점 미입력 → 확인 필요)
     const bpNo = $('bpNo').checked;
     const ck = (v, txt) => v===null ? `<span class="tag t-na">? ${txt}</span>` : v ? `<span class="tag t-up">✓ ${txt}</span>` : `<span class="tag t-dn">✗ ${txt}</span>`;
     const ageOK = age==null ? null : age>=65, pmw = pt==='F';
-    const failOK = bpNo ? true : (D.bp || dk==='serm') ? ineff : null;
+    const failOK = bpNo ? true : D.bp ? ineff : dk==='serm' ? (ineff===false ? false : null) : null;   // SERM 실패는 BP 사용 불가인 경우에 한해 인정
     const failRomo = bpNo ? true : D.bp ? ineff : null;
     const all = arr => arr.includes(false) ? false : arr.includes(null) ? null : true;
     const res = v => v===true ? '<b style="color:var(--ok)">급여 가능</b>' : v===false ? '<b style="color:var(--bd)">급여 불가(비급여)</b>' : '<b style="color:var(--wn)">확인 필요</b>';
     const fx2 = fxTot==null ? null : fxTot>=2;
-    const dmabOK = tOK===true || fxTot>0 ? true : tOK===false && fxTot===0 ? false : null;
+    const dmabOK = tOK===true || fxTot>0 ? true : tOK===false && fxTot===0 ? (tMid && contDrug ? null : false) : null;
+    const tTxt = tMid && contDrug && !(fxTot>0) ? ck(null,'T −2.5 초과 −2.0 이하: 최초 T ≤ −2.5로 시작했다면 연속 2년 내 교체투여 가능') : '';
     const rows = [];
-    if (dk!=='dmab') rows.push(['데노수맙', res(dmabOK), [ck(tOK,'중심골 T ≤ −2.5'), fxTot>0?ck(true,'또는 골다공증성 골절'):fxTot==null?ck(null,'또는 골절(총 개수 확인)'):''].join(' '), 'T ≤ −2.5는 1년(2회), 골절은 3년(6회) 단위, 추적에서 T ≤ −2.5면 계속']);
-    if (dk!=='ivBP') rows.push(['졸레드로네이트', res(dmabOK), ck(tOK,'중심골 T ≤ −2.5 또는 골절'), 'T ≤ −2.5 1회, 골절 3회']);
+    if (dk!=='dmab') rows.push(['데노수맙', res(dmabOK), [ck(tOK,'중심골 T ≤ −2.5'), fxTot>0?ck(true,'또는 골다공증성 골절'):fxTot==null?ck(null,'또는 골절(총 개수 확인)'):'', tTxt].join(' '), 'T ≤ −2.5는 1년(2회), 골절은 3년(6회) 단위, 추적에서 T ≤ −2.5면 계속']);
+    if (dk!=='ivBP') rows.push(['졸레드로네이트', res(dmabOK), [ck(tOK===true||fxTot>0 ? true : tOK,'중심골 T ≤ −2.5 또는 골절'), tTxt].join(' '), 'T ≤ −2.5 1회, 골절 3회, 추적 T ≤ −2.5면 총 6회까지']);
+    const romoEnd = dk==='romo' && mo!=null && mo>=12;
+    if (romoEnd) {
+      rows.length = 0;
+      const bs = sites.filter(s=>s.ch!=null), romoBMD = !bs.length ? null : !bs.some(s=>s.sig==='dn');
+      const rt = ck(romoBMD, bs.length ? `종료 후 BMD 기저치 대비 동일 또는 개선 (${bs.map(s=>`${s.n} ${pct(s.ch)}`).join(', ')})${romoBMD && bs.some(s=>s.ch<0) ? ' — LSC 미만 감소는 "동일"로 간주, 심사 시 해석 확인' : ''}` : '종료 후 BMD 기저치 대비 동일 또는 개선 (BMD 입력 필요)');
+      rows.push(['알렌드로네이트 경구 (로모소주맙 후 전환)', res(romoBMD), rt, '마지막 투여일로부터 1개월 이내 시작, 최대 12개월']);
+      rows.push(['데노수맙 (로모소주맙 후 전환)', res(romoBMD), rt, '마지막 투여일로부터 1개월 이내 시작, 최대 12개월']);
+      rows.push(['그 밖의 골흡수억제제 · 전환 12개월 이후', res(dmabOK), [ck(tOK,'중심골 T ≤ −2.5'), fxTot>0?ck(true,'또는 골다공증성 골절'):''].join(' '), '일반 급여기준 적용(졸레드로네이트 등은 로모소주맙 후 전환 경로에 없음)']);
+    }
     const tp = all([ageOK, tOK, fx2, failOK]);
-    rows.push(['테리파라타이드 (포스테오)', res(tp), [ck(ageOK,'65세 이상'), ck(tOK,'T ≤ −2.5'), ck(fx2,'골다공증성 골절 2개 이상'), ck(failOK,'BP·SERM 1년 이상 투여 중 새 골절 또는 BP 사용 불가')].join(' '), '최대 24개월, 일생 1회']);
-    if (pt!=='M') { const tb = all([ageOK, pmw, tOK, fx2, failOK]);
-      rows.push(['테리파라타이드 아세테이트 (테리본)', res(tb), [ck(ageOK&&pmw,'65세 이상 폐경 후 여성'), ck(tOK,'T ≤ −2.5'), ck(fx2,'골절 2개 이상'), ck(failOK,'BP·SERM 효과 없음/사용 불가')].join(' '), '최대 72주, 일생 1회']);
+    if (!romoEnd && dk!=='tptd') rows.push(['테리파라타이드 (포스테오)', res(tp), [ck(ageOK,'65세 이상'), ck(tOK,'T ≤ −2.5'), ck(fx2,'골다공증성 골절 2개 이상'), ck(failOK, dk==='serm'&&!bpNo ? 'SERM 실패는 BP 사용 불가인 경우만 인정 — 과거 BP 1년 이상 투여 후 새 골절이면 해당' : 'BP 1년 이상 투여 후 새 골절, 또는 BP 사용 불가(BP 불가자의 SERM 실패 포함)')].join(' '), '최대 24개월, 일생 1회, 테리본과 교체투여 불인정']);
+    if (pt!=='M' && !romoEnd) { const tb = all([ageOK, pmw, tOK, fx2, failOK]);
+      if (dk!=='tptd') rows.push(['테리파라타이드 아세테이트 (테리본)', res(tb), [ck(ageOK&&pmw,'65세 이상 폐경 후 여성'), ck(tOK,'T ≤ −2.5'), ck(fx2,'골절 2개 이상'), ck(failOK, dk==='serm'&&!bpNo ? 'SERM 실패는 BP 사용 불가인 경우만 인정' : 'BP 효과 없음 또는 BP 사용 불가')].join(' '), '최대 72주, 일생 1회, 포스테오와 교체투여 불인정']);
       const rm = all([ageOK, pmw, tOK, fx2, failRomo]);
-      rows.push(['로모소주맙', res(rm), [ck(ageOK&&pmw,'65세 이상 폐경 후 여성'), ck(tOK,'T ≤ −2.5'), ck(fx2,'골절 2개 이상'), ck(failRomo,'BP 1년 이상 투여 중 새 골절 또는 사용 불가')].join(' '), '12회, 1년 이내 심근경색·뇌졸중 주의, 종료 후 1개월 내 골흡수억제제 전환']); }
+      if (dk!=='romo') rows.push(['로모소주맙', res(rm), [ck(ageOK&&pmw,'65세 이상 폐경 후 여성'), ck(tOK,'T ≤ −2.5'), ck(fx2,'골절 2개 이상'), ck(failRomo,'BP 1년 이상 투여 중 새 골절 또는 사용 불가')].join(' '), '일생 12회, 1년 이내 심근경색·뇌졸중 주의, 종료 후 BMD 유지·개선 시 1개월 내 알렌드로네이트·데노수맙 전환 12개월']); }
     if (dk==='dmab') rows.unshift(['※ 데노수맙 → 테리파라타이드 단독','<b style="color:var(--bd)">권고하지 않음</b>','','골소실 확인·골절위험 증가 우려 — 추가 또는 로모소주맙은 개별 판단']);
-    recs.push(['p', `<b>강화·변경 선택지의 급여 가능 여부</b> (진료지침 2026 제34장)<table class="out ins"><tr><th>약제</th><th>급여</th><th>조건</th></tr>${rows.map(r=>`<tr><td>${r[0]}${r[3]?`<small>${r[3]}</small>`:''}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><span class="hint">급여상 "효과 없음"은 1년 이상 충분히 투여했는데도 새 골절이 생긴 경우입니다. 과거 골절은 골다공증성 골절 자료를 첨부해야 합니다. 나이·골절 총수·골절 발생 시점을 입력하면 판정이 정확해집니다. 로모소주맙 종료 후 순차치료, 치료 후 T −2.5 초과 −2.0 이하 추가 투여 등 예외 경로는 고시 원문으로 확인하십시오.</span>`]);
+    recs.push(['p', `<b>${romoEnd?'로모소주맙 종료 후 순차치료 급여':'강화·변경 선택지의 급여 가능 여부'}</b> (고시 제2026-42호, 2026.3.1 시행)<table class="out ins"><tr><th>약제</th><th>급여</th><th>조건</th></tr>${rows.map(r=>`<tr><td>${r[0]}${r[3]?`<small>${r[3]}</small>`:''}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><span class="hint">급여상 "효과 없음"은 1년 이상 충분히 투여했는데도 새 골절이 생긴 경우입니다. 과거 골절은 골다공증성 골절 자료를 첨부해야 합니다. 나이·골절 총수·골절 발생 시점을 입력하면 판정이 정확해집니다. ${romoEnd?' 기저치는 로모소주맙 시작 전 검사여야 하므로, "기저" 칸이 시작 전 값인지 확인하십시오.':''}${$('hxSec').checked?' <br>글루코코르티코이드 투여 환자(6개월 내 90일 초과·prednisolone 누적 450 mg 이상): 폐경 후 여성·50세 이상 남성 T < −1.5, 그 외 Z < −3.0이면 알렌드로네이트·리세드로네이트·데노수맙 급여(1년 단위, 기준 유지 시 계속).':''}</span>`]);
   }
   if (vhr.length) recs.unshift(['b', `<b>초고위험군</b> (<span class="tr">표 19-1</span>): ${vhr.join(', ')} — 골형성촉진제를 일차 약제로 우선 고려하는 군입니다(제19장). 급여 조건은 아래 표를 확인하십시오.`]);
   if (dec) recs.unshift([dec[2], `<b>치료 결정: ${dec[0]}</b> — ${dec[1]}`]);
