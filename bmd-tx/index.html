@@ -322,7 +322,7 @@ dialog th{background:var(--acs)}
     <tr><td><b>[사용법]</b></td><td>지금 보고 있는 모드의 사용법이 먼저 열립니다. 위쪽 탭으로 ① 초기 치료 · ② 치료반응 평가 · 공통을 오갈 수 있습니다.</td></tr>
     <tr><td><b>[Q&amp;A]</b></td><td>자주 묻는 질문 25개(검사·평가 / 치료반응·치료실패 / 약제 선택·금기 / 급여 / 프로그램 사용). 질문을 누르면 답이 펼쳐지고, 검색창에 "급여", "Z점수", "데노수맙"처럼 입력하면 관련 질문만 남아 바로 펼쳐집니다. 약제별 1년 약값과 요양기관 종별 본인부담액, GIOP 위험도 분류표도 여기에 있습니다.</td></tr>
     <tr><td><b>[진단]</b></td><td>골밀도 자동 판정 프로그램(DXA 결과로 골다공증 진단)을 새 탭으로 엽니다. 진단은 그 프로그램에서, 치료 결정·반응 평가는 이 프로그램에서 하도록 나눴습니다.</td></tr>
-    <tr><td><b>용어 검색</b></td><td>LSC, RCV, β-CTX, P1NP, FRAX, 골절위험군, 순차치료, 휴약기, 데노수맙 중단 등 30개 용어의 정의와 기준값. 입력하면 바로 찾아지고, 오른쪽 숫자는 등록된 용어 수입니다. 칸을 누르기만 해도 전체 목록이 보입니다(Esc로 닫기).</td></tr>
+    <tr><td><b>용어 검색</b></td><td>LSC, RCV, β-CTX, P1NP, FRAX, 골절위험군, 순차치료, 휴약기, 데노수맙 중단 등 38개 용어(주요 임상연구 포함)의 정의와 기준값. 입력하면 바로 찾아지고, 오른쪽 숫자는 등록된 용어 수입니다. 칸을 누르기만 해도 전체 목록이 보입니다(Esc로 닫기).</td></tr>
     <tr><td><b>[① 초기 치료] [② 치료반응 평가]</b></td><td>모드 전환. 주소 끝에 #init 또는 #eval을 붙이면 해당 모드로 바로 열립니다.</td></tr></table>
   <h3>화면 공통 기능</h3>
   <ul>
@@ -489,7 +489,7 @@ dialog th{background:var(--acs)}
     <p>4번 "치료실패 판단 전 확인" 5항목(이행도·칼슘/비타민D·이차 원인·저충격 골절·기술적 오류)이 모두 체크되지 않았기 때문입니다. 이때 치료 결정은 "원인 확인 후 변경 결정"으로 나옵니다.</p></div></details>
 
   <details><summary>데노수맙 실패 시 테리파라타이드로 바꾸면 되나요?</summary><div>
-    <p>단독 전환은 권고하지 않습니다. DATA-Switch에서 데노수맙 → 테리파라타이드 전환 후 골소실이 확인되었고 골절위험 증가 우려가 있습니다. 데노수맙 유지 + 테리파라타이드 추가 또는 로모소주맙 변경을 개별 판단합니다. 데노수맙을 중단할 때는 마지막 투여 6개월 시점에 비스포스포네이트로 전환합니다(7개월 이상 지연 금지).</p></div></details>
+    <p>단독 전환은 권고하지 않습니다. <span class="gterm" data-term="DATA-Switch">DATA-Switch</span>에서 데노수맙 → 테리파라타이드 전환 후 골소실이 확인되었고 골절위험 증가 우려가 있습니다. 데노수맙 유지 + 테리파라타이드 추가 또는 로모소주맙 변경을 개별 판단합니다. 데노수맙을 중단할 때는 마지막 투여 6개월 시점에 비스포스포네이트로 전환합니다(7개월 이상 지연 금지).</p></div></details>
 
   <details><summary>휴약 중 BMD가 3.5% 감소했는데 LSC는 4%입니다. 재개해야 하나요?</summary><div>
     <p>대략 3% 이상 감소는 재치료 근거가 될 수 있지만 LSC 미만이면 측정 오차와 구분이 어렵습니다. 다른 근거(새 골절, T ≤ −2.5)가 없으면 프로그램은 <b>"재개 고려·재평가"</b>로 표시합니다 — 골절위험·골표지자와 함께 판단하거나 1년 내 같은 기기로 재검합니다.</p></div></details>
@@ -988,6 +988,19 @@ function linkTables(root){
     if (!hit) return;
     const sp = document.createElement('span'); sp.innerHTML = html; n.replaceWith(...sp.childNodes);
   });
+  linkTerms(root);
+}
+// 본문의 임상연구 이름 → 누르면 용어집 표시
+const TERM_LINK = ['DATA-Switch','SABRE','ARCH','FRAME','FREEDOM','HORIZON','FLEX','VERO'];
+const TERM_RE = new RegExp('(^|[^A-Za-z-])(' + TERM_LINK.join('|') + ')(?=$|[^A-Za-z])', 'g');
+function linkTerms(root){
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    !/[A-Z]{4}/.test(n.nodeValue) || n.parentElement.closest('pre,script,style,button,textarea,select,option,.gterm,.tref,#tblDlg,.glIt > b') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const t = n.nodeValue; TERM_RE.lastIndex = 0; if (!TERM_RE.test(t)) return; TERM_RE.lastIndex = 0;
+    const sp = document.createElement('span');
+    sp.innerHTML = escH(t).replace(TERM_RE, (m, pre, w) => `${pre}<span class="gterm" data-term="${w}" title="용어 설명 보기">${w}</span>`);
+    n.replaceWith(...sp.childNodes); });
 }
 document.addEventListener('click', e => { const b = e.target.closest('.tref'); if (!b) return;
   const [t,src,body] = TABLES[b.dataset.t]; $('tblTtl').textContent=t; $('tblBody').innerHTML = body+`<p class="hint" style="margin-top:10px">출처: 대한골대사학회 골다공증 진료지침 2026, ${src}</p>`; $('tblDlg').showModal(); });
@@ -1025,6 +1038,14 @@ const GLOSS = [
  ['목표지향치료','goal-directed treatment','환자별 치료목표(최소 T > −2.5, 대퇴골전체 우선)를 정하고 달성 가능성이 큰 약제를 선택하는 접근(제18장). 반응이 있어도 목표 미도달이면 미달성.'],
  ['임박골절위험','imminent fracture risk','최근 2년 이내 척추·대퇴·골반 골절 등. 1년 내 재골절위험 10–16%로 골형성촉진제 우선(제18장).'],
  ['전신 과민반응','hypersensitivity, 비스포스포네이트 과민반응, BP 사용 불가','비스포스포네이트에 대한 전신 알레르기 반응: 두드러기·혈관부종·기관지연축·아나필락시스, 스티븐스-존슨 증후군 등 중증 피부반응. 급여상 "BP 사용 불가" 사유. 정맥 BP 첫 투여 후 1–3일의 발열·근육통·독감 유사 증상(급성기 반응)은 과민반응이 아니며 대개 저절로 좋아짐 — 사용 불가 사유 아님.'],
+ ['SABRE','FNIH-ASBMR 프로젝트, BMD 대리지표','위약대조 RCT 메타회귀분석: 치료로 대퇴골전체·요추 골밀도가 많이 오를수록 골절 감소도 큼 → 골밀도 변화를 골절 감소의 대리지표로 인정하는 근거. 목표지향치료의 바탕(Bouxsein 2019, Black 2020).'],
+ ['DATA-Switch','DATA 연장연구, 순차치료 순서','테리파라타이드·데노수맙 2년 투여 후 전환. 데노수맙 → 테리파라타이드: 대퇴골 골밀도 감소(척추는 일시 감소). 테리파라타이드 → 데노수맙: 골밀도 계속 증가 → 골형성촉진제를 먼저 쓰는 순서의 근거(Leder 2015).'],
+ ['ARCH','로모소주맙 vs 알렌드로네이트','취약골절이 있는 폐경 후 여성. 로모소주맙 12개월 → 알렌드로네이트가 알렌드로네이트 단독보다 새 척추골절 48%, 대퇴골절 38% 더 감소. 로모소주맙군에서 중대 심혈관 사건 증가 → 1년 내 심근경색·뇌졸중 금기의 근거(Saag 2017).'],
+ ['FRAME','로모소주맙 vs 위약','폐경 후 골다공증 여성. 로모소주맙 12개월로 새 척추골절 73% 감소, 이후 데노수맙으로 이어 효과 유지(Cosman 2016).'],
+ ['FREEDOM','데노수맙 vs 위약 (+연장연구)','3년간 척추골절 68%, 대퇴골절 40%, 비척추골절 20% 감소(Cummings 2009). 연장연구에서 10년까지 골밀도 지속 증가. 중단 후 다발성 척추골절(반동) 분석의 근거 자료.'],
+ ['HORIZON','졸레드론산 연구 (PFT·연장연구)','HORIZON-PFT: 연 1회 3년 투여로 척추골절 70%, 대퇴골절 41% 감소(Black 2007). 연장연구: 3년 후 중단해도 6년 지속과 비척추골절 차이 없음 → 3년 후 휴약 검토의 근거(Black 2012).'],
+ ['FLEX','알렌드로네이트 연장연구','5년 투여 후 5년 더 지속 vs 중단: 비척추골절은 차이 없고 임상 척추골절만 지속군에서 감소 → 5년 후 휴약 검토의 근거, 고위험이면 지속(Black 2006).'],
+ ['VERO','테리파라타이드 vs 리세드로네이트','척추골절이 있는 중증 폐경 후 골다공증. 2년간 새 척추골절 5.4% vs 12.0%로 테리파라타이드 우월 → 초고위험군 골형성촉진제 우선의 근거(Kendler 2018).'],
  ['취약골절','fragility fracture, 저충격 골절','서 있는 높이 이하에서 넘어지는 정도의 약한 충격(저에너지 손상)으로 생긴 골절. 예: 걷다가 미끄러져 넘어짐, 의자·침대에서 떨어짐, 계단 한두 칸을 헛디딤. 교통사고·추락 같은 고에너지 손상은 제외. 급여 인정 부위: 대퇴골·척추·요골·상완골·골반골·천골·발목(무증상 척추골절 포함).'],
  ['저위험군','low risk, 골절위험군','취약골절이 없고, T점수 −1.0 이상, FRAX 10년 대퇴골절위험 < 3%·주요골다공증골절위험 < 20%(표 19-1). 약물치료 불필요, 2년에 한 번 골절위험 평가(제19장).'],
  ['중위험군','moderate risk, 골절위험군, 골감소증','취약골절이 없고, T점수 −1.0 미만 −2.5 초과, FRAX 대퇴골절 < 3%·주요골절 < 20%(표 19-1). 약물치료는 일반적으로 불필요, 1년에 한 번 골절위험 평가. 임상의사 판단으로 SERM·비스포스포네이트 사용 가능하나 T > −2.5이면 일반 급여 대상 아님(제19·34장).'],
@@ -1036,7 +1057,7 @@ const GLOSS = [
  ['비스포스포네이트','bisphosphonate, BP','경구(알렌드로네이트·리세드로네이트·이반드로네이트)와 주사(졸레드로네이트·이반드로네이트). 골결합 강도가 낮은 리세드로네이트·이반드로네이트는 휴약기를 짧게.'],
  ['VFA','척추골절평가, vertebral fracture assessment','DXA로 무증상 척추골절을 확인. 기저와 추적 시 시행 권장(제18장).'],
  ['비전형대퇴골절','atypical femoral fracture, AFF','장기 골흡수억제제와 관련된 드문 골절. 허벅지·서혜부 통증이 전구 증상이므로 즉시 X선 확인(제29장).'],
- ['악골괴사','약물관련 악골괴사증, MRONJ','장기 골흡수억제제와 관련된 드문 부작용(제28장).'],
+ ['악골괴사','약물관련 악골괴사증, MRONJ (medication-related osteonecrosis of the jaw)','장기 골흡수억제제와 관련된 드문 부작용(제28장).'],
 ];
 GLOSS.sort((a,b)=>a[0].localeCompare(b[0],'ko'));
 $('glN').textContent = `${GLOSS.length}개`;
