@@ -161,6 +161,7 @@ dialog th{background:var(--acs)}
     <div class="row" style="margin:0 0 4px 26px"><span class="hint" style="margin:0;min-width:5.5em">프레드니솔론<br>환산 (자동)</span><input type="number" id="i_gcDose" readonly tabindex="-1" title="자동 환산" style="background:var(--bg)" aria-label="프레드니솔론 환산 mg/일"><span class="hint" style="margin:0">mg/일</span></div>
     <div class="row" style="margin:0 0 2px 26px"><span class="hint" style="margin:0;min-width:5.5em">투여 기간</span><input type="number" id="i_gcDays" min="0" max="20000" step="1" placeholder="일"><span class="hint" style="margin:0">일 (예정 포함)</span></div>
     <div class="row" style="margin:0 0 2px 26px"><span class="hint" style="margin:0;min-width:5.5em">1년 누적</span><input type="number" id="i_gcCum" min="0" max="100" step="0.1" placeholder="자동"><span class="hint" style="margin:0">g (비우면 자동, 용량이 바뀌었으면 직접 입력)</span></div>
+    <label class="chk" style="margin:0 0 2px 26px"><input type="checkbox" id="i_gcRepl"><span>부신기능저하증 등 <b>생리적 대체요법</b> (하이드로코티손 15–25 mg/일 안팎) — GIOP·급여 기준에서 제외</span></label>
     <div id="i_gcAuto" class="hint" style="margin:2px 0 4px 26px"></div>
     <ul class="hint" style="margin:2px 0 6px 26px;padding-left:1.1em;line-height:1.6">
       <li><b>고용량(ACR)</b>: 30 mg/일 이상 30일 초과, 또는 1년 누적 ≥ 5 g</li>
@@ -359,7 +360,7 @@ dialog th{background:var(--acs)}
     <li><b>환자</b>: 폐경 후 여성 / 남성 / 폐경 전 여성, 나이(남성은 필수).</li>
     <li><b>골밀도</b>: 중심골 T점수(폐경 전 여성·50세 미만 남성은 Z점수). BMD(g/cm²)는 선택 — 평가로 넘길 때 기저값이 됩니다.</li>
     <li><b>골절</b>: 대퇴·척추, 총 개수, 뼈에 나쁜 약제(스테로이드·아로마타제 억제제·항안드로겐 치료 등) 사용 중 골절, 최근 12개월, 최근 2년.</li>
-    <li><b>기타 위험인자</b>: FRAX(주요·대퇴 둘 다 넣어야 확정, 한쪽만이면 "잠정" · 40–90세 적용), 낙상, 스테로이드(사용 체크 → 종류·1일 용량·투여 기간을 넣으면 프레드니솔론 환산, 30일 초과, 고용량(ACR), 급여 기준, 1년 누적을 자동 판정. 용량이 바뀌었으면 1년 누적을 직접 입력).</li>
+    <li><b>기타 위험인자</b>: FRAX(주요·대퇴 둘 다 넣어야 확정, 한쪽만이면 "잠정" · 40–90세 적용), 낙상, 스테로이드(사용 체크 → 종류·1일 용량·투여 기간을 넣으면 프레드니솔론 환산, GIOP 대상 여부(2.5 mg/일 이상 3개월 이상 — 미만이면 GIOP 평가 없이 일반 기준), 30일 초과, 고용량(ACR), 급여 기준, 1년 누적을 자동 판정. 용량이 바뀌었으면 1년 누적을 직접 입력).</li>
     <li><b>약제 선택에 영향을 주는 상태</b>: 신기능, BP 과민반응·MRONJ·비전형대퇴골절, 과거 BP 효과 없음, 식도 질환, 심혈관, 성선기능저하증, 정맥혈전색전증, 저칼슘혈증, 테리파라타이드 사용 제한, 골형성촉진제 사용력.</li>
     <li><b>치료 시작</b>(선택): 실제 선택한 약제·목표 T점수·치료 전 골표지자 → [치료 시작 후 → 치료반응 평가로]로 넘깁니다.</li>
   </ol>
@@ -1218,14 +1219,20 @@ function renderInit(){
   const gcCum = gcCumIn ?? gcCumAuto;
   const gcOn = ck('i_gcUse') || (gcDose!=null && gcDose>0) || (gcCum!=null && gcCum>0);
   const gcLong = gcDays!=null && gcDays>30;
+  // GIOP 대상(ACR 2022): prednisolone 환산 ≥ 2.5 mg/일을 3개월(90일) 이상 사용 중이거나 예정
+  let giopTarget = gcOn && !(gcDose!=null && gcDose<2.5) && !(gcDays!=null && gcDays<90) || (gcCum!=null && gcCum>=5-1e-9);
+  const gcReplOver = gcOn && ck('i_gcRepl') && gcDose!=null && gcDose>6.25+1e-9;   // 생리적 범위(하이드로코티손 ≤ 25 mg/일 ≈ 프레드니솔론 6.25 mg) 초과 → 대체요법으로 보지 않음
+  const gcRepl = gcOn && ck('i_gcRepl') && !gcReplOver;
+  if (gcRepl) giopTarget = false;
+  const giopOut = gcOn && !giopTarget ? gcRepl ? '부신기능저하증 등 생리적 대체요법' : (gcDose!=null && gcDose<2.5 ? 'prednisolone 환산 2.5 mg/일 미만' : `투여 기간 ${gcDays}일 — 3개월 미만`) : '';
   const gcHigh = (gcDose!=null && gcDose>=30 && gcLong) || (gcCum!=null && gcCum>=5-1e-9);   // ACR 2022: ≥ 30 mg/일 30일 초과 또는 1년 누적 ≥ 5 g
   const gc30short = gcDose!=null && gcDose>=30 && gcDays==null;
   // 급여(고시): 6개월 내 90일 초과 + prednisolone 누적 450 mg 이상
-  const gcIns = gcOn && gcDose!=null && gcDays!=null && gcDays>90 && gcDose*Math.min(gcDays,180)>=450-1e-9;
+  const gcIns = gcOn && !gcRepl && gcDose!=null && gcDays!=null && gcDays>90 && gcDose*Math.min(gcDays,180)>=450-1e-9;
   { const ok = b => b ? '<b style="color:var(--ok)">✓</b>' : '<span style="color:var(--mu)">—</span>';
-    $('i_gcAuto').innerHTML = !gcOn ? '' : gcDose==null || gcDays==null ? '용량과 투여 기간을 넣으면 30일 초과 · 고용량(ACR) · 급여 기준을 자동 판정합니다.'
-      : `<b>자동 판정</b>: 30일 초과 ${ok(gcLong)} · <span title="30 mg/일 이상 30일 초과 또는 1년 누적 ≥ 5 g">고용량(ACR)</span> ${ok(gcHigh)} · <span title="6개월 내 90일 초과 + 누적 450 mg 이상">급여 기준</span> ${ok(gcIns)}${gcCumIn==null&&gcCumAuto!=null?` · 1년 누적 추정 ${gcCumAuto} g`:''}`; }
-  const adj = gcDose!=null && gcDose>=7.5;   // ACR 2022: prednisone > 7.5 mg/일이면 FRAX 주요 ×1.15, 대퇴 ×1.2
+    $('i_gcAuto').innerHTML = !gcOn ? '' : gcRepl ? '<b>생리적 대체요법</b> — GIOP 평가·급여 기준 해당 없음, 일반 골절위험군 기준을 따릅니다.' : (gcReplOver ? `<span style="color:var(--wn)"><b>생리적 대체 범위 초과</b> — 환산 ${gcDose} mg/일은 대체 용량(하이드로코티손 15–25 mg/일 ≈ 프레드니솔론 3.75–6.25 mg/일)보다 많아 대체요법으로 보지 않고 GIOP 기준으로 평가합니다. 과다 대체면 용량 조정을 검토하십시오.</span><br>` : $('i_gcType').value==='20' && gcDose!=null && gcDose>6.25+1e-9 ? '<span style="color:var(--wn)">하이드로코티손 25 mg/일 초과 — 생리적 대체 범위를 넘어 GIOP 기준으로 평가합니다(대체요법이면 과다 대체 여부 검토).</span><br>' : '') + (gcDose==null || gcDays==null ? '용량과 투여 기간을 넣으면 30일 초과 · 고용량(ACR) · 급여 기준을 자동 판정합니다.'
+      : `<b>자동 판정</b>: GIOP 대상(3개월 이상) ${ok(giopTarget)} · 30일 초과 ${ok(gcLong)} · <span title="30 mg/일 이상 30일 초과 또는 1년 누적 ≥ 5 g">고용량(ACR)</span> ${ok(gcHigh)} · <span title="6개월 내 90일 초과 + 누적 450 mg 이상">급여 기준</span> ${ok(gcIns)}${gcCumIn==null&&gcCumAuto!=null?` · 1년 누적 추정 ${gcCumAuto} g`:''}`); }
+  const adj = giopTarget && gcDose!=null && gcDose>7.5;   // ACR 2022: prednisone > 7.5 mg/일(3개월 이상)이면 FRAX 주요 ×1.15, 대퇴 ×1.2
   const fMr = fM==null ? null : adj ? fM*1.15 : fM, fHr = fH==null ? null : adj ? fH*1.2 : fH;   // 판정은 반올림 전 값으로
   const fMa = fMr==null ? null : +fMr.toFixed(1), fHa = fHr==null ? null : +fHr.toFixed(1);   // 표시용
   // ---- 신기능·금기 ----
@@ -1271,7 +1278,9 @@ function renderInit(){
   }
   // ---- 글루코코르티코이드 유발 골다공증(GIOP): ACR 2022 표 1 — 40세 이상과 40세 미만 기준이 다름. 일반 위험군과 별도로 판정 ----
   let giopU40 = false, giopProv = false, giopNote = '';
-  if (gcOn && cat!=='hold') {
+  if (gcRepl) giopNote = `<b>GIOP 대상 아님</b>(생리적 대체요법). 부신기능저하증의 생리적 대체 용량은 GIOP로 보지 않으며 일반 골절위험군 기준을 따릅니다. 과다 대체는 골소실과 관련되므로 가능한 최소 용량을 유지하십시오.`;
+  else if (gcOn && !giopTarget) giopNote = `<b>GIOP 대상 아님</b>(${giopOut}). ACR 2022 GIOP 평가는 prednisolone 환산 2.5 mg/일 이상을 3개월 이상 쓰는(또는 쓸 예정인) 경우에 합니다 — 3개월 이상 쓸 계획이면 투여 기간에 예정 일수를 넣으십시오. 일반 골절위험군 기준을 따릅니다.${!gcRepl&&$('i_gcType').value==='20'?' 부신기능저하증 대체요법이면 "생리적 대체요법"을 체크하십시오.':''}`;
+  else if (gcOn && cat!=='hold') {
     const g = [];
     if (cat==='young' && age==null) giopNote = '나이를 입력하면 GIOP 위험도(ACR 2022, 40세 기준)를 평가합니다.';
     else if (age!=null && age<40) {   // 40세 미만: FRAX 미적용
@@ -1527,13 +1536,14 @@ function renderInit(){
     emr.push('', '■ 진단');
     if (diag && cat!=='young') emr.push(`- 진단: ${diag}`);
     emr.push(cat==='young' ? `- 평가: ${title} — ${diag}, T점수 알고리즘 미적용` : `- 골절위험군: ${title}${why.length?' — '+why.join(', '):''}`);
+    if (gcOn && !giopTarget) emr.push(`- GIOP(ACR 2022): 대상 아님(${giopOut})`);
     if (giop) emr.push(`- GIOP(ACR 2022): ${INAME[giop]}${giopProv?'(잠정)':''}${giopWhy.length?' — '+giopWhy.join(', '):''}`);
     if (tv.length) emr.push(`- T점수: ${tv.map(([k,v])=>`${NM[k]} ${f1(v)}`).join(', ')}`);
     if (zv.length) emr.push(`- Z점수 최저 ${f1(minZ)}`);
     emr.push(`- 골절: ${anyFx?`${[hip?'대퇴':null, vert?'척추':null].filter(Boolean).join('·')||'기타'} ${fxTot>=2?'2개 이상':'1개'}${recent?', 최근 12개월 내':imminent?', 최근 2년 내':''}`:'없음'}`);
     if (fraxKnown) emr.push(`- FRAX: 주요 ${fM??'—'}%, 대퇴 ${fH??'—'}%`);
     if (gcOn) { const gt = $('i_gcType').selectedOptions[0].textContent.replace(/\s*\(.*\)/,''), isPd = $('i_gcType').value==='5';
-      emr.push(`- 스테로이드: ${[gcDose!=null?(isPd?`${gt} ${gcDose} mg/일`:`${gt} ${$('i_gcRaw').value} mg/일(프레드니솔론 환산 ${gcDose} mg/일)`):null, gcDays!=null?`${gcDays}일`:null, gcCum!=null?`1년 누적 ${gcCum} g${gcCumIn==null?'(추정)':''}`:null, gcIns?'급여 기준 충족':null].filter(Boolean).join(', ')||'사용'}`); }
+      emr.push(`- 스테로이드: ${[gcDose!=null?(isPd?`${gt} ${gcDose} mg/일`:`${gt} ${$('i_gcRaw').value} mg/일(프레드니솔론 환산 ${gcDose} mg/일)`):null, gcDays!=null?`${gcDays}일`:null, gcCum!=null?`1년 누적 ${gcCum} g${gcCumIn==null?'(추정)':''}`:null, gcRepl?'생리적 대체요법':null, gcIns?'급여 기준 충족':null].filter(Boolean).join(', ')||'사용'}`); }
     if (renalLbl) emr.push(`- 신기능: ${renalLbl}`);
     const rxL = [], ntL = [];
     drugs.forEach(([cls,t,sh,kind]) => (isRx(cls,t,sh,kind) ? rxL : ntL).push(sh || plain(t)));
@@ -1590,6 +1600,9 @@ $('iExSel').insertAdjacentHTML('beforeend', IEX.map(e=>`<option value="${e[0]}">
 const iReset = () => { document.querySelectorAll('#initMain input[type=number]').forEach(e=>{e.value='';e.classList.remove('bad');});
   document.querySelectorAll('#initMain input[type=checkbox]').forEach(e=>e.checked=false); document.querySelectorAll('#initMain select:not(#iExSel)').forEach(e=>e.selectedIndex=0); renderInit(); };
 $('iResetBtn').addEventListener('click', () => { $('iExSel').value=''; $('iExDesc').hidden=true; iReset(); });
+const gcReplAuto = () => { if ($('i_gcType').value!=='20') return; const v = parseFloat($('i_gcRaw').value); $('i_gcRepl').checked = !isFinite(v) || v<=25; };   // 하이드로코티손 ≤ 25 mg/일이면 생리적 대체로 자동 체크
+$('i_gcType').addEventListener('change', () => { if ($('i_gcType').value==='20') gcReplAuto(); else $('i_gcRepl').checked = false; renderInit(); });
+$('i_gcRaw').addEventListener('input', gcReplAuto, true);
 $('iExSel').addEventListener('change', e => { e.stopPropagation(); const ex = IEX.find(x=>x[0]===$('iExSel').value); iReset();
   if (!ex) { $('iExDesc').hidden=true; return; }
   const [, , desc, v, opt={}] = ex; for (const k in v) $(k).value = v[k]; for (const k in opt) $(k).checked = !!opt[k];
