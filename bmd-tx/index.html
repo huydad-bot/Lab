@@ -153,8 +153,12 @@ dialog th{background:var(--acs)}
     <h2><span class="n">4</span>기타 위험인자</h2>
     <div class="row"><a class="lab" href="https://www.fraxplus.org/calculation-tool" target="_blank" rel="noopener" title="FRAXplus 계산기 열기(새 탭)" style="color:var(--ac);text-decoration:underline dotted;text-underline-offset:3px">FRAX 10년 ↗</a><span class="hint" style="margin:0">주요골절</span><input type="number" id="i_fraxM" step="0.1" min="0" max="100"><span class="hint" style="margin:0">% · 대퇴골절</span><input type="number" id="i_fraxH" step="0.1" min="0" max="100"><span class="hint" style="margin:0">%</span></div>
     <label class="chk"><input type="checkbox" id="i_fall"><span>낙상 고위험군 또는 손상을 동반한 낙상</span></label>
-    <div class="row" style="margin:6px 0 2px"><span class="lab">글루코코르티코이드</span><input type="number" id="i_gcDose" min="0" max="500" step="0.5" placeholder="mg/일"> <span class="hint" style="margin:0">prednisolone 환산 mg/일 ·</span><input type="number" id="i_gcCum" min="0" max="100" step="0.1" placeholder="g"> <span class="hint" style="margin:0">최근 1년 누적 g</span></div>
-    <label class="chk"><input type="checkbox" id="i_gcLong"><span>30 mg/일 이상을 30일 넘게 사용(또는 예정) — 고용량 GC 기준(ACR 2022)</span></label>
+    <label class="chk" style="margin-top:6px"><input type="checkbox" id="i_gcLong"><span>스테로이드(글루코코르티코이드)를 30일 넘게 사용(또는 예정)</span></label>
+    <div class="row" style="margin:2px 0 4px 26px"><span class="hint" style="margin:0;min-width:5.5em">종류·용량</span><select id="i_gcType" aria-label="스테로이드 종류" style="max-width:13em">
+      <option value="5">프레드니솔론·프레드니손</option><option value="4">메틸프레드니솔론</option><option value="0.75">덱사메타손</option><option value="0.6">베타메타손</option><option value="4">트리암시놀론</option><option value="20">하이드로코티손</option><option value="25">코르티손</option><option value="6">데플라자코트</option></select>
+      <input type="number" id="i_gcRaw" min="0" max="2000" step="0.25" placeholder="mg/일" aria-label="1일 용량"><span class="hint" style="margin:0">mg/일</span></div>
+    <div class="row" style="margin:0 0 2px 26px"><span class="hint" style="margin:0;min-width:5.5em">→ 프레드니솔론<br>환산 (자동)</span><input type="number" id="i_gcDose" readonly tabindex="-1" title="자동 환산" style="background:var(--bg)" aria-label="프레드니솔론 환산 mg/일"><span class="hint" style="margin:0">mg/일 · 최근 1년 누적</span><input type="number" id="i_gcCum" min="0" max="100" step="0.1" placeholder="g"><span class="hint" style="margin:0">g (선택)</span></div>
+    <p class="hint" style="margin:0 0 4px 26px">환산: 프레드니솔론 5 mg = 메틸프레드니솔론·트리암시놀론 4 mg = 덱사메타손 0.75 mg = 베타메타손 0.6 mg = 하이드로코티손 20 mg = 코르티손 25 mg = 데플라자코트 6 mg. 30 mg/일 이상을 30일 넘게 쓰거나 1년 누적 ≥ 5 g이면 고용량(ACR 2022 초고위험).</p>
     <label class="chk"><input type="checkbox" id="i_gc"><span>급여 기준 충족: 6개월 내 90일 초과, prednisolone 누적 450 mg 이상(또는 상응 용량)</span></label>
     <label class="chk"><input type="checkbox" id="i_gcFx"><span>글루코코르티코이드 등 뼈에 나쁜 약제 사용 중 발생한 골절</span></label>
   </section>
@@ -325,13 +329,13 @@ dialog th{background:var(--acs)}
     <tr><td><b>[사용법]</b></td><td>지금 보고 있는 모드의 사용법이 먼저 열립니다. 위쪽 탭으로 ① 초기 치료 · ② 치료반응 평가 · 공통을 오갈 수 있습니다.</td></tr>
     <tr><td><b>[Q&amp;A]</b></td><td>자주 묻는 질문 25개(검사·평가 / 치료반응·치료실패 / 약제 선택·금기 / 급여 / 프로그램 사용). 질문을 누르면 답이 펼쳐지고, 검색창에 "급여", "Z점수", "데노수맙"처럼 입력하면 관련 질문만 남아 바로 펼쳐집니다. 약제별 1년 약값과 요양기관 종별 본인부담액, GIOP 위험도 분류표도 여기에 있습니다.</td></tr>
     <tr><td><b>[진단]</b></td><td>골밀도 자동 판정 프로그램(DXA 결과로 골다공증 진단)을 새 탭으로 엽니다. 진단은 그 프로그램에서, 치료 결정·반응 평가는 이 프로그램에서 하도록 나눴습니다.</td></tr>
-    <tr><td><b>용어 검색</b></td><td>LSC, RCV, β-CTX, P1NP, FRAX, 골절위험군, 순차치료, 휴약기, 데노수맙 중단 등 38개 용어(주요 임상연구 포함)의 정의와 기준값. 입력하면 바로 찾아지고, 오른쪽 숫자는 등록된 용어 수입니다. 칸을 누르기만 해도 전체 목록이 보입니다(Esc로 닫기).</td></tr>
+    <tr><td><b>용어 검색</b></td><td>LSC, RCV, β-CTX, P1NP, FRAX, 골절위험군, 순차치료, 휴약기, 데노수맙 중단 등 40개 용어(주요 임상연구 포함)의 정의와 기준값. 입력하면 바로 찾아지고, 오른쪽 숫자는 등록된 용어 수입니다. 칸을 누르기만 해도 전체 목록이 보입니다(Esc로 닫기).</td></tr>
     <tr><td><b>[① 초기 치료] [② 치료반응 평가]</b></td><td>모드 전환. 주소 끝에 #init 또는 #eval을 붙이면 해당 모드로 바로 열립니다.</td></tr></table>
   <h3>화면 공통 기능</h3>
   <ul>
     <li><b>예시 증례</b>(각 모드 맨 위 상자): 초기 치료 17개, 치료반응 평가 24개. 고르면 입력이 채워지고 설명과 예상 결과가 표시됩니다. 수치는 판정 기준을 보여 주기 위한 가상 값입니다. [새로입력]으로 비웁니다.</li>
     <li><b>표 번호</b>: 화면 어디서든 "표 5-3·7-2·18-1·19-1"을 누르면 진료지침 2026의 해당 표가 열립니다.</li>
-    <li><b>EMR 요약</b>: 판정 결과를 진료기록용 텍스트로 정리합니다. [요약 복사]를 누르면 클립보드에 복사됩니다(자세한 제품 표 등은 빼고 핵심만).</li>
+    <li><b>EMR 요약</b>: 판정 결과를 진료기록용 텍스트로 정리합니다(초기 치료는 <b>■ 진단 / ■ 추천 약제 / ■ 권고·주의사항</b>으로 나눠 표시). [요약 복사]를 누르면 클립보드에 복사됩니다(자세한 제품 표 등은 빼고 핵심만).</li>
     <li><b>급여 조건 표기</b>: <span class="tag t-up">✓ 충족</span> <span class="tag t-need">+ 추가로 필요</span> <span class="tag t-q">? 입력값 없음</span> <span class="tag t-alt">다른 조건으로 충족된 대안</span> <span class="tag t-dn">✗ 그 사유로 급여 불가</span>. "또는"은 하나만 충족하면 되고, 나머지는 모두 필요합니다. "판정 보류"는 기준은 정해져 있으나 판정할 값(T점수·나이 등)이 비어 있는 경우, "별도 기준"은 호르몬 대체처럼 골다공증이 아닌 원래 적응증으로 처방하는 경우입니다.</li>
     <li><b>의학적 사용 표기</b>(초기 치료): 가능 · 주의 · <b>투여 보류</b>(저칼슘혈증·비타민D 결핍 등 원인 교정 후 투여, 최근 심근경색 시 테스토스테론) · 부적합(금기는 아니나 위험군·골절 부위에 맞지 않음) · 금기·비권장 · 해당 없음(허가 대상 아님 — 예: 남성·폐경 전 여성의 테리본, 폐경 전 여성의 로모소주맙).</li>
   </ul>
@@ -349,7 +353,7 @@ dialog th{background:var(--acs)}
     <li><b>환자</b>: 폐경 후 여성 / 남성 / 폐경 전 여성, 나이(남성은 필수).</li>
     <li><b>골밀도</b>: 중심골 T점수(폐경 전 여성·50세 미만 남성은 Z점수). BMD(g/cm²)는 선택 — 평가로 넘길 때 기저값이 됩니다.</li>
     <li><b>골절</b>: 대퇴·척추, 총 개수, 최근 12개월, 최근 2년.</li>
-    <li><b>기타 위험인자</b>: FRAX(주요·대퇴 둘 다 넣어야 확정, 한쪽만이면 "잠정" · 40–90세 적용), 낙상, 글루코코르티코이드(일일 용량·1년 누적, <b>30 mg/일 이상 30일 초과 사용</b> 체크, 급여 기준).</li>
+    <li><b>기타 위험인자</b>: FRAX(주요·대퇴 둘 다 넣어야 확정, 한쪽만이면 "잠정" · 40–90세 적용), 낙상, 스테로이드(30일 넘게 사용 체크, 종류·1일 용량 → 프레드니솔론 환산 자동 계산, 1년 누적, 급여 기준).</li>
     <li><b>약제 선택에 영향을 주는 상태</b>: 신기능, BP 과민반응·MRONJ·비전형대퇴골절, 과거 BP 효과 없음, 식도 질환, 심혈관, 성선기능저하증, 정맥혈전색전증, 저칼슘혈증, 테리파라타이드 사용 제한, 골형성촉진제 사용력.</li>
     <li><b>치료 시작</b>(선택): 실제 선택한 약제·목표 T점수·치료 전 골표지자 → [치료 시작 후 → 치료반응 평가로]로 넘깁니다.</li>
   </ol>
@@ -1011,11 +1015,11 @@ function linkTables(root){
   linkTerms(root);
 }
 // 본문의 임상연구 이름 → 누르면 용어집 표시
-const TERM_LINK = ['DATA-Switch','SABRE','ARCH','FRAME','FREEDOM','HORIZON','FLEX','VERO'];
+const TERM_LINK = ['DATA-Switch','SABRE','GIOP','ACR 2022','ARCH','FRAME','FREEDOM','HORIZON','FLEX','VERO'];
 const TERM_RE = new RegExp('(^|[^A-Za-z-])(' + TERM_LINK.join('|') + ')(?=$|[^A-Za-z])', 'g');
 function linkTerms(root){
   const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
-    !/[A-Z]{4}/.test(n.nodeValue) || n.parentElement.closest('pre,script,style,button,textarea,select,option,.gterm,.tref,#tblDlg,.glIt > b') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    !/[A-Z]{3}/.test(n.nodeValue) || n.parentElement.closest('pre,script,style,button,textarea,select,option,.gterm,.tref,#tblDlg,.glIt > b') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
   nodes.forEach(n => { const t = n.nodeValue; TERM_RE.lastIndex = 0; if (!TERM_RE.test(t)) return; TERM_RE.lastIndex = 0;
     const sp = document.createElement('span');
@@ -1066,6 +1070,8 @@ const GLOSS = [
  ['HORIZON','졸레드론산 연구 (PFT·연장연구)','HORIZON-PFT: 연 1회 3년 투여로 척추골절 70%, 대퇴골절 41% 감소(Black 2007). 연장연구: 3년 후 중단해도 6년 지속과 비척추골절 차이 없음 → 3년 후 휴약 검토의 근거(Black 2012).'],
  ['FLEX','알렌드로네이트 연장연구','5년 투여 후 5년 더 지속 vs 중단: 비척추골절은 차이 없고 임상 척추골절만 지속군에서 감소 → 5년 후 휴약 검토의 근거, 고위험이면 지속(Black 2006).'],
  ['VERO','테리파라타이드 vs 리세드로네이트','척추골절이 있는 중증 폐경 후 골다공증. 2년간 새 척추골절 5.4% vs 12.0%로 테리파라타이드 우월 → 초고위험군 골형성촉진제 우선의 근거(Kendler 2018).'],
+ ['ACR 2022','미국류마티스학회 GIOP 진료지침, American College of Rheumatology','미국류마티스학회의 글루코코르티코이드 유발 골다공증(GIOP) 예방·치료 지침(2022년 발표, Arthritis Rheumatol 2023). prednisolone 2.5 mg/일 이상을 3개월 넘게 쓰는 성인 대상. 핵심: ① 칼슘·비타민D와 생활습관 관리는 모두에게, ② 골절위험을 저·중등도·고·초고위험으로 나누고 40세 이상과 40세 미만 기준을 따로 둠, ③ 중등도 이상이면 약물치료(경구 BP 우선, 대안 정맥 BP·데노수맙·테리파라타이드), 초고위험은 골형성촉진제(테리파라타이드) 우선 — 모두 조건부 권고, ④ 데노수맙 중단 시 BP로 순차치료. 로모소주맙은 GIOP 자료가 부족해 일상적으로 권하지 않음. 이 프로그램의 GIOP 위험도 판정 근거.'],
+ ['GIOP','글루코코르티코이드 유발 골다공증, glucocorticoid-induced osteoporosis, 스테로이드 골다공증','prednisolone 2.5 mg/일 이상을 3개월 넘게 쓰면서 생기는 골다공증. 투여 초기 3–6개월에 골절위험이 빠르게 오르고, 같은 골밀도에서도 골절이 더 잘 생긴다. 위험도는 ACR 2022 기준(40세 이상: 골절 병력·T ≤ −3.5·고용량 GC → 초고위험, T −2.5 ~ −3.4 → 고위험, T −1.0 ~ −2.4 → 중등도)으로 일반 위험군과 따로 판정하며, 중등도 이상이면 약물치료 권고. > 7.5 mg/일이면 FRAX 주요 × 1.15, 대퇴 × 1.2 보정. 급여: 6개월 내 90일 초과·누적 450 mg 이상 + T < −1.5 또는 Z < −3.0.'],
  ['취약골절','fragility fracture, 저충격 골절','서 있는 높이 이하에서 넘어지는 정도의 약한 충격(저에너지 손상)으로 생긴 골절. 예: 걷다가 미끄러져 넘어짐, 의자·침대에서 떨어짐, 계단 한두 칸을 헛디딤. 교통사고·추락 같은 고에너지 손상은 제외. 급여 인정 부위: 대퇴골·척추·요골·상완골·골반골·천골·발목(무증상 척추골절 포함).'],
  ['저위험군','low risk, 골절위험군','취약골절이 없고, T점수 −1.0 이상, FRAX 10년 대퇴골절위험 < 3%·주요골다공증골절위험 < 20%(표 19-1). 약물치료 불필요, 2년에 한 번 골절위험 평가(제19장).'],
  ['중위험군','moderate risk, 골절위험군, 골감소증','취약골절이 없고, T점수 −1.0 미만 −2.5 초과, FRAX 대퇴골절 < 3%·주요골절 < 20%(표 19-1). 약물치료는 일반적으로 불필요, 1년에 한 번 골절위험 평가. 임상의사 판단으로 SERM·비스포스포네이트 사용 가능하나 T > −2.5이면 일반 급여 대상 아님(제19·34장).'],
@@ -1182,6 +1188,7 @@ reset();
 // 판정 3단계를 분리: ① 임상적 위험군·적응증 → ② 약제별 허가·금기(의학적 사용) → ③ 건강보험 급여
 const IRANK = {low:0, mod:1, hr:2, vhr:3}, INAME = {low:'저위험군', mod:'중위험군', hr:'고위험군', vhr:'초고위험군'};
 function renderInit(){
+  { const raw = parseFloat($('i_gcRaw').value), f = +$('i_gcType').value; $('i_gcDose').value = isFinite(raw) && raw>0 ? String(+(raw*5/f).toFixed(2)) : ''; }
   const pt = $('i_pt').value, age = num('i_age');
   const T = {LS:num('i_tLS'), TH:num('i_tTH'), FN:num('i_tFN')}, Z = {LS:num('i_zLS'), TH:num('i_zTH'), FN:num('i_zFN')};
   const NM = {LS:'요추', TH:'대퇴골전체', FN:'대퇴골경부'};
@@ -1200,7 +1207,7 @@ function renderInit(){
   const fall = ck('i_fall');
   // ---- 글루코코르티코이드 ----
   const gcDose = num('i_gcDose'), gcCum = num('i_gcCum'), gcIns = ck('i_gc');
-  const gcOn = gcIns || (gcDose!=null && gcDose>0) || gcFx;
+  const gcOn = gcIns || (gcDose!=null && gcDose>0) || (gcCum!=null && gcCum>0) || ck('i_gcLong') || gcFx;
   const gcLong = ck('i_gcLong'), gcHigh = (gcDose!=null && gcDose>=30 && gcLong) || (gcCum!=null && gcCum>=5-1e-9);   // ACR 2022: ≥ 30 mg/일 30일 초과 또는 1년 누적 ≥ 5 g
   const gc30short = gcDose!=null && gcDose>=30 && !gcLong;
   const adj = gcDose!=null && gcDose>=7.5;   // ACR 2022: prednisone > 7.5 mg/일이면 FRAX 주요 ×1.15, 대퇴 ×1.2
@@ -1383,14 +1390,14 @@ function renderInit(){
     const gTxt = `<b>글루코코르티코이드 유발 골다공증</b> — ACR 2022 위험도${giopU40?'(40세 미만 기준)':''} <b>${INAME[giop]}${giopProv?' (잠정)':''}</b>${giopWhy.length?` (${giopWhy.join(', ')})`:''}${adj&&fraxKnown&&!giopU40?` · FRAX GC 보정(> 7.5 mg/일): 주요 ${fMa??'—'}%, 대퇴 ${fHa??'—'}%`:''}`;
     const genHigher = cat!=='young' && IRANK[cat]>IRANK[giop];
     const gcMin = ' 칼슘·비타민D와 함께 GC는 최소 용량으로.';
-    if (genHigher) drugs.unshift(['', `${gTxt}: 일반 골절위험군(${INAME[cat]})이 더 높으므로 아래 일반 기준 치료를 따릅니다.${gcMin}`]);
+    if (genHigher) drugs.unshift(['', `${gTxt}: 일반 골절위험군(${INAME[cat]})이 더 높으므로 아래 일반 기준 치료를 따릅니다.${gcMin}`, `GIOP ${INAME[giop]} — 일반 위험군이 더 높아 일반 기준 치료를 따름. GC 최소 용량, 칼슘·비타민D`]);
     else if (giopTreat) {
       const rx = giop==='vhr' ? `골형성촉진제 ${list(['tptd'])||'(테리파라타이드 제한)'} 우선(ACR 2022 조건부 권고), 대안 경구 비스포스포네이트(${list(['aln','ris'])||'제한'})·${list(['zol','dmab'])||'주사 골흡수억제제 제한'}. 로모소주맙은 GIOP 허가·근거가 없고 심혈관 위험이 있어 다른 약제를 쓸 수 없을 때만`
         : giop==='hr' ? `경구 비스포스포네이트(${list(['aln','ris'])||'제한'}) 우선, 대안 ${list(['zol','dmab','tptd'])||'제한'}(테리파라타이드도 초기 치료로 선택 가능 — ACR 2022 조건부)`
         : `경구 비스포스포네이트(${list(['aln','ris'])||'제한'}) 우선, 대안 ${list(['zol','dmab'])||'제한'}`;
-      drugs.unshift(['w', `${gTxt}: <b>약물치료 권고</b>. ${rx}.${gcMin}${cat==='young'?'':IRANK[cat]<=1?` 일반 위험군(${INAME[cat]})으로는 약물치료가 일반적으로 필요하지 않지만 글루코코르티코이드 사용으로 GIOP 기준을 따릅니다.`:IRANK[giop]>IRANK[cat]?` 일반 위험군(${INAME[cat]})보다 높아 GIOP 기준을 따릅니다.`:''}${giopU40?' 40세 미만 기준은 ACR 2022 표 1 원문을 확인하십시오.':''}`]);
+      drugs.unshift(['w', `${gTxt}: <b>약물치료 권고</b>. ${rx}.${gcMin}${cat==='young'?'':IRANK[cat]<=1?` 일반 위험군(${INAME[cat]})으로는 약물치료가 일반적으로 필요하지 않지만 글루코코르티코이드 사용으로 GIOP 기준을 따릅니다.`:IRANK[giop]>IRANK[cat]?` 일반 위험군(${INAME[cat]})보다 높아 GIOP 기준을 따릅니다.`:''}${giopU40?' 40세 미만 기준은 ACR 2022 표 1 원문을 확인하십시오.':''}`, ...(cat!=='young' && IRANK[giop]<=IRANK[cat] ? [`GIOP ${INAME[giop]}(ACR 2022): ${giop==='vhr'?'테리파라타이드 우선':'경구 비스포스포네이트 우선'} — GC 최소 용량, 칼슘·비타민D`] : ['GIOP '+INAME[giop]+'(ACR 2022): '+rx.replace(/<[^>]+>/g,'')+'. GC 최소 용량, 칼슘·비타민D', 'rx'])]);
     }
-    else drugs.unshift(['', `${gTxt}: 약물치료 없이 칼슘·비타민D, 1–3년마다 재평가(GC 지속 시).${giopProv?' T점수·FRAX(주요·대퇴)를 모두 입력해 확정하십시오.':''}`]);
+    else drugs.unshift(['', `${gTxt}: 약물치료 없이 칼슘·비타민D, 1–3년마다 재평가(GC 지속 시).${giopProv?' T점수·FRAX(주요·대퇴)를 모두 입력해 확정하십시오.':''}`, `GIOP ${INAME[giop]}${giopProv?'(잠정)':''}: 약물치료 없이 칼슘·비타민D, GC 지속 시 1–3년마다 재평가`]);
   } else if (giopNote) drugs.unshift(['', `<b>글루코코르티코이드 유발 골다공증</b>: ${giopNote}`]);
   if (male && hypog && cat!=='young' && cat!=='hold') drugs.push(U.testo.st==='hold' ? ['w', `<b>남성 성선저하증 동반</b>: 테스토스테론 시작 보류 — ${U.testo.note.filter(n=>!/1차 치료|PSA/.test(n)).join(', ')}. 위험군에 따른 골다공증 약제를 우선합니다.`] : ['g', `<b>남성 성선저하증 동반</b>: 위험군에 따른 골다공증 약제와 함께 <b>테스토스테론 대체</b>를 고려합니다(테스토스테론 단독으로는 골절 감소 근거가 부족하므로 고위험군 이상은 골다공증 약제가 우선).${TESTO}`, '테스토스테론 대체 병행 고려(골다공증 약제 우선) — '+EMR_T]);
   if (earlyMeno && cat!=='young' && cat!=='hold' && can('hrt')) drugs.push(['g', '<b>조기 폐경·조기난소부전</b>(50세 미만): 평균 폐경 연령(약 50세)까지 <b>에스트로겐 대체</b>를 기본으로 하고, 위험군에 따라 골다공증 약제를 함께 고려합니다.'+HRTP, '조기 폐경: '+EMR_E]);
@@ -1496,20 +1503,31 @@ function renderInit(){
   $('iVerdict').style.setProperty('--vc',vc); $('iVerdict').style.setProperty('--vb',vb);
   $('iVerdict').innerHTML = `<div class="k">${ptLbl}${age!=null?` ${age}세`:''} · 골절위험군 (<span class="tr">표 19-1</span>)</div><div class="v">${title||'—'}</div>${why.length?`<div class="d">${why.join(' · ')}</div>`:''}${giopLine}${diag&&cat!=='young'?`<div class="d" style="margin-top:6px">진단: <b>${diag}</b></div>`:''}${tv.length?`<div class="hint">T점수: ${tv.map(([k,v])=>`${NM[k]} ${f1(v)}`).join(' · ')}${anyFx?` · 골절 ${fxTot>=2?'2개 이상':'1개'}`:''}</div>`:''}`;
 
-  // ===== EMR =====
+  // ===== EMR: 진단 / 추천 약제 / 권고·주의사항 =====
   if (cat && cat!=='hold') {
+    const plain = t => t.replace(/<table[\s\S]*?<\/table>[\s\S]*?(<\/p>|$)/g,'').replace(/<sup[^>]*>(.*?)<\/sup>/g,'($1)').replace(/<[^>]+>/g,'')
+      .replace(/ \((초고위험군|고위험군|중위험군|저위험군), 제19장\)/g,'').replace(/\s+/g,' ').trim();
+    const isRx = (cls,t,sh,kind) => kind==='rx' || /^<b>(1차|대안|척추골절 예방 목적 대안|약물치료는 일반적으로|약물치료 불필요|남성 성선저하증|성선기능저하|조기 폐경)/.test(t) || /^이차 원인을 찾아 교정하는 것이 우선/.test(t);
     emr.push(`[골다공증 초기 치료] ${ptLbl}${age!=null?` ${age}세`:''}`);
-    if (tv.length) emr.push(`T점수: ${tv.map(([k,v])=>`${NM[k]} ${f1(v)}`).join(', ')}`);
-    if (zv.length) emr.push(`Z점수 최저 ${f1(minZ)}`);
-    emr.push(`골절: ${anyFx?`${[hip?'대퇴':null, vert?'척추':null].filter(Boolean).join('·')||'기타'} ${fxTot>=2?'2개 이상':'1개'}${recent?', 최근 12개월 내':imminent?', 최근 2년 내':''}`:'없음'}`);
-    if (fraxKnown) emr.push(`FRAX: 주요 ${fM??'—'}%, 대퇴 ${fH??'—'}%`);
-    if (gcOn) emr.push(`글루코코르티코이드: ${gcDose!=null?gcDose+' mg/일':''}${gcCum!=null?` 1년 누적 ${gcCum} g`:''}${giop?` → GIOP ${INAME[giop]}`:''}`);
-    if (renalLbl) emr.push(`신기능: ${renalLbl}`);
-    if (diag && cat!=='young') emr.push(`진단: ${diag}`);
-    emr.push(cat==='young' ? `평가: ${title} — ${diag}, T점수 알고리즘 미적용` : `골절위험군: ${title}${why.length?' — '+why.join(', '):''}`);
-    drugs.forEach(([,t,sh])=>emr.push('· '+(sh || t.replace(/<table[\s\S]*?<\/table>[\s\S]*?(<\/p>|$)/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim())));
-    if ($('i_choice').value) emr.push(`선택 약제: ${$('i_choice').selectedOptions[0].textContent}${goalSel?`, 목표 T > ${(+goalSel).toFixed(1)}`:''}`);
-    emr.push('(대한골대사학회 골다공증 진료지침 2026, 고시 제2026-42호)');
+    emr.push('', '■ 진단');
+    if (diag && cat!=='young') emr.push(`- 진단: ${diag}`);
+    emr.push(cat==='young' ? `- 평가: ${title} — ${diag}, T점수 알고리즘 미적용` : `- 골절위험군: ${title}${why.length?' — '+why.join(', '):''}`);
+    if (giop) emr.push(`- GIOP(ACR 2022): ${INAME[giop]}${giopProv?'(잠정)':''}${giopWhy.length?' — '+giopWhy.join(', '):''}`);
+    if (tv.length) emr.push(`- T점수: ${tv.map(([k,v])=>`${NM[k]} ${f1(v)}`).join(', ')}`);
+    if (zv.length) emr.push(`- Z점수 최저 ${f1(minZ)}`);
+    emr.push(`- 골절: ${anyFx?`${[hip?'대퇴':null, vert?'척추':null].filter(Boolean).join('·')||'기타'} ${fxTot>=2?'2개 이상':'1개'}${recent?', 최근 12개월 내':imminent?', 최근 2년 내':''}`:'없음'}`);
+    if (fraxKnown) emr.push(`- FRAX: 주요 ${fM??'—'}%, 대퇴 ${fH??'—'}%`);
+    if (gcOn) { const gt = $('i_gcType').selectedOptions[0].textContent.replace(/\s*\(.*\)/,''), isPd = $('i_gcType').value==='5';
+      emr.push(`- 스테로이드: ${[gcDose!=null?(isPd?`${gt} ${gcDose} mg/일`:`${gt} ${$('i_gcRaw').value} mg/일(프레드니솔론 환산 ${gcDose} mg/일)`):null, ck('i_gcLong')?'30일 초과':null, gcCum!=null?`1년 누적 ${gcCum} g`:null].filter(Boolean).join(', ')||'사용'}`); }
+    if (renalLbl) emr.push(`- 신기능: ${renalLbl}`);
+    const rxL = [], ntL = [];
+    drugs.forEach(([cls,t,sh,kind]) => (isRx(cls,t,sh,kind) ? rxL : ntL).push(sh || plain(t)));
+    emr.push('', '■ 추천 약제');
+    rxL.forEach(x=>emr.push('- '+x));
+    if ($('i_choice').value) emr.push(`- 선택: ${$('i_choice').selectedOptions[0].textContent}${goalSel?`, 목표 T > ${(+goalSel).toFixed(1)}`:''}`);
+    if (!rxL.length && !$('i_choice').value) emr.push('- (해당 없음)');
+    if (ntL.length) { emr.push('', '■ 권고·주의사항'); ntL.forEach(x=>emr.push('- '+x)); }
+    emr.push('', '(대한골대사학회 골다공증 진료지침 2026, 고시 제2026-42호)');
     $('iEmr').textContent = emr.join('\n'); $('iCpBtn').disabled=false;
   } else { $('iEmr').textContent='—'; $('iCpBtn').disabled=true; }
   linkTables($('initMain'));
@@ -1545,9 +1563,9 @@ const IEX = [
  ['hypoca','교정되지 않은 저칼슘혈증','75세 폐경 후 여성, 요추 T −2.8, 대퇴골전체 −2.4, 비타민D 결핍·저칼슘혈증. <b>예상: 고위험군, 약제는 칼슘·비타민D 교정 후 시작</b>.',
   {i_age:75,i_tLS:-2.8,i_tTH:-2.4,i_tFN:-2.6,i_egfr:70},{i_hypoCa:1}],
  ['gc','글루코코르티코이드 · 62세 남성','62세 남성, prednisolone 7.5 mg 6개월째, 요추 T −1.8, 대퇴골전체 −1.6, 골절 없음. <b>예상: 일반 위험군은 중위험군이지만 GIOP 중등도 → 약물치료 권고, 알렌드로네이트·리세드로네이트·졸레드로네이트·데노수맙 급여(GC 기준 T < −1.5)</b>.',
-  {i_pt:'M',i_age:62,i_tLS:-1.8,i_tTH:-1.6,i_tFN:-1.7,i_gcDose:7.5,i_egfr:80},{i_gc:1}],
+  {i_pt:'M',i_age:62,i_tLS:-1.8,i_tTH:-1.6,i_tFN:-1.7,i_gcRaw:7.5,i_egfr:80},{i_gc:1}],
  ['gc-young','글루코코르티코이드 · 45세 남성, Z −3.2','45세 남성, prednisolone 20 mg 4개월째, 요추 Z −3.2(T −3.4), 대퇴골전체 Z −2.1(T −2.4), 골절 없음. <b>예상: 일반 T점수 알고리즘은 미적용(50세 미만), GIOP는 40세 이상 기준(ACR 2022)으로 T −3.4 → 고위험 → 약물치료 권고, GC 급여 기준(Z < −3.0) 충족</b>.',
-  {i_pt:'M',i_age:45,i_zLS:-3.2,i_zTH:-2.1,i_tLS:-3.4,i_tTH:-2.4,i_gcDose:20},{i_gc:1}],
+  {i_pt:'M',i_age:45,i_zLS:-3.2,i_zTH:-2.1,i_tLS:-3.4,i_tTH:-2.4,i_gcRaw:20},{i_gc:1}],
  ['poi','폐경 전 여성 · 조기난소부전 (호르몬 대체)','36세 여성, 조기난소부전(무월경 2년), 요추 Z −2.2, 대퇴골전체 Z −1.5, 골절 없음. <b>예상: T점수 알고리즘 미적용, 에스트로겐 대체가 1차(평균 폐경 연령까지)</b>.',
   {i_pt:'Fpre',i_age:36,i_zLS:-2.2,i_zTH:-1.5},{i_hypog:1}],
  ['pre','폐경 전 여성 · Z점수 저하','42세 폐경 전 여성, 요추 Z −2.4, 대퇴골전체 Z −1.6, 골절 없음. <b>예상: T점수 알고리즘 미적용 → 이차 원인 평가 우선</b>.',
