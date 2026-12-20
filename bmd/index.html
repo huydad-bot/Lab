@@ -279,6 +279,8 @@ table.bmd input:disabled{opacity:.45;cursor:not-allowed}
     <div class="row dt" style="margin-top:12px"><span class="lab">요추 배제 기준</span>
       <div class="seg"><label><input type="radio" name="thr" value="gt" checked><span>차이 &gt; 1.0 (학회 지침)</span></label><label><input type="radio" name="thr" value="ge"><span>차이 ≥ 1.0 (심평원 공고)</span></label></div>
     </div>
+    <div class="row hide" id="radRow" style="margin-top:12px"><span class="lab">요골 측정 사유</span><select id="radWhy" aria-label="요골 측정 사유"><option value="">선택 안 함 — 참고값으로만 표시</option><option value="ns">요추·대퇴골 측정·판독 불가</option><option value="hpt">부갑상선기능항진증</option><option value="ob">고도비만(장비 체중 한계 초과)</option><option value="etc">기타 임상적 사유</option></select></div>
+    <p class="hint hide" id="radHint" style="margin-top:2px">요골 원위 1/3은 위 사유가 있을 때만 진단에 씁니다(ISCD). 사유를 고르지 않으면 판정에서 빼고 참고값으로만 보여 줍니다.</p>
     <p class="hint dt">요추는 L1–L4 전부를 평가하는 것이 원칙이며, 골절·금속 삽입물·뚜렷한 퇴행 변화가 있거나 인접 요추와 T점수 차이가 기준을 넘는 경우만 제외합니다. 최소 2개 요추가 남아야 하며, 판독자의 임의 제외는 허용되지 않습니다. 대퇴골전자부·Ward 부위는 진단에 쓰지 않습니다.</p>
   </section>
 
@@ -441,7 +443,8 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
       <li><b>만성콩팥병 G3b–5(D)</b>: 체크하면 CKD-MBD 관리 우선 경고와 약제 주의를 표시합니다.</li>
       <li><b>주요 위험인자</b>(Z점수 판정군에서만 보임): 글루코코티코이드 치료, 성선저하증, 기타 이차 원인(목록 펼쳐 보기 — 표 2-1).</li>
       <li><b>요추 배제 기준</b>: 차이 &gt; 1.0(학회 지침) 또는 ≥ 1.0(심평원 공고) 선택.</li>
-      <li><b>급여 판단용 추가 정보</b>: 현재 골다공증 약물치료 중(추적검사 판정), 글루코코티코이드 급여 기준 충족.</li>
+      <li><b>급여 판단용 추가 정보</b>: 현재 골다공증 약물치료 중(추적검사 판정 — 골감소증·정상 범위로 나와도 "(치료 중) — 기존 골다공증 진단 유지"로 표시), 글루코코티코이드 급여 기준 충족.</li>
+      <li>요추를 "골절"로 제외했는데 취약골절이 "없음"이면, 골다공증성 골절인지 확인하라는 안내가 나옵니다(자동 선택하지 않음).</li>
     </ul>
     <h3>2. 판정 (간단 모드와 다른 점)</h3>
     <ul>
@@ -466,7 +469,7 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
     <div data-help-pane="common" hidden>
     <h3>1. 값 넣기</h3>
     <ol>
-      <li><b>직접 입력 (기본·가장 정확)</b>: 결과지를 보면서 각 부위의 <b>T점수·Z점수를 숫자로 입력</b>합니다. 입력하는 즉시 판정됩니다. 요추 조합값(L1–L4, 제외 후 합계)도 결과지 값을 그대로 넣으면 그 값이 우선합니다. <b>새로입력</b>은 모두 지우고 처음부터 시작합니다. <b>예시 선택</b>에서 종류별 예시 증례(T점수 판정, 요추 제외, Z점수 판정, 임상 진단, 급여)를 고르면 값과 모드(간단/상세)가 채워지고, 위에 예상 결과가 표시됩니다.</li>
+      <li><b>직접 입력 (기본·가장 정확)</b>: 결과지를 보면서 각 부위의 <b>T점수·Z점수를 숫자로 입력</b>합니다. 입력하는 즉시 판정됩니다. 요추 조합값(L1–L4, 제외 후 합계)도 결과지 값을 그대로 넣으면 그 값이 우선합니다. <b>새로입력</b>은 모두 지우고 처음부터 시작합니다. <b>예시 선택</b>에서 종류별 예시 증례(T점수 판정, 요추 제외, Z점수 판정, 임상 진단, 경계값·특수 상황, 급여)를 고르면 값과 모드(간단/상세)가 채워지고, 위에 예상 결과가 표시됩니다. 예시 값을 고치면 "예시에서 수정됨"으로 바뀌며, 예시 상태로 복사한 판정문에는 <b>[교육용 예시]</b>가 붙습니다.</li>
       <li><b>결과지 불러오기</b>: PDF·화면 캡처·사진을 끌어다 놓거나 선택하고, 캡처는 Ctrl+V(⌘V)로 붙여넣습니다. 요추·대퇴부처럼 여러 장은 한꺼번에 또는 한 장씩 이어서 넣으면 값이 합쳐지며, 성별·나이가 다른 결과지를 넣으면 다른 환자로 보고 새로 시작합니다.</li>
       <li><b>📷 카메라 촬영 (휴대폰)</b>: 결과지 불러오기 안의 카메라 단추로 바로 찍습니다. 환자 정보 줄부터 결과 표까지 한 화면에, 정면에서 반사 없이 찍으십시오.</li>
     </ol>
@@ -474,12 +477,16 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
     <h3>2. 환자 정보</h3>
     <ul>
       <li>폐경 여부는 50세를 기준으로 추정합니다(점선·연한 색). 실제 폐경 상태를 알면 <b>전/후를 직접 선택</b>하십시오.</li>
-      <li>45–55세 여성에서 폐경 여부를 클릭하지 않으면 깜박이며 T·Z 두 기준의 판정을 함께 보여줍니다.</li>
+      <li>45–55세 여성에서 폐경 여부를 클릭하지 않으면 깜박이며 T·Z 두 기준의 판정을 함께 보여줍니다. 두 판정이 다르면 <b>"판정 보류 — 폐경 여부 확인"</b>으로 표시하고 급여는 판단하지 않습니다.</li>
+      <li>점수는 결과지처럼 <b>소수 첫째 자리로 반올림</b>해 판정합니다(−2.46 → −2.5). 20세 미만은 성인용 판독 범위 밖으로 표시합니다.</li>
+      <li><b>요골 1/3</b>을 입력하면 "요골 측정 사유"가 나타납니다. 요추·대퇴 판독 불가, 부갑상선항진증, 고도비만 등 사유를 골라야 판정에 쓰고, 고르지 않으면 참고값으로만 보여 줍니다. 급여는 중심골 이외 부위 T ≤ −3.0 기준(일반원칙)을 안내합니다.</li>
     </ul>
     <h3>3. 요추 제외</h3>
     <ul>
       <li>인접 요추와 T점수 차이가 기준을 넘으면 <b>T점수가 높은 쪽</b>(골절·골극·퇴행 변화는 BMD를 올림)을 자동 제외하고 "차이로 제외"로 표시합니다. 최대 2개까지만 제외합니다.</li>
       <li>숫자 차이만으로 정해진 추정이므로 <b>영상에서 확인</b>하고, 이상이 없으면 제외 사유에서 "확인 후 유지"를 고르십시오.</li>
+      <li><b>가장 낮은 요추 하나만 튀는 경우</b>(예: L1 −4.0, 나머지 −1.0)나 제외 후 남은 두 요추가 서로 기준 이상 차이 나면, 정상 요추를 자동 제외하지 않고 <b>요추 판정을 보류</b>합니다(대퇴골로 판정). 영상 확인 후 제외 사유나 "확인 후 유지"를 고르십시오.</li>
+      <li>자동 계산값이 판정 경계(±0.15)에 걸리면 판정명에 <b>(잠정)</b>이 붙습니다 — 장비 재산출값을 넣으면 확정됩니다.</li>
       <li>합계 칸의 자동 계산값은 개별 점수 평균(근사값)입니다. <b>장비값을 입력하면 장비값이 우선</b>하며, 결과지의 요추 조합값(L1–L2 등)은 자동으로 들어갑니다.</li>
     </ul>
     <h3>4. 머리글 기능</h3>
@@ -515,7 +522,7 @@ details p,details li{font-size:.92rem}
     <tr><td>폐경 전 여성 · 50세 미만 남성 · 소아청소년</td><td>Z점수</td><td>≤ −2.0 연령 기대치 이하(이차 원인 감별 — 대한골대사학회 진료지침 2026 표 7-1) / Z ≤ −2.0 + 취약골절 또는 주요 위험인자 → 골다공증(임상 진단; 대한골대사학회 진료지침 2026 제23장, ISCD 인용)</td></tr>
   </table>
   <ul>
-    <li>진단 부위: 요추(L1–L4), 대퇴골경부, 대퇴골전체 중 가장 낮은 값. 요추·대퇴 측정 불가 또는 부갑상선항진증에서는 요골 원위 1/3.</li>
+    <li>진단 부위: 요추(L1–L4), 대퇴골경부, 대퇴골전체 중 가장 낮은 값. 요골 원위 1/3은 요추·대퇴 측정·판독 불가, 부갑상선항진증, 고도비만(장비 체중 한계 초과) 등 사유가 있을 때만 사용(본 도구는 "요골 측정 사유"를 골랐을 때만 판정에 반영).</li>
     <li>대퇴골은 경부와 전체 중 낮은 값. 전자부(trochanter)·Ward 부위는 사용하지 않음. 한쪽만 측정한 경우 좌우 구분 없이 그 값을 사용하며, 양측 측정 시 본 도구는 더 낮은 쪽을 기준으로 판정.</li>
     <li>요추 배제: 골절·금속·퇴행 변화가 있는 요추, 또는 영상상 뚜렷하지 않아도 주위 요추와 T점수가 1보다 큰 차이를 보이는 요추. 최소 2개 요추 필요, 1개 요추만으로 진단 금지.</li>
     <li>취약골절은 대사성 골질환이 없으면 T점수와 무관하게 골다공증 진단.</li>
@@ -566,8 +573,8 @@ const fixScore = raw => /^[-+]?\d{2}$/.test(raw) ? Number(raw)/10 : Number(raw);
 const num = id => { const e=$(id); if(!e) return null; const raw=(e.value||'').trim();
   if(raw==='') { e.classList.toggle('bad', !!(e.validity && e.validity.badInput)); return null; }
   if (id==='age') { const a=Number(raw), ok=isFinite(a)&&a>=10&&a<=110; e.classList.toggle('bad',!ok); return ok?a:null; }
-  const v = fixScore(raw), ok = isFinite(v) && v>=-7 && v<=7;
-  e.classList.toggle('bad', !ok); return ok ? v : null; };
+  const v0 = fixScore(raw), ok = isFinite(v0) && v0>=-7 && v0<=7;
+  e.classList.toggle('bad', !ok); return ok ? Math.sign(v0)*Math.round(Math.abs(v0)*10+1e-9)/10 : null; };   // 결과지처럼 소수 첫째 자리로 반올림한 값으로 판정 (−2.46 → −2.5)
 document.addEventListener('blur', ev => { const e=ev.target; if (e.matches && e.matches('input[type=number]') && e.id!=='age') { const raw=e.value.trim(); if (/^[-+]?\d{2}$/.test(raw)) { e.value=(Number(raw)/10).toFixed(1); render(); } } }, true);
 const radio = n => (document.querySelector(`input[name=${n}]:checked`)||{}).value;
 const f1 = v => v==null ? '—' : (v>0?'+':'') + v.toFixed(1);
@@ -606,6 +613,10 @@ function spineAnalysis(thr){
       const live = pairs.filter(([a,b]) => a.why!=='keep' && b.why!=='keep');
       if (!live.length) break;
       if (inc.length === 2) { res.warnPair = inc.map(v=>v.k); break; }
+      // 가장 낮은 요추 하나만 튀고 나머지는 서로 비슷하면 → 정상으로 보이는 요추를 자동 제외하지 않고 영상 확인 요구
+      { const lo = inc.reduce((a,v)=>v.t<a.t?v:a), rest = inc.filter(v=>v!==lo);
+        const spread = Math.max(...rest.map(v=>v.t)) - Math.min(...rest.map(v=>v.t));
+        if (lo.why!=='keep' && rest.length>=2 && !exceed(spread) && exceed(Math.min(...rest.map(v=>v.t)) - lo.t)) { res.lowOut = lo.k; break; } }
       // 골절·골극·퇴행 변화·석회화는 BMD를 올리므로, 차이 나는 쌍에서 T점수가 더 높은 요추를 후보로 삼음
       const pickable = [...new Set(live.map(([a,b]) => a.t >= b.t ? a : b))];
       let pick=null, best=-1;
@@ -622,8 +633,10 @@ function spineAnalysis(thr){
   }
   res.keep.forEach(k => log.push(`${k}: 인접 요추와 차이 기준 초과이나 판독자 확인 — 포함 유지`));
   res.diffBad = vs.filter(v => v.why==='diff' && !excluded[v.k]).map(v=>v.k);
-  res.inc = inc; res.usable = inc.length>=2 && !res.missing.length;
+  res.inc = inc; res.usable = inc.length>=2 && !res.missing.length && !res.lowOut && !res.warnPair;   // 낮은 단독 이상치·남은 두 요추 차이 → 요추 판정 보류
   if (res.missing.length) { res.src = `${res.missing.join('·')} 값 미입력`; return res; }
+  if (res.lowOut) { res.src = `${res.lowOut}만 단독으로 낮음 — 영상 확인 전까지 요추 판정 보류`; log.push(`${res.lowOut}(T ${f1(vs.find(v=>v.k===res.lowOut).t)}): 나머지 요추보다 ${sym} 1.0 낮은 단독 이상치 — 정상 요추를 자동 제외하지 않음, <b>영상 확인 필요</b>`); return res; }
+  if (res.warnPair) { res.src = `남은 ${res.warnPair.join('·')}의 차이가 기준 초과 — 요추 판정 보류`; return res; }
   if (!res.usable) { res.src = '평가 가능 요추 2개 미만 — 요추로 진단 불가'; return res; }
   const label = inc.length===4 ? 'L1–L4' : inc.map(v=>v.k).join('·');
   res.label = contiguous(inc) ? `${inc[0].k}–${inc[inc.length-1].k}` : label;
@@ -683,6 +696,7 @@ function scaleHTML(v, m){
   <div class="ticks">${[lo,...(m==='t'?[-2.5,-1]:[-2]),0,hi].map(x=>`<span style="left:${pos(x)}%">${x===0?'0':(x>0?'+':'−')+Math.abs(x).toFixed(x===hi?0:1)}</span>`).join('')}</div>`;
 }
 
+let exState = null;   // 예시 증례: null | 'on' | 'mod'(예시에서 값을 고침)
 let autoSet = new Set();   // 자동으로 "차이로 제외"를 채운 요추
 function render(commit = true){   // commit=false: 입력 도중 (값 확정 전)
   const simple = document.body.classList.contains('simple');   // 간단 모드(검진용): 골밀도 수치만으로 분류 — 취약골절·주요 위험인자 미반영
@@ -750,8 +764,9 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (comboMsg) warns.push(['w', comboMsg]);
   if (sp && sp.noT && !sp.missing.length) warns.push(['w',`${sp.inc.filter(v=>v.t==null).map(v=>v.k).join('·')} T점수가 없어 인접 요추 차이(T점수끼리 비교) 검토를 하지 않았습니다.`]);
   if (diffMsg) warns.push(['w', diffMsg]);
-  if (sp && sp.warnPair) warns.push(['b',`남은 ${sp.warnPair.join('·')}가 서로 1.0 이상 차이 납니다 — 더 제외할 수 없으니 영상을 확인하십시오.`]);
-  if (sp && !sp.usable && !sp.missing.length && sp.vs.some(v=>v.t!=null||v.z!=null)) warns.push(['b','평가 가능한 요추가 2개 미만이어서 요추는 진단에 쓰지 않았습니다.']);
+  if (sp && sp.warnPair) warns.push(['b',`남은 ${sp.warnPair.join('·')}가 서로 기준 이상 차이 납니다 — 더 제외할 수 없어 <b>요추는 판정에 쓰지 않았습니다</b>(대퇴골 기준). 영상을 확인하십시오.`]);
+  if (sp && sp.lowOut) warns.push(['b',`${sp.lowOut}만 다른 요추보다 기준 이상 낮습니다 — 정상으로 보이는 요추를 자동 제외하지 않고 <b>요추는 판정에서 보류</b>했습니다(대퇴골 기준). 영상에서 ${sp.lowOut}에 이상(수술·후궁절제 등)이 있으면 제외 사유를, 이상이 없으면 "확인 후 유지"를 선택하십시오.`]);
+  if (sp && !sp.usable && !sp.missing.length && !sp.lowOut && !sp.warnPair && sp.vs.some(v=>v.t!=null||v.z!=null)) warns.push(['b','평가 가능한 요추가 2개 미만이어서 요추는 진단에 쓰지 않았습니다.']);
   if (sp && sp.check) warns.push(['w', sp.check]);
 
   // 요추 과정
@@ -767,7 +782,8 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   // 부위 수집
   const sites = [];
   if (sp && sp.usable && (sp.t!=null||sp.z!=null)) sites.push({k:'LSP', n:`요추 ${sp.label}`, t:sp.t, z:sp.z, central:true});
-  for (const k of ['FN_L','TH_L','FN_R','TH_R','RAD']) { const t=num('t_'+k), z=num('z_'+k); if (t!=null||z!=null) sites.push({k, n:NAMES[k], t, z, central:k!=='RAD'}); }
+  const radOn = num('t_RAD')!=null || num('z_RAD')!=null, radWhy = $('radWhy').value; $('radRow').classList.toggle('hide', !radOn); $('radHint').classList.toggle('hide', !radOn);
+  for (const k of ['FN_L','TH_L','FN_R','TH_R','RAD']) { const t=num('t_'+k), z=num('z_'+k); if (t!=null||z!=null) sites.push({k, n:NAMES[k]+(k==='RAD'&&!radWhy?' (참고)':''), ref:k==='RAD'&&!radWhy, t, z, central:k!=='RAD'}); }
 
   const showWarn = list => { $('warn').innerHTML = list.map(([c,t])=>`<li class="${c}">${t}</li>`).join(''); };
   if (hold.length || !G || !sites.length) {
@@ -782,7 +798,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   // 판정 함수 (m: 't' 또는 'z')
   const classify = (m) => {
     const key = m;
-    const usable = sites.filter(s=>s[key]!=null);
+    const usable = sites.filter(s=>s[key]!=null && !s.ref);   // 측정 사유 없는 요골은 판정에서 제외
     const low = usable.reduce((a,s)=> a==null || s[key]<a[key] ? s : a, null);
     let cat, title, desc;
     if (!low) { title = m==='t'?'T점수 필요':'Z점수 필요'; desc = `${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다. 해당 점수를 입력하십시오.`; cat=null; }
@@ -794,9 +810,9 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
       else { cat='norm'; title='정상'; desc='T점수 ≥ −1.0'; }
     } else {
       const v = low.z, rf = !simple && ($('rfGC').checked||$('rfHypo').checked||$('rfOther').checked);
-      if (v<=-2.0 && (fx!=='none'||rf) && !G.ped) { cat='op'; title='골다공증 (임상 진단)'; desc = `Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':'주요 위험인자'} (대한골대사학회 진료지침 2026 제23장, ISCD 인용)`; }
+      if (v<=-2.0 && (fx!=='none'||rf) && !G.ped) { cat='op'; title='골다공증 (임상 진단)'; desc = `Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':'주요 위험인자'} (대한골대사학회 진료지침 2026 제23장, ISCD 인용)${fx==='none'?' — 원인 질환과 골절 병력 평가 필요':''}`; }
       else if (v<=-2.0) { cat='zlow'; title='연령 기대치 이하'; desc='Z점수 ≤ −2.0 (below the expected range for age) — 골밀도만으로 골다공증 진단하지 않음, 이차 원인 감별 (대한골대사학회 진료지침 2026 표 7-1)'; }
-      else if (fx!=='none') { cat='pen'; title='연령 기대치 범위 내 (취약골절 동반)'; desc='Z점수 > −2.0이나 취약골절 동반 — 골밀도만으로 판단하지 말고 이차 원인·골격질환 평가 필요'; }
+      else if (fx!=='none') { cat='pen'; title='연령 기대치 범위 내 (취약골절 동반)'; desc='Z점수 > −2.0이나 취약골절 동반 — 골다공증을 배제할 수 없음. 골밀도만으로 판단하지 말고 외상 정도·이차 원인·골격질환 평가 필요'; }
       else { cat='zok'; title='연령 기대치 범위 내'; desc='Z점수 > −2.0 (within the expected range for age)'; }
     }
     return {low, cat, title, desc};
@@ -807,6 +823,18 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   const menoAmb = sex==='F' && !menoTouched && age!=null && age>=45 && age<=55;
   const alt = menoAmb ? classify(m==='t'?'z':'t') : null;
   const altTxt = alt && alt.low ? `${m==='t'?'폐경 전이라면 (Z점수)':'폐경 후라면 (T점수)'}: ${alt.title} — ${alt.low.n} ${m==='t'?'Z':'T'} ${f1(alt.low[m==='t'?'z':'t'])}` : null;
+  // 판정 보류: 폐경 여부에 따라 판정이 달라짐
+  const menoHold = !!(menoAmb && alt && alt.low && alt.cat!==cat);
+  // 잠정 판정: 최저 부위가 요추 자동 계산값(개별 점수 평균)이고 판정 경계 ±0.15 이내
+  const spApprox0 = sp && (m==='t' ? sp.approxT : sp.approxZ);
+  const provCut = spApprox0 && low && low.k==='LSP' ? (m==='t' ? [-2.5,-1.0] : [-2.0]).filter(c=>Math.abs(low[key]-c)<=0.15+1e-9) : [];
+  const prov = !menoHold && provCut.length>0;
+  // 치료 중 추적검사: 골밀도 분류와 기존 진단을 구분
+  const onTxFu = !simple && $('onTx').checked && m==='t' && (cat==='pen' || cat==='norm');
+  if (prov) title += ' (잠정)';
+  if (onTxFu) { title = `${title} 범위 (치료 중)`; desc += ' — 치료 중 추적검사의 현재 골밀도 분류이며, <b>기존 골다공증 진단은 유지</b>됩니다. 약제별 지속 급여 요건과 누적 인정 기간을 확인하십시오.'; }
+  if (prov) desc += ` — 요추 ${sp.label} 값이 자동 계산(개별 점수 평균)이고 판정 경계(${provCut.map(f1).join(', ')}) 근처입니다. 장비 재산출값 확인 후 확정하십시오.`;
+  if (G.ped) warns.push(['b','20세 미만: <b>성인용 판독 범위 밖</b>입니다. 소아·청소년은 Z점수와 요추·전신(두개골 제외) 측정, 골절 병력·성장 상태를 함께 평가하며 성인 골다공증 급여 기준을 적용하지 않습니다.']);
   if (menoAmb) warns.push(['b',`${age}세 여성 — 폐경 여부를 나이(50세)로 추정했습니다. 폐경 전/후에 따라 판정 기준(T/Z)이 달라지므로 월경 상태를 확인해 직접 선택하십시오.${alt && alt.low && alt.cat!==cat ? ' <b>두 기준의 판정이 다릅니다.</b>' : ''}`]);
   // Z점수 판정군에서 이차 원인 체크 (상세 모드)
   const rfList = (m==='z' && !simple) ? [['rfGC','스테로이드 약'],['rfHypo','성호르몬 부족'],['rfOther','뼈에 영향을 주는 질환·약물']].filter(([id])=>$(id).checked).map(([,n])=>n) : [];
@@ -818,14 +846,16 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
     zok: `같은 나이·같은 성별인 사람들과 비교하면 <u>보통 범위 안</u>입니다.${low && low.z < 0 ? ' 그러나, 점수가 평균보다 약간 낮은편에 속합니다.' : ''}`,
     zlow: '같은 나이·같은 성별 100명 중 <u>아래쪽 2~3명</u>에 해당할 만큼 뼈가 약합니다. 나이만으로는 설명되지 않아, 뼈를 약하게 하는 <u>다른 원인</u>(호르몬·비타민 D·복용 약물·장 흡수 문제 등)이 있는지 검사합니다. 원인을 치료하면 뼈가 좋아지는 경우가 많습니다.'
   };
-  const C = cat ? CAT[cat] : {c:'var(--ln)',b:'var(--sf)'};
+  const C = menoHold ? {c:'var(--wn)',b:'var(--wnb)'} : cat ? CAT[cat] : {c:'var(--ln)',b:'var(--sf)'};
+  const curTxt = low ? `${m==='t'?'폐경 후라면 (T점수)':'폐경 전이라면 (Z점수)'}: ${title} — ${low.n} ${m.toUpperCase()} ${f1(low[key])}` : '';
   $('verdict').style.setProperty('--vc', C.c); $('verdict').style.setProperty('--vb', C.b);
   $('verdict').innerHTML = `<div class="k">${G.who}${menoAmb?' (추정)':''}${age!=null?` · ${age}세`:''} · 판정 기준 ${m==='t'?'T점수':'Z점수'}</div>
-    <div class="v">${title}</div><div class="d">${desc}</div>
-    ${low?`<div class="d" style="margin-top:6px">최저 부위: <b>${low.n}</b> <span class="big">${m.toUpperCase()} ${f1(low[key])}</span></div>${scaleHTML(low[key], m)}`:''}${altTxt?`<div class="d alt">${altTxt}</div>`:''}`;
+    ${menoHold ? `<div class="v">판정 보류 — 폐경 여부 확인</div><div class="d">폐경 전/후에 따라 판정 기준(T/Z)이 달라지고 두 기준의 판정이 다릅니다. 월경 상태를 확인해 폐경 전/후를 직접 선택하십시오.</div><div class="d alt">${curTxt}</div><div class="d alt">${altTxt}</div>`
+    : `<div class="v">${title}</div><div class="d">${desc}</div>
+    ${low?`<div class="d" style="margin-top:6px">최저 부위: <b>${low.n}</b> <span class="big">${m.toUpperCase()} ${f1(low[key])}</span></div>${scaleHTML(low[key], m)}`:''}${altTxt?`<div class="d alt">${altTxt}</div>`:''}`}`;
   $('ptBox').innerHTML = PT[ptKey] && !(alt && alt.low && alt.cat!==cat) ? `<div class="pt"><b>💬 환자 설명</b>${PT[ptKey]}</div>` : '';
   // 골다공증 판정 시 치료 가능 약제 (상세 모드)
-  if (cat==='op' || cat==='sev') {
+  if ((cat==='op' || cat==='sev') && !menoHold && !G.ped) {
     $('rxCard').classList.remove('hide'); $('rxTbl').dataset.sex = sex;
     $('rxNote').innerHTML = m==='z' ? (sex==='F'
       ? '<b>폐경 전 여성</b>: 표의 약제 대부분은 폐경 후 여성·남성 골다공증으로 허가되어 있어 급여 적용이 어렵습니다. 원인 질환 교정(성선저하증이면 여성호르몬 보충 우선)이 치료의 출발점입니다(진료지침 2026 제23장).'
@@ -879,6 +909,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
     else if (cLow.t<=-2.5) ins.push(['g',`중심골 T ≤ −2.5 (${cLow.n} ${f1(cLow.t)}): 골밀도 급여 요건 충족 — 약제별 세부 기준 확인`]);
     else ins.push(['',`중심골 최저 T ${f1(cLow.t)} (${cLow.n}): 일반 급여 기준(T ≤ −2.5) 미충족`]);
   } else ins.push(['w','중심골(요추·대퇴) T점수 없음 — 급여 판단 불가']);
+  { const rt = num('t_RAD'); if (radOn && radWhy && rt!=null) ins.push(rt<=-3.0 ? ['g',`요골 1/3 T ${f1(rt)} — 중심골 이외 부위 T ≤ −3.0: 일반원칙(비스포스포네이트·SERM 등) 급여 기준 충족. 데노수맙·골형성촉진제 등은 약제별 기준 확인.`] : ['',`요골 1/3 T ${f1(rt)} — 중심골 이외 부위 기준(T ≤ −3.0) 미충족`]); }
   if (fx!=='none') ins.push(['g','골다공증성 골절 확인 시 급여 인정 (인정 부위: 대퇴골·척추·요골·상완골·골반골·천골·발목). 단순 X선은 골절 확인 용도로만 사용.']);
   if ($('onTx').checked && cLow && cLow.t>-2.5 && cLow.t<=-2.0) ins.push(['g','치료 중 추적검사 −2.5 < T ≤ −2.0: 1년 추가 급여 인정, 동 범위 유지 시 1년 더 (최대 2년)']);
   if ($('gcIns').checked) {
@@ -891,13 +922,17 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (sp && sp.inc.length<4 && sp.usable) ins.push(['w',`요추 제외 근거(${Object.entries(sp.excluded).map(([k,v])=>k+': '+v).join(', ')})를 판독지에 명시하십시오. T점수가 낮은 요추만 임의 선택하면 급여 불인정 (심평원 공고 제2025-132호).`]);
   const allNorm = cen.length && cen.every(s=>s.t>=-1.0);
   ins.push(['',`추적검사 간격: ${allNorm?'정상 골밀도 → 2년':'1년 이상'} (스테로이드 3개월 이상·부갑상선항진증 약물치료 시 별도 기준)`]);
+  if (menoHold) ins.splice(0, ins.length, ['w','폐경 여부에 따라 판정 기준이 달라 급여를 판단하지 않았습니다 — 폐경 전/후를 직접 선택하십시오.']);
+  if (G.ped) ins.splice(0, ins.length, ['w','20세 미만 — 성인 골다공증 급여 기준 적용 대상이 아닙니다.']);
   $('ins').innerHTML = ins.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
 
   if (m==='z' && !G.ped && !menoAmb) { const ts = sites.filter(s=>s.t!=null).map(s=>s.t); const rfClin = [['rfGC','글루코코티코이드 치료'],['rfHypo','성선저하증'],['rfOther','기타 이차 원인']].filter(([id])=>$(id).checked).map(([,n])=>n);
     const why = cat==='op' ? ` 판정 근거: <b>Z점수 ≤ −2.0 + ${fx!=='none'?'취약골절':`주요 위험인자(${rfClin.join('·')})`}</b> → 골다공증(임상 진단). T점수가 아닌 Z점수와 위험인자로 판정한 결과입니다.` : '';
     warns.push(['w',`${G.who}은 Z점수로 판정합니다${ts.length ? ` — T점수(최저 ${f1(Math.min(...ts))})는 판정에 사용하지 않습니다` : ''}.${why}`]);
   }
-  if (low && low.k==='RAD') warns.push(['w','최저 부위가 요골 1/3입니다 — 지침상 진단에는 쓰지만 급여 기준(중심골)에는 포함되지 않습니다.']);
+  if (low && low.k==='RAD') warns.push(['w',`최저 부위가 요골 1/3입니다(측정 사유: ${$('radWhy').selectedOptions[0].textContent}). 급여는 중심골 T ≤ −2.5와 별도로 <b>그 외 부위 T ≤ −3.0</b> 기준을 적용합니다(일반원칙 — 약제별 확인).`]);
+  if (radOn && !radWhy) { const rt = num('t_RAD'); warns.push(['w',`요골 1/3${rt!=null?` (T ${f1(rt)})`:''}은 측정 사유를 고르지 않아 판정에 쓰지 않았습니다 — 요추·대퇴 판독 불가, 부갑상선항진증, 고도비만 등이면 "요골 측정 사유"를 선택하십시오.`]); }
+  if (!simple && fx==='none' && ['L1','L2','L3','L4'].some(k=>$('x_'+k).value==='fx')) warns.push(['w','요추를 "골절"로 제외했습니다 — 골다공증성(취약) 골절이면 취약골절 항목도 선택하십시오(외상성 골절이면 그대로 두십시오).']);
   if (sp && sp.keep.length) warns.push(['w',`${sp.keep.join('·')}: 인접 요추와 차이가 기준을 넘지만 판독자 확인으로 포함했습니다.`]);
   if (!low) warns.unshift(['b',`${G.who}은 ${m==='t'?'T':'Z'}점수로 판정합니다 — ${m==='t'?'T':'Z'}점수를 입력하십시오.`]);
   $('cpBtn').disabled = !low;
@@ -906,19 +941,23 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   // EMR
   const L = [];
   L.push(`[골밀도 판정] ${age!=null?age+'세 ':''}${sex==='F'?'여성':'남성'}${sex==='F'?` (${{pre:'폐경 전',post:'폐경 후'}[meno]}${menoAmb?' 추정':''})`:''}, ${m==='t'?'T':'Z'}점수 기준`);
-  if (sp) L.push(`요추: ${sp.usable ? `${sp.label} T ${f1(sp.t)}${sp.approxT?'(자동 계산)':''} / Z ${f1(sp.z)}${sp.approxZ?'(자동 계산)':''}` : '평가 불가 (평가 가능 요추 2개 미만)'}${Object.keys(sp.excluded).length ? ` — 제외: ${Object.entries(sp.excluded).map(([k,v])=>`${k}(${v})`).join(', ')}` : ''}`);
+  if (sp) L.push(`요추: ${sp.usable ? `${sp.label} T ${f1(sp.t)}${sp.approxT?'(자동 계산)':''} / Z ${f1(sp.z)}${sp.approxZ?'(자동 계산)':''}` : sp.lowOut||sp.warnPair ? `판정 보류 (${sp.src}, 영상 확인 필요)` : '평가 불가 (평가 가능 요추 2개 미만)'}${Object.keys(sp.excluded).length ? ` — 제외: ${Object.entries(sp.excluded).map(([k,v])=>`${k}(${v})`).join(', ')}` : ''}`);
   sites.filter(s=>s.k!=='LSP').forEach(s=>L.push(`${s.n}: T ${f1(s.t)} / Z ${f1(s.z)}`));
   if (fx!=='none') L.push(`취약골절: ${fx==='major'?'척추/대퇴골':'기타 부위'}`);
-  const lowLine = low ? `최저: ${low.n} ${m.toUpperCase()} ${f1(low[key])}${low.k==='LSP' && spApprox ? ' (자동 계산)' : ''} → ${title}${m==='z' && cat==='op' ? ` [Z ≤ −2.0 + ${fx!=='none'?'취약골절':[['rfGC','글루코코티코이드 치료'],['rfHypo','성선저하증'],['rfOther','기타 이차 원인']].filter(([id])=>$(id).checked).map(([,n])=>n).join('·')}]` : ''}` : null;
+  const lowLine = menoHold ? `판정 보류 — 폐경 여부 미확인(두 기준의 판정이 다름): ${curTxt} / ${altTxt}` : low ? `최저: ${low.n} ${m.toUpperCase()} ${f1(low[key])}${low.k==='LSP' && spApprox ? ' (자동 계산)' : ''} → ${title}${m==='z' && cat==='op' ? ` [Z ≤ −2.0 + ${fx!=='none'?'취약골절':[['rfGC','글루코코티코이드 치료'],['rfHypo','성선저하증'],['rfOther','기타 이차 원인']].filter(([id])=>$(id).checked).map(([,n])=>n).join('·')}]` : ''}` : null;
   if (lowLine) L.push(lowLine);
+  if (prov) L.push(`※ 잠정 판정 — 요추 ${sp.label} 자동 계산값이 판정 경계 근처, 장비 재산출값 확인 후 확정`);
+  if (onTxFu) L.push('※ 치료 중 추적검사 — 현재 골밀도 분류이며 기존 골다공증 진단은 유지');
+  if (G.ped) L.push('※ 20세 미만 — 성인용 판독 범위 밖');
   const zRefer = m==='z' && cat==='zlow' && !G.ped ? '연령 기대치 이하 — 이차골다공증 감별 대상(대한골대사학회 진료지침 2026 표 7-1), 내분비내과 진료 권유' : null;
   if (zRefer) L.push(zRefer);
-  if (altTxt) L.push(`※ 폐경 여부 미확인 — ${altTxt}`);
+  if (altTxt && !menoHold) L.push(`※ 폐경 여부 미확인 — ${altTxt}`);
   if (ckd) L.push('만성콩팥병 G3b–5(D): CKD-MBD 관리 우선, 골교체 평가 후 약물치료 개별 결정 (진료지침 2026 표 26-3)');
   L.push('(대한골대사학회 골다공증 진료지침 2026)');
   $('emr').textContent = document.body.classList.contains('simple')
-    ? ((lowLine || `판정 불가 — ${m==='t'?'T':'Z'}점수 입력 필요`) + (zRefer ? `\n${zRefer}` : '') + (altTxt ? `\n※ 폐경 여부 미확인 — ${altTxt}` : ''))
+    ? ((lowLine || `판정 불가 — ${m==='t'?'T':'Z'}점수 입력 필요`) + (prov ? '\n※ 잠정 판정 — 장비 재산출값 확인 후 확정' : '') + (G.ped ? '\n※ 20세 미만 — 성인용 판독 범위 밖' : '') + (zRefer ? `\n${zRefer}` : '') + (altTxt && !menoHold ? `\n※ 폐경 여부 미확인 — ${altTxt}` : ''))
     : L.join('\n');
+  if (exState) $('emr').textContent = `[교육용 예시${exState==='mod'?' — 수정됨':''}] ` + $('emr').textContent;
   linkTables(document.body);
 }
 
@@ -952,17 +991,17 @@ const EX = [
   ['pen', '골감소증 — 58세 폐경 후 여성', {m:'simple',sex:'F',age:58,meno:'post',v:{t_L1:-1.6,z_L1:-0.6,t_L2:-1.9,z_L2:-0.8,t_L3:-1.7,z_L3:-0.6,t_L4:-2.0,z_L4:-0.9,t_LTOT:-1.8,z_LTOT:-0.7,t_FN_L:-1.5,z_FN_L:-0.4,t_TH_L:-1.2,z_TH_L:-0.3}, d:'최저 요추 −1.8. <b>예상: 골감소증</b>(상세 모드에서는 FRAX 평가 안내).'}],
   ['op', '골다공증 — 70세 여성, 대퇴골경부만 낮음', {m:'simple',sex:'F',age:70,meno:'post',v:{t_L1:-1.0,z_L1:0.6,t_L2:-1.2,z_L2:0.4,t_L3:-1.0,z_L3:0.6,t_L4:-1.3,z_L4:0.3,t_LTOT:-1.1,z_LTOT:0.5,t_FN_L:-2.6,z_FN_L:-0.7,t_TH_L:-1.3,z_TH_L:0.2}, d:'요추·대퇴골전체는 골감소증이지만 대퇴골경부 −2.6. <b>예상: 골다공증</b>(최저 부위로 판정).'}],
   ['male', '골다공증 — 72세 남성', {m:'simple',sex:'M',age:72,v:{t_L1:-2.5,z_L1:-1.3,t_L2:-2.8,z_L2:-1.6,t_L3:-2.7,z_L3:-1.5,t_L4:-2.9,z_L4:-1.7,t_LTOT:-2.7,z_LTOT:-1.5,t_FN_L:-2.2,z_FN_L:-0.8,t_TH_L:-1.9,z_TH_L:-0.7}, d:'50세 이상 남성은 T점수로 판정. <b>예상: 골다공증</b>(요추 −2.7). 남성 T점수 참조군 확인 안내.'}],
-  ['rad', '요골 1/3이 가장 낮음 — 65세 여성', {m:'simple',sex:'F',age:65,meno:'post',v:{t_L1:-1.8,z_L1:-0.3,t_L2:-2.0,z_L2:-0.5,t_L3:-1.9,z_L3:-0.4,t_L4:-2.1,z_L4:-0.6,t_LTOT:-2.0,z_LTOT:-0.5,t_FN_L:-1.9,z_FN_L:-0.4,t_TH_L:-1.5,z_TH_L:-0.2,t_RAD:-2.8,z_RAD:-1.0}, d:'중심골은 골감소증, 요골 −2.8. <b>예상: 골다공증</b> + "요골은 급여 기준(중심골)에 포함되지 않음" 경고.'}],
+  ['rad', '요골 1/3이 가장 낮음 — 65세 여성, 부갑상선항진증', {m:'simple',sex:'F',age:65,meno:'post',rad:'hpt',v:{t_L1:-1.8,z_L1:-0.3,t_L2:-2.0,z_L2:-0.5,t_L3:-1.9,z_L3:-0.4,t_L4:-2.1,z_L4:-0.6,t_LTOT:-2.0,z_LTOT:-0.5,t_FN_L:-1.9,z_FN_L:-0.4,t_TH_L:-1.5,z_TH_L:-0.2,t_RAD:-2.8,z_RAD:-1.0}, d:'원발성 부갑상선기능항진증(요골 측정 사유 선택). 중심골은 골감소증, 요골 −2.8. <b>예상: 골다공증</b>(요골 기준) + 급여는 중심골 이외 부위 T ≤ −3.0 기준 안내. 측정 사유를 "선택 안 함"으로 바꾸면 요골은 참고값이 되어 골감소증으로 바뀝니다.'}],
  ]],
  ['요추 제외', [
-  ['auto', '요추 자동 제외 — 67세 여성 (L3)', {m:'simple',sex:'F',age:67,meno:'post',v:{t_L1:-2.3,z_L1:-0.8,t_L2:-2.6,z_L2:-1.0,t_L3:-0.9,z_L3:0.6,t_L4:-2.5,z_L4:-0.9,t_FN_L:-2.4,z_FN_L:-0.9,t_TH_L:-1.8,z_TH_L:-0.6}, d:'L3가 인접 요추보다 1.0 넘게 높음 → <b>L3 자동 제외</b>, L1·L2·L4 평균(자동 계산)으로 판정. <b>예상: 골다공증</b>. 장비값 입력 안내.'}],
-  ['struct', '골절·금속으로 2개 제외 — 74세 여성', {m:'detail',sex:'F',age:74,meno:'post',v:{t_L1:-0.8,z_L1:1.0,t_L2:-2.9,z_L2:-1.1,t_L3:-3.1,z_L3:-1.3,t_L4:0.6,z_L4:2.3,t_LCMB:-3.0,z_LCMB:-1.2,t_FN_L:-2.3,z_FN_L:-0.5,t_TH_L:-1.9,z_TH_L:-0.3},x:{L1:'fx',L4:'metal'}, d:'L1 골절, L4 금속 → 제외, L2–L3 장비값 −3.0. <b>예상: 골다공증</b>, 요추 평가 과정과 "제외 근거를 판독지에 명시" 급여 안내.'}],
+  ['auto', '요추 자동 제외 — 67세 여성 (L3)', {m:'simple',sex:'F',age:67,meno:'post',v:{t_L1:-2.3,z_L1:-0.8,t_L2:-2.6,z_L2:-1.0,t_L3:-0.9,z_L3:0.6,t_L4:-2.5,z_L4:-0.9,t_FN_L:-2.4,z_FN_L:-0.9,t_TH_L:-1.8,z_TH_L:-0.6}, d:'L3가 인접 요추보다 1.0 넘게 높음 → <b>L3 자동 제외</b>, L1·L2·L4 평균(자동 계산) −2.5로 판정 경계. <b>예상: 골다공증 (잠정)</b> — 장비 재산출값 확인 후 확정.'}],
+  ['struct', '외상성 골절·금속으로 2개 제외 — 74세 여성', {m:'detail',sex:'F',age:74,meno:'post',v:{t_L1:-0.8,z_L1:1.0,t_L2:-2.9,z_L2:-1.1,t_L3:-3.1,z_L3:-1.3,t_L4:0.6,z_L4:2.3,t_LCMB:-3.0,z_LCMB:-1.2,t_FN_L:-2.3,z_FN_L:-0.5,t_TH_L:-1.9,z_TH_L:-0.3},x:{L1:'fx',L4:'metal'}, d:'L1 외상성 골절(교통사고), L4 금속 → 제외, L2–L3 장비값 −3.0. <b>예상: 골다공증</b>, 요추 평가 과정과 "제외 근거를 판독지에 명시" 급여 안내. L1이 골다공증성 압박골절이면 취약골절을 선택 → 심한 골다공증.'}],
   ['total', '결과지 합계값만 입력 — 63세 여성', {m:'simple',sex:'F',age:63,meno:'post',v:{t_LTOT:-2.6,z_LTOT:-1.1,t_FN_L:-2.0,z_FN_L:-0.5,t_TH_L:-1.6,z_TH_L:-0.3}, d:'개별 요추 없이 L1–L4 합계만 입력. <b>예상: 골다공증</b>(요추별 배제 검토는 하지 않음).'}],
  ]],
  ['Z점수 판정 (폐경 전 여성·50세 미만 남성)', [
   ['zlow', '연령 기대치 이하 — 42세 폐경 전 여성', {m:'simple',sex:'F',age:42,meno:'pre',v:{t_L1:-2.6,z_L1:-2.1,t_L2:-2.8,z_L2:-2.3,t_L3:-2.7,z_L3:-2.2,t_L4:-2.9,z_L4:-2.4,t_LTOT:-2.8,z_LTOT:-2.3,t_FN_L:-2.2,z_FN_L:-1.8,t_TH_L:-2.0,z_TH_L:-1.7}, d:'Z −2.3. <b>예상: 연령 기대치 이하 → 내분비내과 진료 권유</b>(T점수는 판정에 쓰지 않음).'}],
   ['zok', '연령 기대치 범위 내 — 38세 남성', {m:'simple',sex:'M',age:38,v:{t_L1:-1.3,z_L1:-1.1,t_L2:-1.5,z_L2:-1.3,t_L3:-1.4,z_L3:-1.2,t_L4:-1.6,z_L4:-1.4,t_LTOT:-1.5,z_LTOT:-1.3,t_FN_L:-1.2,z_FN_L:-0.9,t_TH_L:-1.0,z_TH_L:-0.8}, d:'Z −1.3. <b>예상: 연령 기대치 범위 내</b>(골감소증이라고 하지 않음).'}],
-  ['amb', '폐경 여부 미확인 — 52세 여성', {m:'simple',sex:'F',age:52,meno:null,v:{t_L1:-2.4,z_L1:-1.6,t_L2:-2.6,z_L2:-1.8,t_L3:-2.5,z_L3:-1.7,t_L4:-2.7,z_L4:-1.9,t_LTOT:-2.6,z_LTOT:-1.8,t_FN_L:-2.1,z_FN_L:-1.2,t_TH_L:-1.8,z_TH_L:-1.0}, d:'폐경 전/후를 고르지 않음. <b>예상: 폐경 후(T)면 골다공증, 폐경 전(Z)이면 연령 기대치 범위 내 — 두 기준이 달라 직접 선택 요구</b>.'}],
+  ['amb', '폐경 여부 미확인 — 52세 여성', {m:'simple',sex:'F',age:52,meno:null,v:{t_L1:-2.4,z_L1:-1.6,t_L2:-2.6,z_L2:-1.8,t_L3:-2.5,z_L3:-1.7,t_L4:-2.7,z_L4:-1.9,t_LTOT:-2.6,z_LTOT:-1.8,t_FN_L:-2.1,z_FN_L:-1.2,t_TH_L:-1.8,z_TH_L:-1.0}, d:'폐경 전/후를 고르지 않음. 폐경 후(T)면 골다공증, 폐경 전(Z)이면 연령 기대치 범위 내. <b>예상: 판정 보류 — 폐경 여부 확인</b>(급여 판단 안 함).'}],
  ]],
  ['임상 진단 (상세 모드)', [
   ['fxT', '취약골절 + 골감소증 — 64세 여성', {m:'detail',sex:'F',age:64,meno:'post',fx:'major',v:{t_L1:-1.5,z_L1:-0.2,t_L2:-1.7,z_L2:-0.4,t_L3:-1.6,z_L3:-0.3,t_L4:-1.8,z_L4:-0.5,t_LTOT:-1.7,z_LTOT:-0.4,t_FN_L:-1.6,z_FN_L:-0.2,t_TH_L:-1.2,z_TH_L:0.1}, d:'척추 취약골절, T −1.7. <b>예상: 골다공증 (임상 진단)</b> — T점수와 관계없이.'}],
@@ -972,14 +1011,30 @@ const EX = [
   ['ckd', '만성콩팥병 G4 — 68세 남성', {m:'detail',sex:'M',age:68,ck:{ckdAdv:1},v:{t_L1:-2.4,z_L1:-1.2,t_L2:-2.6,z_L2:-1.4,t_L3:-2.7,z_L3:-1.5,t_L4:-2.8,z_L4:-1.6,t_LTOT:-2.6,z_LTOT:-1.4,t_FN_L:-2.3,z_FN_L:-0.9,t_TH_L:-2.0,z_TH_L:-0.8}, d:'T −2.6 + CKD G3b–5. <b>예상: 골다공증</b>, CKD-MBD 관리 우선 경고와 약제 주의.'}],
   ['disc', '요추-대퇴 T점수 불일치 — 66세 여성', {m:'detail',sex:'F',age:66,meno:'post',v:{t_L1:-3.0,z_L1:-1.4,t_L2:-3.2,z_L2:-1.6,t_L3:-3.3,z_L3:-1.7,t_L4:-3.4,z_L4:-1.8,t_LTOT:-3.2,z_LTOT:-1.6,t_FN_L:-1.9,z_FN_L:-0.3,t_TH_L:-1.5,z_TH_L:0.0}, d:'요추 −3.2, 대퇴골경부 −1.9(차이 1.3). <b>예상: 골다공증</b> + FRAX 주요골절위험 상향 보정 안내.'}],
  ]],
+ ['경계값·특수 상황', [
+  ['b10', '경계 T −1.0 — 61세 여성', {m:'simple',sex:'F',age:61,meno:'post',v:{t_LTOT:-0.6,z_LTOT:0.5,t_FN_L:-1.0,z_FN_L:0.1,t_TH_L:-0.7,z_TH_L:0.3}, d:'최저 T가 정확히 −1.0. <b>예상: 정상</b>(T ≥ −1.0).'}],
+  ['b25', '경계 T −2.5 — 66세 여성', {m:'simple',sex:'F',age:66,meno:'post',v:{t_LTOT:-2.1,z_LTOT:-0.6,t_FN_L:-2.5,z_FN_L:-0.7,t_TH_L:-2.0,z_TH_L:-0.4}, d:'최저 T가 정확히 −2.5(장비값). <b>예상: 골다공증</b>(T ≤ −2.5). 소수 둘째 자리(예: −2.46)를 넣어도 −2.5로 반올림해 판정합니다.'}],
+  ['bz20', '경계 Z −2.0 — 40세 폐경 전 여성', {m:'simple',sex:'F',age:40,meno:'pre',v:{t_LTOT:-2.3,z_LTOT:-2.0,t_FN_L:-1.9,z_FN_L:-1.7,t_TH_L:-1.6,z_TH_L:-1.4}, d:'최저 Z가 정확히 −2.0. <b>예상: 연령 기대치 이하</b>(Z ≤ −2.0), 내분비내과 진료 권유.'}],
+  ['m49', '남성 49세 — 50세 기준 전환', {m:'simple',sex:'M',age:49,v:{t_LTOT:-2.7,z_LTOT:-1.5,t_FN_L:-2.0,z_FN_L:-1.0,t_TH_L:-1.8,z_TH_L:-0.9}, d:'T −2.7, Z −1.5. <b>예상: 연령 기대치 범위 내</b>(50세 미만은 Z점수). 나이를 50으로 바꾸면 T점수 판정 → 골다공증.'}],
+  ['early', '조기폐경 — 43세 폐경 후 여성', {m:'simple',sex:'F',age:43,meno:'post',v:{t_LTOT:-2.7,z_LTOT:-2.2,t_FN_L:-2.1,z_FN_L:-1.7,t_TH_L:-1.8,z_TH_L:-1.4}, d:'폐경 후로 직접 선택. 나이와 관계없이 <b>T점수 판정 → 골다공증</b>(T/Z 선택은 나이가 아닌 폐경 여부).'}],
+  ['both', '양측 대퇴골 측정 — 68세 여성', {m:'simple',sex:'F',age:68,meno:'post',v:{t_LTOT:-1.9,z_LTOT:-0.3,t_FN_L:-1.8,z_FN_L:-0.2,t_TH_L:-1.5,z_TH_L:0.0,t_FN_R:-2.7,z_FN_R:-1.1,t_TH_R:-2.2,z_TH_R:-0.7}, d:'한쪽 경부 −1.8, 반대측 경부 −2.7. <b>예상: 골다공증</b>(양측이면 더 낮은 쪽 기준).'}],
+  ['one', '유효 요추 1개 — 71세 여성', {m:'detail',sex:'F',age:71,meno:'post',x:{L1:'fx',L2:'metal',L3:'metal'},v:{t_L1:-1.5,z_L1:0.2,t_L2:0.8,z_L2:2.5,t_L3:1.1,z_L3:2.8,t_L4:-2.9,z_L4:-1.2,t_FN_L:-1.8,z_FN_L:-0.1,t_TH_L:-1.4,z_TH_L:0.2}, d:'L1 골절, L2·L3 금속 → L4만 남음(−2.9). <b>예상: 요추 판정 불가 → 대퇴골 기준 골감소증</b>(요추 1개로는 판정하지 않음).'}],
+  ['eq1', '인접 요추 차이 정확히 1.0 — 64세 여성', {m:'detail',sex:'F',age:64,meno:'post',thr:'gt',v:{t_L1:-2.6,z_L1:-1.0,t_L2:-2.6,z_L2:-1.0,t_L3:-2.6,z_L3:-1.0,t_L4:-1.6,z_L4:0.0,t_LTOT:-2.4,z_LTOT:-0.8,t_FN_L:-1.9,z_FN_L:-0.2,t_TH_L:-1.6,z_TH_L:0.0}, d:'L3−L4 차이가 정확히 1.0. <b>학회 기준(> 1.0)</b>: 제외 없음 → L1–L4 −2.4 골감소증. 요추 배제 기준을 <b>심평원(≥ 1.0)</b>으로 바꾸면 L4 제외 → L1–L3 −2.6(자동 계산) 골다공증.'}],
+  ['lowout', '가장 낮은 요추 하나만 튐 — 66세 여성', {m:'detail',sex:'F',age:66,meno:'post',v:{t_L1:-4.0,z_L1:-2.4,t_L2:-1.0,z_L2:0.6,t_L3:-1.0,z_L3:0.6,t_L4:-1.0,z_L4:0.6,t_FN_L:-1.2,z_FN_L:0.3,t_TH_L:-0.9,z_TH_L:0.5}, d:'L1 −4.0, L2–L4 −1.0. 정상 요추를 자동 제외하지 않고 <b>요추 판정 보류(영상 확인)</b> → <b>예상: 대퇴골 기준 골감소증</b>. L1을 "확인 후 유지"하면 L1–L4 평균으로 판정.'}],
+  ['ygc', '젊은 남성 글루코코티코이드 급여 — 45세', {m:'detail',sex:'M',age:45,ck:{rfGC:1,gcIns:1},v:{t_LTOT:-3.3,z_LTOT:-3.1,t_FN_L:-2.6,z_FN_L:-2.4,t_TH_L:-2.3,z_TH_L:-2.1}, d:'Z −3.1 + 글루코코티코이드 치료·급여 기준 충족. <b>예상: 골다공증 (임상 진단)</b> + 글루코코티코이드 급여(50세 미만 남성 Z < −3.0) 충족.'}],
+ ]],
  ['급여 (상세 모드)', [
   ['gc', '글루코코티코이드 급여 — 61세 여성, T −1.8', {m:'detail',sex:'F',age:61,meno:'post',ck:{gcIns:1},v:{t_L1:-1.7,z_L1:-0.5,t_L2:-1.9,z_L2:-0.7,t_L3:-1.8,z_L3:-0.6,t_L4:-2.0,z_L4:-0.8,t_LTOT:-1.8,z_LTOT:-0.6,t_FN_L:-1.6,z_FN_L:-0.3,t_TH_L:-1.3,z_TH_L:-0.1}, d:'GC 급여 기준 충족 체크, T −1.8. <b>예상: 골감소증이지만 글루코코티코이드 급여(T < −1.5) 충족</b>.'}],
-  ['ontx', '치료 중 추적 −2.5 < T ≤ −2.0 — 69세 여성', {m:'detail',sex:'F',age:69,meno:'post',ck:{onTx:1},v:{t_L1:-2.1,z_L1:-0.4,t_L2:-2.3,z_L2:-0.6,t_L3:-2.2,z_L3:-0.5,t_L4:-2.4,z_L4:-0.7,t_LTOT:-2.2,z_LTOT:-0.5,t_FN_L:-2.0,z_FN_L:-0.2,t_TH_L:-1.7,z_TH_L:0.0}, d:'약물치료 중 추적검사 T −2.2. <b>예상: 골감소증</b> + 급여 "1년 추가 인정(최대 2년)".'}],
+  ['ontx', '치료 중 추적 −2.5 < T ≤ −2.0 — 69세 여성', {m:'detail',sex:'F',age:69,meno:'post',ck:{onTx:1},v:{t_L1:-2.1,z_L1:-0.4,t_L2:-2.3,z_L2:-0.6,t_L3:-2.2,z_L3:-0.5,t_L4:-2.4,z_L4:-0.7,t_LTOT:-2.2,z_LTOT:-0.5,t_FN_L:-2.0,z_FN_L:-0.2,t_TH_L:-1.7,z_TH_L:0.0}, d:'약물치료 중 추적검사 T −2.2. <b>예상: 골감소증 범위 (치료 중) — 기존 골다공증 진단 유지</b> + 급여 "1년 추가 인정(최대 2년)".'}],
  ]],
 ];
 EX.forEach(([g, items]) => { const og = document.createElement('optgroup'); og.label = g;
   items.forEach(([k, lab]) => { const o = document.createElement('option'); o.value = k; o.textContent = lab; og.appendChild(o); }); $('exSel').appendChild(og); });
 const EXM = Object.fromEntries(EX.flatMap(([,items]) => items.map(([k,,e]) => [k, e])));
+let exDescBase = '';
+const exMod = ev => { if (exState!=='on' || !ev.isTrusted || ev.target.id==='exSel' || !ev.target.closest('main')) return;
+  exState = 'mod'; $('exSel').value = ''; $('exDesc').innerHTML = `<b style="color:var(--wn)">예시에서 수정됨</b> — 아래 예상 결과와 다를 수 있습니다. <span style="opacity:.7">(원래 예시: ${exDescBase})</span>`; };
+document.addEventListener('input', exMod, true); document.addEventListener('change', exMod, true);
 $('exSel').addEventListener('change', ev => {
   ev.stopPropagation();
   const k = $('exSel').value, e = EXM[k]; if (!e) return;
@@ -992,7 +1047,9 @@ $('exSel').addEventListener('change', ev => {
   for (const kk in (e.x||{})) $('x_'+kk).value = e.x[kk];
   if (e.fx) $('fx').value = e.fx;
   for (const id in (e.ck||{})) $(id).checked = true;
-  $('exDesc').innerHTML = `<b>예시</b> · ${e.d}`; $('exDesc').hidden = false;
+  if (e.thr) document.querySelector(`input[name=thr][value=${e.thr}]`).checked = true;
+  if (e.rad) $('radWhy').value = e.rad;
+  $('exDesc').innerHTML = `<b>예시</b> · ${e.d}`; $('exDesc').hidden = false; exState = 'on'; exDescBase = e.d;
   render();
   // 제외 후 합계(장비값)는 요추 조합이 정해진 뒤에 넣어야 지워지지 않음
   if (e.v && ('t_LCMB' in e.v || 'z_LCMB' in e.v)) { ['t_LCMB','z_LCMB'].forEach(id => { if (id in e.v) $(id).value = e.v[id]; }); comboMsg = ''; render(); }
@@ -1267,7 +1324,7 @@ async function importFiles(files){
 const showImp = on => { $('impCard').classList.toggle('hide', !on); $('impBtn').classList.toggle('on', on); $('impBtn').setAttribute('aria-expanded', on); };
 $('impBtn').addEventListener('click', () => { const on = $('impCard').classList.contains('hide'); showImp(on); if (on) { const hh = document.querySelector('header').getBoundingClientRect().height;   // 고정 머리글에 가리지 않게
     window.scrollTo({top: $('impCard').getBoundingClientRect().top + window.scrollY - hh - 12, behavior:'smooth'}); $('drop').focus({preventScroll:true}); } });
-$('resetBtn').addEventListener('click', () => { showImp(false); $('exSel').value = ''; $('exDesc').hidden = true; });   // 직접 입력 = 결과지 상자 닫기
+$('resetBtn').addEventListener('click', () => { showImp(false); $('exSel').value = ''; $('exDesc').hidden = true; exState = null; });   // 직접 입력 = 결과지 상자 닫기
 const helpTab = t => { document.querySelectorAll('[data-help-pane]').forEach(p => p.hidden = p.dataset.helpPane!==t); document.querySelectorAll('[data-help-tab]').forEach(b => { const on = b.dataset.helpTab===t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('helpDlg').querySelector('.bd').scrollTop = 0; };
 document.querySelectorAll('[data-help-tab]').forEach(b => b.addEventListener('click', () => helpTab(b.dataset.helpTab)));
 $('helpBtn').addEventListener('click', () => { helpTab(document.body.classList.contains('simple') ? 'simple' : 'detail'); $('helpDlg').showModal(); });   // 지금 모드의 사용법을 먼저
@@ -1308,7 +1365,7 @@ const GLOSS = [
  ['대퇴골경부','femoral neck','대퇴골 진단 부위. FRAX에 입력하는 부위이기도 함.'],
  ['대퇴골전체','total hip, total proximal femur','대퇴골 진단 부위. 경부와 전체 중 낮은 값을 사용.'],
  ['대퇴골전자부·Ward 부위','trochanter, Ward\'s triangle','진단에 사용하지 않는 부위.'],
- ['요골 1/3','33% radius, distal radius','요추·대퇴 측정 불가, 부갑상선항진증 등에서 진단에 사용. 급여기준(중심골)에는 포함되지 않음.'],
+ ['요골 1/3','33% radius, distal radius','요추·대퇴 측정·판독 불가, 부갑상선항진증, 고도비만 등에서 진단에 사용(측정 사유 선택 시에만 판정 반영). 급여: 중심골 이외 부위는 T ≤ −3.0(일반원칙, 약제별 확인).'],
  ['FRAX','FRAX®, 골절위험평가','10년 주요골다공증골절·대퇴골절 확률 계산 도구. 대퇴골경부 골밀도만 입력 가능. 치료하지 않은 환자의 치료 대상 선정에 사용, 40세 이상에서 검증.'],
  ['FRAXplus','FRAXplus®','FRAX에 반영되지 않는 인자(최근 골절, 글루코코티코이드 용량, TBS, 낙상, 당뇨 유병기간, 요추-대퇴 T점수 불일치)를 추가 보정하는 도구.'],
  ['주요골다공증골절','major osteoporotic fracture, MOF','FRAX에서 척추(임상)·대퇴골·요골·상완골 골절을 합친 범주.'],
