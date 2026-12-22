@@ -460,7 +460,7 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
     <ul>
       <li>인접 요추와 T점수 차이가 기준을 넘으면 <b>T점수가 높은 쪽</b>(골절·골극·퇴행 변화는 BMD를 올림)을 자동 제외하고 "차이로 제외"로 표시합니다. 최대 2개까지만 제외합니다.</li>
       <li>숫자 차이만으로 정해진 추정이므로 <b>영상에서 확인</b>하고, 이상이 없으면 제외 사유에서 "확인 후 유지"를 고르십시오.</li>
-      <li><b>가장 낮은 요추 하나만 튀는 경우</b>(예: L1 −4.0, 나머지 −1.0)나 제외 후 남은 두 요추가 서로 기준 이상 차이 나면, 정상 요추를 자동 제외하지 않고 <b>요추 판정을 보류</b>합니다(대퇴골로 판정). 영상 확인 후 제외 사유나 "확인 후 유지"를 고르십시오.</li>
+      <li><b>가장 낮은 요추 하나만 튀는 경우</b>(예: L1 −4.0, 나머지 −1.0)나 제외 후 남은 두 요추가 서로 기준 이상 차이 나면, 정상 요추를 자동 제외하지 않고 <b>요추 판정을 보류</b>합니다(대퇴골로 판정). 골절 위험이 낮다는 뜻이 아니며, 판정문에도 보류 사실이 함께 적힙니다. 영상 확인 후 제외 사유나 "확인 후 유지"를 고르십시오.</li>
       <li>자동 계산값이 판정 경계(±0.15)에 걸리면 판정명에 <b>(잠정)</b>이 붙습니다 — 장비 재산출값을 넣으면 확정됩니다.</li>
       <li>합계 칸의 자동 계산값은 개별 점수 평균(근사값)입니다. <b>장비값을 입력하면 장비값이 우선</b>하며, 결과지의 요추 조합값(L1–L2 등)은 자동으로 들어갑니다.</li>
     </ul>
@@ -738,8 +738,8 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (comboMsg) warns.push(['w', comboMsg]);
   if (sp && sp.noT && !sp.missing.length) warns.push(['w',`${sp.inc.filter(v=>v.t==null).map(v=>v.k).join('·')} T점수가 없어 인접 요추 차이(T점수끼리 비교) 검토를 하지 않았습니다.`]);
   if (diffMsg) warns.push(['w', diffMsg]);
-  if (sp && sp.warnPair) warns.push(['b',`남은 ${sp.warnPair.join('·')}가 서로 기준 이상 차이 납니다 — 더 제외할 수 없어 <b>요추는 판정에 쓰지 않았습니다</b>(대퇴골 기준). 영상을 확인하십시오.`]);
-  if (sp && sp.lowOut) warns.push(['b',`${sp.lowOut}만 다른 요추보다 기준 이상 낮습니다 — 정상으로 보이는 요추를 자동 제외하지 않고 <b>요추는 판정에서 보류</b>했습니다(대퇴골 기준). 영상에서 ${sp.lowOut}에 이상(수술·후궁절제 등)이 있으면 제외 사유를, 이상이 없으면 "확인 후 유지"를 선택하십시오.`]);
+  if (sp && sp.warnPair) warns.push(['b',`남은 ${sp.warnPair.join('·')}가 서로 기준 이상 차이 납니다 — 더 제외할 수 없어 <b>요추는 판정에서 보류</b>했습니다(대퇴골 기준). <b>골절 위험이 낮다는 뜻이 아닙니다</b> — 영상 확인 후 최종 판정하십시오.`]);
+  if (sp && sp.lowOut) warns.push(['b',`${sp.lowOut}만 다른 요추보다 기준 이상 낮습니다 — 정상으로 보이는 요추를 자동 제외하지 않고 <b>요추는 판정에서 보류</b>했습니다(대퇴골 기준). <b>골절 위험이 낮다는 뜻이 아닙니다.</b> 영상에서 ${sp.lowOut}에 이상(수술·후궁절제·골용해성 병변 등)이 있으면 제외 사유를, 이상이 없으면 "확인 후 유지"를 선택하십시오.`]);
   if (sp && !sp.usable && !sp.missing.length && !sp.lowOut && !sp.warnPair && sp.vs.some(v=>v.t!=null||v.z!=null)) warns.push(['b','평가 가능한 요추가 2개 미만이어서 요추는 진단에 쓰지 않았습니다.']);
   if (sp && sp.check) warns.push(['w', sp.check]);
 
@@ -905,12 +905,14 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   showWarn(warns);
   // EMR
   const L = [];
+  const spHold = sp && (sp.lowOut || sp.warnPair) ? `※ 요추 판정 보류(${sp.lowOut ? `${sp.lowOut}만 단독으로 낮음` : `남은 ${sp.warnPair.join('·')}의 T점수 차이가 기준 초과`}) — 골절 위험이 낮다는 뜻이 아님. 영상 확인 후 최종 판정` : null;
   L.push(`[골밀도 판정] ${age!=null?age+'세 ':''}${sex==='F'?'여성':'남성'}${sex==='F'?` (${{pre:'폐경 전',post:'폐경 후'}[meno]}${menoAmb?' 추정':''})`:''}, ${m==='t'?'T':'Z'}점수 기준`);
-  if (sp) L.push(`요추: ${sp.usable ? `${sp.label} T ${f1(sp.t)}${sp.approxT?'(자동 계산)':''} / Z ${f1(sp.z)}${sp.approxZ?'(자동 계산)':''}` : sp.lowOut||sp.warnPair ? `판정 보류 (${sp.src}, 영상 확인 필요)` : '평가 불가 (평가 가능 요추 2개 미만)'}${Object.keys(sp.excluded).length ? ` — 제외: ${Object.entries(sp.excluded).map(([k,v])=>`${k}(${v})`).join(', ')}` : ''}`);
+  if (sp) L.push(`요추: ${sp.usable ? `${sp.label} T ${f1(sp.t)}${sp.approxT?'(자동 계산)':''} / Z ${f1(sp.z)}${sp.approxZ?'(자동 계산)':''}` : sp.lowOut||sp.warnPair ? '판정 보류' : '평가 불가 (평가 가능 요추 2개 미만)'}${Object.keys(sp.excluded).length ? ` — 제외: ${Object.entries(sp.excluded).map(([k,v])=>`${k}(${v})`).join(', ')}` : ''}`);
   sites.filter(s=>s.k!=='LSP').forEach(s=>L.push(`${s.n}: T ${f1(s.t)} / Z ${f1(s.z)}`));
   if (fx!=='none') L.push(`취약골절: ${fx==='major'?'척추/대퇴골':'기타 부위'}`);
   const lowLine = menoHold ? `판정 보류 — 폐경 여부 미확인(두 기준의 판정이 다름): ${curTxt} / ${altTxt}` : low ? `최저: ${low.n} ${m.toUpperCase()} ${f1(low[key])}${low.k==='LSP' && spApprox ? ' (자동 계산)' : ''} → ${title}${m==='z' && cat==='op' ? ` [Z ≤ −2.0 + ${fx!=='none'?'취약골절':[['rfGC','글루코코티코이드 치료'],['rfHypo','성선저하증'],['rfOther','기타 이차 원인']].filter(([id])=>$(id).checked).map(([,n])=>n).join('·')}]` : ''}` : null;
   if (lowLine) L.push(lowLine);
+  if (spHold) L.push(spHold);
   if (prov) L.push(`※ 잠정 판정 — 요추 ${sp.label} 자동 계산값이 판정 경계 근처, 장비 재산출값 확인 후 확정`);
   if (onTxFu) L.push('※ 치료 중 추적검사 — 현재 골밀도 분류이며 기존 골다공증 진단은 유지');
   if (G.ped) L.push('※ 20세 미만 — 성인용 판독 범위 밖');
@@ -920,7 +922,7 @@ function render(commit = true){   // commit=false: 입력 도중 (값 확정 전
   if (ckd) L.push('만성콩팥병 G3b–5(D): CKD-MBD 관리 우선, 골교체 평가 후 약물치료 개별 결정 (진료지침 2026 표 26-3)');
   L.push('(대한골대사학회 골다공증 진료지침 2026)');
   $('emr').textContent = document.body.classList.contains('simple')
-    ? ((lowLine || `판정 불가 — ${m==='t'?'T':'Z'}점수 입력 필요`) + (prov ? '\n※ 잠정 판정 — 장비 재산출값 확인 후 확정' : '') + (G.ped ? '\n※ 20세 미만 — 성인용 판독 범위 밖' : '') + (zRefer ? `\n${zRefer}` : '') + (altTxt && !menoHold ? `\n※ 폐경 여부 미확인 — ${altTxt}` : ''))
+    ? ((lowLine || `판정 불가 — ${m==='t'?'T':'Z'}점수 입력 필요`) + (spHold ? `\n${spHold}` : '') + (prov ? '\n※ 잠정 판정 — 장비 재산출값 확인 후 확정' : '') + (G.ped ? '\n※ 20세 미만 — 성인용 판독 범위 밖' : '') + (zRefer ? `\n${zRefer}` : '') + (altTxt && !menoHold ? `\n※ 폐경 여부 미확인 — ${altTxt}` : ''))
     : L.join('\n');
   if (exState) $('emr').textContent = `[교육용 예시${exState==='mod'?' — 수정됨':''}] ` + $('emr').textContent;
   linkTables(document.body);
