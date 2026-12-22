@@ -67,7 +67,7 @@ details.fold[open]>summary{margin-bottom:10px}
 .layout{display:grid;grid-template-columns:270px 1fr;gap:14px;align-items:start;margin-bottom:14px}
 #side{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
 #side input[type=search]{width:100%;min-width:0;font-size:13px}
-.sb-h{font-size:15px;font-weight:800;color:#1f5e7e;margin:16px 0 7px;padding:5px 9px;display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,#fde68a,#fef3c7 70%,transparent);border-left:4px solid #d97706;border-radius:4px;letter-spacing:.02em}
+.sb-h{font-size:15px;font-weight:800;color:#fff;margin:16px 0 7px;padding:5px 9px;display:flex;align-items:center;gap:6px;background:var(--acc);border-radius:6px;letter-spacing:.02em}
 .sb-h::before{content:"▍";display:none}
 .sb-h .cnt{margin-left:auto;font-weight:600;font-size:12px;color:#92400e}
 .vlist{display:flex;flex-direction:column;gap:3px}
@@ -138,12 +138,12 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <div class="layout">
 <aside id="side">
 <input type="search" id="q" placeholder="검색: 검사명·약어·한/영 질환명">
-<div class="sb-h">진료과</div><select id="dept" style="width:100%"></select><div class="sb-h">검체</div>
-<div class="vlist" id="specTabs"></div>
+<div class="sb-h">진료과</div><select id="dept" style="width:100%;background:#fff"></select><div class="sb-h">검체</div>
+<select id="specTabs" style="width:100%;background:#fff"></select>
 <div class="sb-h">표시</div>
-<div class="vlist modes" id="modes"><button data-m="all" class="on">모두</button><button data-m="ref">참고범위만</button><button data-m="dec">판정기준만</button><button data-m="target">치료목표</button><button data-m="special">기관별 기준</button></div>
-<div class="sb-h">검사 목록 <span class="cnt" id="cnt"></span></div>
-<div id="tree"></div>
+<select id="modes" style="width:100%;background:#fff"><option value="all">모두</option><option value="ref">참고범위만</option><option value="dec">판정기준만</option><option value="target">치료목표</option><option value="special">기관별 기준</option></select>
+<div class="sb-h" style="display:none">검사 목록 <span class="cnt" id="cnt"></span></div>
+<div id="tree" style="margin-top:16px"></div>
 </aside>
 <section id="pane">
 <div class="crumb" id="crumb"></div>
@@ -1015,9 +1015,9 @@ let SP='all',CA='all',SEL=-1,MODE='all';
 const expanded=new Set();
 function toggleCat(c){if(expanded.has(c))expanded.delete(c);else expanded.add(c);draw();}
 const st=document.getElementById('specTabs'),tree=document.getElementById('tree'),crumb=document.getElementById('crumb');
-[['all','전체 검체'],...Object.entries(SPEC).map(([k,v])=>[k,v[0]])].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;if(k==='all')b.className='on';b.onclick=()=>{SP=k;SEL=-1;[...st.children].forEach(x=>x.classList.toggle('on',x===b));draw();};st.appendChild(b);});
+[['all','전체 검체'],...Object.entries(SPEC).map(([k,v])=>[k,v[0]])].forEach(([k,l])=>{const o=document.createElement('option');o.value=k;o.textContent=l;st.appendChild(o);});st.onchange=()=>{SP=st.value;SEL=-1;draw();};
 const q=document.getElementById('q');q.oninput=()=>{SEL=-1;CA='all';draw();};
-const md=document.getElementById('modes');[...md.children].forEach(b=>b.onclick=()=>{MODE=b.dataset.m;[...md.children].forEach(x=>x.classList.toggle('on',x===b));draw();});
+const md=document.getElementById('modes');md.onchange=()=>{MODE=md.value;draw();};
 const kind=r=>r[0].startsWith('[목표]')?'target':r[0].startsWith('[비표준]')?'special':r[0].startsWith('[판정]')?'dec':'ref'; const isDec=r=>kind(r)!=='ref';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[µμ]/g,'u').replace(/[\s–—-]/g,'').replace(/코티솔/g,'코르티솔');
 // 검사명 및 독립 약어의 접두어만 검색 (비고·단위·조건 제외)
