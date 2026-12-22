@@ -16,7 +16,7 @@
 :root{--bg:#f7f8fa;--card:#fff;--ink:#1d2330;--mut:#5d6677;--line:#e3e6ec;--acc:#1f5fa8;--acc2:#e8f0fa;--warn:#9a5b00;--warnbg:#fff6e6}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
-header{background:#14365e;color:#fff;padding:18px 24px}
+header{background:#1f5e7e;color:#fff;padding:18px 24px}
 header h1{margin:0;font-size:20px}
 header p{margin:4px 0 0;opacity:.85;font-size:13px}
 main{max-width:1600px;margin:0 auto;padding:16px}
@@ -67,7 +67,7 @@ details.fold[open]>summary{margin-bottom:10px}
 .layout{display:grid;grid-template-columns:270px 1fr;gap:14px;align-items:start;margin-bottom:14px}
 #side{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
 #side input[type=search]{width:100%;min-width:0;font-size:13px}
-.sb-h{font-size:15px;font-weight:800;color:#14365e;margin:16px 0 7px;padding:5px 9px;display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,#fde68a,#fef3c7 70%,transparent);border-left:4px solid #d97706;border-radius:4px;letter-spacing:.02em}
+.sb-h{font-size:15px;font-weight:800;color:#1f5e7e;margin:16px 0 7px;padding:5px 9px;display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,#fde68a,#fef3c7 70%,transparent);border-left:4px solid #d97706;border-radius:4px;letter-spacing:.02em}
 .sb-h::before{content:"▍";display:none}
 .sb-h .cnt{margin-left:auto;font-weight:600;font-size:12px;color:#92400e}
 .vlist{display:flex;flex-direction:column;gap:3px}
@@ -78,7 +78,7 @@ details.fold[open]>summary{margin-bottom:10px}
 #tree .ti,#tree .tc,#tree .th{padding:4px 8px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:6px}
 #tree span{margin-left:auto;font-size:11px;color:var(--mut);font-weight:400}
 #tree .ti{font-weight:700}
-#tree .tc{font-weight:600;color:#14365e;margin-top:6px;background:#eef1f6}
+#tree .tc{font-weight:600;color:#1f5e7e;margin-top:6px;background:#eef1f6}
 #tree .th{padding-left:18px;color:#333}
 #tree .ti:hover,#tree .tc:hover,#tree .th:hover{background:#e3ecf8}
 #tree .on{background:var(--acc)!important;color:#fff!important}
@@ -1103,7 +1103,7 @@ function draw(){const s=norm(q.value);const plan=searchPlan(q.value);const filt=
  crumb.innerHTML=SEL>=0?`<a onclick="pick('all',-1)">전체</a> › <a onclick="pick('${H[SEL].c}',-1)">${CATS[H[SEL].c]}</a> › <b>${H[SEL].ko}</b>`:CA!=='all'?`<a onclick="pick('all',-1)">전체</a> › <b>${CATS[CA]}</b> (${R.length})`:`<b>전체</b> (${R.length})`;
  let html='',lastCat='';
  R.forEach(({h,rows})=>{
-  if(h.c!==lastCat){html+=`<tr><td colspan="3" style="background:#14365e;color:#fff;font-weight:600">${CATS[h.c]}</td></tr>`;lastCat=h.c;}
+  if(h.c!==lastCat){html+=`<tr><td colspan="3" style="background:#1f5e7e;color:#fff;font-weight:600">${CATS[h.c]}</td></tr>`;lastCat=h.c;}
   html+=`<tr class="hrow"><td colspan="3">${h.ko} <span class="en">${h.en}</span>${h.tag?`<span class="tgh">${h.tag}</span>`:''}<span class="badge ${SPEC[h.sp][1]}">${SPEC[h.sp][0]}</span></td></tr>`;
   rows.forEach((r,i)=>{const d=isDec(r);const lab='<span class="tag '+(d?'tag-d':'tag-r')+'">'+({ref:'참고',dec:'판정',target:'목표',special:'기관별'}[kind(r)])+'</span>'+esc(r[0].replace(/^\[(판정|목표|비표준)\] /,''));
    const src=r[5];const evidence=src?`<a class="src" href="${esc(src[1])}" target="_blank" rel="noopener noreferrer">원문 대조: ${esc(src[0])}</a>`:(d?'<span class="unverified">개별 원문 재대조 미완료</span>':'');
