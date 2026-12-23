@@ -171,23 +171,26 @@ dialog th{background:var(--acs)}
       <li>자동 판정은 같은 용량을 계속 쓴 것으로 가정합니다.</li></ul>
   </section>
   <section class="card">
-    <h2><span class="n">5</span>약제 선택에 영향을 주는 상태</h2>
+    <h2><span class="n">5</span>약제 금기·급여 확인 <span class="hint" style="font-weight:500">(해당하는 것만 체크 — 약제 추천과 급여 판정에 반영)</span></h2>
+    <h3 class="sub6">치료 방향</h3>
+    <label class="chk"><input type="checkbox" id="i_hypog"><span>성선기능저하증 — 여성: 조기난소부전(40세 이전)·조기 폐경(45세 이전)·무월경, 남성: 남성 성선저하증</span></label>
+    <h3 class="sub6">금기·주의</h3>
     <div class="row"><span class="lab">신기능</span><span class="hint" style="margin:0">eGFR</span><input type="number" id="i_egfr" min="1" max="200" step="1"><span class="hint" style="margin:0">· CrCl</span><input type="number" id="i_crcl" min="1" max="200" step="1"> <span class="hint" style="margin:0">mL/min (BP 허가 기준은 CrCl)</span></div>
     <label class="chk"><input type="checkbox" id="i_bpHyp"><span>비스포스포네이트 <span class="gterm" data-term="전신 과민반응" title="설명 보기">전신 과민반응</span></span></label>
     <label class="chk"><input type="checkbox" id="i_onj"><span>약물관련 악골괴사(MRONJ) 또는 비전형대퇴골절 병력</span></label>
-    <label class="chk"><input type="checkbox" id="i_bpFail"><span>과거 비스포스포네이트 1년 이상 투여 후 새 골절 (효과 없음)</span></label>
     <label class="chk"><input type="checkbox" id="i_eso"><span>식도 질환(협착·이완불능 등) 또는 30분 이상 직립 불가</span></label>
+    <label class="chk"><input type="checkbox" id="i_hypoCa"><span>교정되지 않은 저칼슘혈증 또는 비타민D 결핍</span></label>
     <label class="chk"><input type="checkbox" id="i_cv"><span>최근 1년 내 심근경색 또는 뇌졸중</span></label>
     <label class="chk"><input type="checkbox" id="i_cvRisk"><span>심혈관 고위험 (관상동맥질환·뇌혈관질환 병력 등)</span></label>
-    <label class="chk"><input type="checkbox" id="i_hypog"><span>성선기능저하증 — 여성: 조기난소부전(40세 이전)·조기 폐경(45세 이전)·무월경, 남성: 남성 성선저하증</span></label>
     <label class="chk"><input type="checkbox" id="i_vte"><span>정맥혈전색전증 병력</span></label>
-    <label class="chk"><input type="checkbox" id="i_hypoCa"><span>교정되지 않은 저칼슘혈증 또는 비타민D 결핍</span></label>
     <label class="chk"><input type="checkbox" id="i_pthCI"><span>테리파라타이드 사용 제한 (고칼슘혈증, 뼈 방사선치료 병력, 파제트병, 원인 불명 ALP 상승, 골 악성종양·골전이, 임신·수유)</span></label>
+    <h3 class="sub6">급여 조건</h3>
+    <label class="chk"><input type="checkbox" id="i_bpFail"><span>과거 비스포스포네이트 1년 이상 투여 후 새 골절 (효과 없음)</span></label>
     <div class="row" style="margin:6px 0 0"><span class="lab">골형성촉진제<br>사용력</span>
       <label class="chk" style="padding:0"><input type="checkbox" id="i_prevTptd"><span>포스테오</span></label>
       <label class="chk" style="padding:0"><input type="checkbox" id="i_prevTeri"><span>테리본</span></label>
       <label class="chk" style="padding:0"><input type="checkbox" id="i_prevRomo"><span>로모소주맙</span></label></div>
-    <p class="hint">eGFR &lt; 30·과민반응·MRONJ·비전형대퇴골절은 급여상 "비스포스포네이트 사용 불가"에 해당합니다.</p>
+    <p class="hint">eGFR &lt; 30·과민반응·MRONJ·비전형대퇴골절은 급여상 "비스포스포네이트 사용 불가"에도 해당하고, 골형성촉진제 사용력은 재사용 제한에도 반영합니다. 스테로이드 급여 기준은 4번의 용량·기간으로 자동 판정합니다. <b>체크하지 않은 항목은 "없음"으로 보고 계산</b>합니다.</p>
   </section>
 </div>
 
@@ -297,6 +300,7 @@ dialog th{background:var(--acs)}
     <label class="chk"><input type="checkbox" id="e_hypoCa"><span>교정되지 않은 저칼슘혈증 또는 비타민D 결핍</span></label>
     <label class="chk"><input type="checkbox" id="e_cv"><span>최근 1년 내 심근경색 또는 뇌졸중</span></label>
     <label class="chk"><input type="checkbox" id="e_cvRisk"><span>심혈관 고위험 (관상동맥질환·뇌혈관질환 병력 등)</span></label>
+    <label class="chk"><input type="checkbox" id="e_vte"><span>정맥혈전색전증 병력 — SERM·여성호르몬 금기</span></label>
     <label class="chk"><input type="checkbox" id="e_pthCI"><span>테리파라타이드 사용 제한 (고칼슘혈증, 뼈 방사선치료, 파제트병, 원인 불명 ALP 상승, 골 악성종양·골전이)</span></label>
     <h3 class="sub6">급여 조건</h3>
     <label class="chk"><input type="checkbox" id="e_bpFail"><span>과거 비스포스포네이트 1년 이상 투여 후 새 골절 (현재 약제 이전의 BP 효과 없음)</span></label>
@@ -358,7 +362,7 @@ dialog th{background:var(--acs)}
     <li><b>골밀도</b>: 중심골 T점수(폐경 전 여성·50세 미만 남성은 Z점수).</li>
     <li><b>골절</b>: 대퇴·척추, 총 개수, 뼈에 나쁜 약제(스테로이드·아로마타제 억제제·항안드로겐 치료 등) 사용 중 골절, 최근 12개월, 최근 2년.</li>
     <li><b>기타 위험인자</b>: FRAX(주요·대퇴 둘 다 넣어야 확정, 한쪽만이면 "잠정" · 40–90세 적용), 낙상, 스테로이드(사용 체크 → 종류·1일 용량·투여 기간을 넣으면 프레드니솔론 환산, GIOP 대상 여부(2.5 mg/일 이상 3개월 이상 — 미만이면 GIOP 평가 없이 일반 기준), 30일 초과, 고용량(ACR), 급여 기준, 1년 누적을 자동 판정. 용량이 바뀌었으면 1년 누적을 직접 입력).</li>
-    <li><b>약제 선택에 영향을 주는 상태</b>: 신기능, BP 과민반응·MRONJ·비전형대퇴골절, 과거 BP 효과 없음, 식도 질환, 심혈관, 성선기능저하증, 정맥혈전색전증, 저칼슘혈증, 테리파라타이드 사용 제한, 골형성촉진제 사용력.</li>
+    <li><b>약제 금기·급여 확인</b>: <b>치료 방향</b>(성선기능저하증 — 호르몬 대체를 1차로 제시), <b>금기·주의</b>(신기능, BP 전신 과민반응, MRONJ·비전형대퇴골절, 식도 질환, 저칼슘혈증·비타민D 결핍, 최근 심근경색·뇌졸중, 심혈관 고위험, 정맥혈전색전증, 테리파라타이드 사용 제한), <b>급여 조건</b>(과거 BP 효과 없음, 골형성촉진제 사용력).</li>
   </ol>
   <p style="margin:6px 0 0">결과: 골절위험군 → 약제 선택 → 약제별 사용 가능성·급여 → 치료목표 → 기본 관리·추적 → EMR 요약. 예시 증례 17개. 폐경 전 여성·50세 미만 남성에서 <b>성선기능저하증</b>을 체크하면 여성은 에스트로겐 대체, 남성은 테스토스테론 대체를 1차로 제시합니다.</p>
   <h3>초기 치료 — 판정 기준</h3>
@@ -381,7 +385,7 @@ dialog th{background:var(--acs)}
     <li><b>골표지자</b>: CTX·P1NP 치료 전 값과 추적 값.</li>
     <li><b>치료실패 판단 전 확인</b> 5항목.</li>
     <li><b>치료목표</b>: 목표 T점수, 치료 시작 시 T점수, 목표 부위.</li>
-    <li><b>약제 금기·급여 확인</b>(선택): <b>금기·주의</b>(신기능, MRONJ·비전형대퇴골절, 식도 질환, 저칼슘혈증, 심혈관, 테리파라타이드 사용 제한)와 <b>급여 조건</b>(과거 BP 효과 없음, GC 급여 기준, 골형성촉진제 사용력, 로모소주맙 후 전환 시점). 현재 약제에 금기·주의가 있으면 <b>반응이 좋아도 경고</b>하고, 금기이면 "지속" 대신 "현재 약제 재검토"로 표시합니다. 치료실패·강화·순차치료에서는 다음 약제 선택과 급여에 반영합니다.</li>
+    <li><b>약제 금기·급여 확인</b>(선택): <b>금기·주의</b>(신기능, MRONJ·비전형대퇴골절, 식도 질환, 저칼슘혈증, 심혈관, 정맥혈전색전증, 테리파라타이드 사용 제한)와 <b>급여 조건</b>(과거 BP 효과 없음, GC 급여 기준, 골형성촉진제 사용력, 로모소주맙 후 전환 시점). 현재 약제에 금기·주의가 있으면 <b>반응이 좋아도 경고</b>하고, 금기이면 "지속" 대신 "현재 약제 재검토"로 표시합니다. 치료실패·강화·순차치료에서는 다음 약제 선택과 급여에 반영합니다.</li>
   </ol>
   <p style="margin:6px 0 0">치료 시작 시 값은 이 화면에 직접 입력합니다(초기 치료 화면의 입력값은 이어지지 않습니다). 예시 증례 24개.</p>
   <h3>1. 언제 평가하나 (진료지침 2026)</h3>
@@ -1009,8 +1013,8 @@ function render(){
         if (ren!=null) { if (k==='ivBP') { if (ren<35) no.push(`${renL}: 35 미만 금기`); } else if (ren<30) no.push(`${renL}: 30 미만 금기·비권장`); else if (ren<35) w.push(k==='oralBP' ? `${renL}: 알렌드로네이트는 35 미만 비권장, 리세드로네이트·이반드로네이트는 모니터링하며 사용` : `${renL}: 경계 신기능, 정기 모니터링`); }
         if (hypo) w.push('저칼슘혈증·비타민D 결핍 — 교정 후 투여'); }
       if (k==='dmab') { if (hypo) w.push('저칼슘혈증·비타민D 결핍 — 교정 후 투여'); if (sev) w.push('중증 신장애 — 심한 저칼슘혈증 위험, CKD-MBD 평가와 칼슘 모니터링'); if (onj) w.push('MRONJ·비전형대퇴골절 — 데노수맙에서도 발생, 계속 여부 개별 평가'); }
-      if (k==='serm') { if (sev) no.push('중증 신장애'); if (cv||cvR) w.push('뇌졸중·심혈관 위험 — 랄록시펜은 치명적 뇌졸중 증가 보고'); }
-      if (k==='hrt') { if (cv) no.push('최근 1년 내 심근경색·뇌졸중'); if (cvR) w.push('심혈관 고위험 — 이득·위험 재평가'); }
+      if (k==='serm') { if (ON('e_vte')) no.push('정맥혈전색전증 병력'); if (sev) no.push('중증 신장애'); if (cv||cvR) w.push('뇌졸중·심혈관 위험 — 랄록시펜은 치명적 뇌졸중 증가 보고'); }
+      if (k==='hrt') { if (ON('e_vte')) no.push('정맥혈전색전증 병력'); if (cv) no.push('최근 1년 내 심근경색·뇌졸중'); if (cvR) w.push('심혈관 고위험 — 이득·위험 재평가'); }
       if (k==='tptd'||k==='teri') { if (sev) no.push('중증 신장애'); if (ON('e_pthCI')) no.push('테리파라타이드 사용 제한 사유'); if (hypo) w.push('저칼슘혈증·비타민D 결핍 — 교정 필요'); }
       if (k==='romo') { if (cv) no.push('최근 1년 내 심근경색·뇌졸중'); if (cvR) w.push('심혈관 고위험 — 이득·위험 재평가'); if (sev) w.push('중증 신장애 — 저칼슘혈증 주의'); if (hypo) w.push('저칼슘혈증 — 교정 후 투여'); }
       return {no, w}; };
