@@ -55,6 +55,7 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--ac);box-sh
 input.bad{border-color:var(--bd)}
 .hint{font-size:.8rem;color:var(--mu);margin:4px 0 0}
 .more{margin:6px 0 4px}.more>summary{display:inline-block;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--ac);padding:4px 0;list-style:none}.more>summary::-webkit-details-marker{display:none}.more>summary::before{content:"▸ "}.more[open]>summary::before{content:"▾ "}.more>summary:hover{text-decoration:underline}.more>summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.more>.hint{margin:2px 0 4px!important}
+.t0row{gap:8px 9px}.t0row .lab{min-width:0;white-space:nowrap}.t0row .grp{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.t0row input[type=number]{width:3.7em;padding-left:4px;padding-right:6px}.t0row select{width:6.9em;padding-left:6px;padding-right:2px}
 .sub6{font-size:.88rem;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--ln);color:var(--ac)}
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;cursor:pointer;padding:3px 0}
 .chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--ac);flex:none}
@@ -289,7 +290,7 @@ dialog th{background:var(--acs)}
     <div class="row"><span class="lab">목표 T점수</span>
       <select id="goal"><option value="-2.5">T &gt; −2.5 (최소 목표)</option><option value="-2.0">T &gt; −2.0 (골절력·고령 등)</option><option value="-1.5">T &gt; −1.5</option></select>
     </div>
-    <div class="row"><span class="lab">치료 시작 시 T</span><span class="hint" style="margin:0">대퇴골전체</span><input type="number" id="pre_TH" step="0.1" min="-7" max="7"><span class="hint" style="margin:0">요추</span><input type="number" id="pre_LS" step="0.1" min="-7" max="7"><span class="hint" style="margin:0">목표 부위</span><select id="goalSite" title="비우면 치료 시작 시 T ≤ −2.5였던 부위(대퇴골전체 우선)"><option value="">자동</option><option value="TH">대퇴골전체</option><option value="LS">요추</option><option value="FN">대퇴골경부</option></select></div>
+    <div class="row t0row"><span class="lab">치료 시작 시 T</span><span class="grp"><span class="hint" style="margin:0">대퇴골전체</span><input type="number" id="pre_TH" step="0.1" min="-7" max="7"></span><span class="grp"><span class="hint" style="margin:0">요추</span><input type="number" id="pre_LS" step="0.1" min="-7" max="7"></span><span class="grp"><span class="hint" style="margin:0">목표 부위</span><select id="goalSite" title="비우면 치료 시작 시 T ≤ −2.5였던 부위(대퇴골전체 우선)"><option value="">자동</option><option value="TH">대퇴골전체</option><option value="LS">요추</option><option value="FN">대퇴골경부</option></select></span></div>
     <details class="more"><summary>관련 설명</summary><p class="hint">목표 부위는 치료 시작 시 T ≤ −2.5였던 부위입니다(여럿이면 대퇴골전체 우선, 요추만 골다공증이었다면 요추). "목표 부위"에서 직접 고를 수도 있습니다. 치료 시작 시 T점수가 모두 &gt; −2.5인 환자는 대퇴골전체 +0.2, 요추 +0.5 단위 상승(치료 시작 시 대비)을 목표로 봅니다. 매년 추적할 때는 "기저" 칸이 직전 검사이므로, 치료 시작 시 T점수를 여기에 넣으십시오(비우면 기저 칸 값 사용).</p></details>
   </section>
   <section class="card">
