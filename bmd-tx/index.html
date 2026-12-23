@@ -54,6 +54,7 @@ input[type=number]{width:5.6em;text-align:right}
 input[type=number]:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
 input.bad{border-color:var(--bd)}
 .hint{font-size:.8rem;color:var(--mu);margin:4px 0 0}
+.sub6{font-size:.88rem;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--ln);color:var(--ac)}
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;cursor:pointer;padding:3px 0}
 .chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--ac);flex:none}
 .scroll{overflow-x:auto}
@@ -288,22 +289,24 @@ dialog th{background:var(--acs)}
     <p class="hint">목표 부위는 치료 시작 시 T ≤ −2.5였던 부위입니다(여럿이면 대퇴골전체 우선, 요추만 골다공증이었다면 요추). "목표 부위"에서 직접 고를 수도 있습니다. 치료 시작 시 T점수가 모두 &gt; −2.5인 환자는 대퇴골전체 +0.2, 요추 +0.5 단위 상승(치료 시작 시 대비)을 목표로 봅니다. 매년 추적할 때는 "기저" 칸이 직전 검사이므로, 치료 시작 시 T점수를 여기에 넣으십시오(비우면 기저 칸 값 사용).</p>
   </section>
   <section class="card">
-    <h2><span class="n">6</span>약제 변경 시 확인 <span class="hint" style="font-weight:500">(선택 — 치료실패·강화 시 대체 약제 선택에 반영)</span></h2>
+    <h2><span class="n">6</span>약제 금기·급여 확인 <span class="hint" style="font-weight:500">(선택 — 현재 약제의 금기 경고, 변경·순차치료 시 약제 선택에 반영)</span></h2>
+    <h3 class="sub6">금기·주의</h3>
     <div class="row"><span class="lab">신기능</span><span class="hint" style="margin:0">eGFR</span><input type="number" id="e_egfr" min="1" max="200" step="1"><span class="hint" style="margin:0">· CrCl</span><input type="number" id="e_crcl" min="1" max="200" step="1"> <span class="hint" style="margin:0">mL/min</span></div>
-    <label class="chk"><input type="checkbox" id="e_bpFail"><span>과거 비스포스포네이트 1년 이상 투여 후 새 골절 (현재 약제 이전의 BP 효과 없음)</span></label>
-    <label class="chk"><input type="checkbox" id="e_eso"><span>식도 질환(협착·이완불능 등) 또는 30분 이상 직립 불가 — 경구 BP 제외</span></label>
-    <label class="chk"><input type="checkbox" id="e_gc"><span>글루코코르티코이드 급여 기준 충족: 6개월 내 90일 초과, prednisolone 누적 450 mg 이상(또는 상응 용량)</span></label>
     <label class="chk"><input type="checkbox" id="e_onj"><span>약물관련 악골괴사(MRONJ) 또는 비전형대퇴골절</span></label>
+    <label class="chk"><input type="checkbox" id="e_eso"><span>식도 질환(협착·이완불능 등) 또는 30분 이상 직립 불가 — 경구 BP 제외</span></label>
+    <label class="chk"><input type="checkbox" id="e_hypoCa"><span>교정되지 않은 저칼슘혈증 또는 비타민D 결핍</span></label>
     <label class="chk"><input type="checkbox" id="e_cv"><span>최근 1년 내 심근경색 또는 뇌졸중</span></label>
     <label class="chk"><input type="checkbox" id="e_cvRisk"><span>심혈관 고위험 (관상동맥질환·뇌혈관질환 병력 등)</span></label>
-    <label class="chk"><input type="checkbox" id="e_hypoCa"><span>교정되지 않은 저칼슘혈증 또는 비타민D 결핍</span></label>
     <label class="chk"><input type="checkbox" id="e_pthCI"><span>테리파라타이드 사용 제한 (고칼슘혈증, 뼈 방사선치료, 파제트병, 원인 불명 ALP 상승, 골 악성종양·골전이)</span></label>
+    <h3 class="sub6">급여 조건</h3>
+    <label class="chk"><input type="checkbox" id="e_bpFail"><span>과거 비스포스포네이트 1년 이상 투여 후 새 골절 (현재 약제 이전의 BP 효과 없음)</span></label>
+    <label class="chk"><input type="checkbox" id="e_gc"><span>글루코코르티코이드 급여 기준 충족: 6개월 내 90일 초과, prednisolone 누적 450 mg 이상(또는 상응 용량)</span></label>
     <div class="row" style="margin:6px 0 0"><span class="lab">골형성촉진제<br>사용력</span>
       <label class="chk" style="padding:0"><input type="checkbox" id="e_prevTptd"><span>포스테오</span></label>
       <label class="chk" style="padding:0"><input type="checkbox" id="e_prevTeri"><span>테리본</span></label>
       <label class="chk" style="padding:0"><input type="checkbox" id="e_prevRomo"><span>로모소주맙</span></label></div>
     <div class="row"><span class="lab">로모소주맙 후 전환</span><select id="e_romo1m"><option value="">미확인</option><option value="y">마지막 투여 후 1개월 이내 시작(예정)</option><option value="n">1개월 넘게 지남</option></select> <span class="hint" style="margin:0">로모소주맙 종료 후 순차치료 급여 판정용</span></div>
-    <p class="hint">eGFR &lt; 30·MRONJ·비전형대퇴골절은 급여상 "비스포스포네이트 사용 불가"로 함께 반영합니다. 비워 두면 금기 없이 계산합니다.</p>
+    <p class="hint">eGFR &lt; 30·MRONJ·비전형대퇴골절은 급여상 "비스포스포네이트 사용 불가"에도 함께 반영하고, 골형성촉진제 사용력은 재사용 제한에도 반영합니다. <b>입력하지 않은 항목은 "없음"으로 보고 계산</b>하므로 약제를 바꾸기 전에 확인하십시오.</p>
   </section>
 </div>
 
@@ -363,7 +366,7 @@ dialog th{background:var(--acs)}
     <li><b>판정 3단계</b>: ① 임상적 위험군·적응증 → ② 약제별 허가·금기("의학적 사용": 가능/주의/부적합/금기·비권장/해당 없음 — 부적합은 금기는 아니나 위험군·골절 부위에 맞지 않는 경우, 예: 초고위험군·대퇴골절 위험에서 SERM, 60세 이상에서 여성호르몬) → ③ 건강보험 급여를 따로 판정합니다. 급여 기준을 수치상 충족해도 금기이면 "수치 기준만 충족"으로 표시합니다.</li>
     <li><b>골절위험군</b>(<span class="tr">표 19-1</span>): 초고위험군(최근 12개월 내 골절, 다발골절, 뼈에 나쁜 약제 사용 중 골절, T ≤ −3.0, 낙상 고위험, FRAX 대퇴 ≥ 4.5%·주요 ≥ 30%) → 고위험군(취약골절·최근 2년 내 주요 골절, T ≤ −2.5, FRAX 대퇴 ≥ 3%·주요 ≥ 20%) → 중위험군 → 저위험군. 골절 항목은 어느 것을 체크해도 "골절 있음"으로 묶어 계산합니다. FRAX가 없으면 저·중위험군은 "잠정"으로 표시하고, 남성은 나이를 입력해야 판정합니다.</li>
     <li><b>글루코코르티코이드</b>: 일일 용량·1년 누적 용량을 넣으면 ACR 2022 GIOP 위험도(고용량 ≥ 30 mg/일 30일 초과 또는 1년 누적 ≥ 5 g은 초고위험, 40세 이상은 50세 미만 남성·폐경 전 여성도 이 기준, &gt; 7.5 mg/일은 FRAX 주요 ×1.15·대퇴 ×1.2 보정)를 일반 위험군과 별도로 판정해, 더 높은 쪽을 따릅니다. 중등도 이상이면 약물치료를 권고합니다. 급여 기준(6개월 내 90일 초과·누적 450 mg 이상 + T &lt; −1.5 / Z &lt; −3.0)은 용량·투여 기간으로 자동 판정합니다(알렌드로네이트·리세드로네이트·졸레드로네이트·데노수맙).</li>
-    <li><b>금기·주의</b>(허가사항 주요 항목): CrCl(없으면 eGFR) &lt; 35 졸레드로네이트 금기·알렌드로네이트 비권장, 30–34 리세드로네이트·이반드로네이트 주의(사용 가능), &lt; 30 리세드로네이트 금기·이반드로네이트 비권장. eGFR &lt; 30이면 CKD-MBD 평가를 먼저 안내하고 테리파라타이드 금기, 데노수맙·로모소주맙은 저칼슘혈증 주의. MRONJ·비전형대퇴골절은 BP 금기·데노수맙 주의. 최근 1년 심근경색·뇌졸중은 로모소주맙 금기·테스토스테론 시작 보류. <b>식도 질환·직립 불가는 경구 BP 금기</b>(이반드로네이트는 주사만). 저칼슘혈증·비타민D 결핍은 골흡수억제제·골형성촉진제 모두 <b>투여 보류</b>(교정 후). 이반드로네이트·SERM은 폐경 후 여성, 테리본은 폐경 후 여성만 허가(남성·폐경 전 여성 해당 없음), 로모소주맙은 폐경 후 여성·남성(폐경 전 여성 해당 없음), 여성호르몬은 남성 해당 없음.</li>
+    <li><b>금기·주의</b>(허가사항 주요 항목): CrCl(없으면 eGFR) &lt; 35 졸레드로네이트 금기·알렌드로네이트 비권장, 30–34 리세드로네이트·이반드로네이트 주의(사용 가능), &lt; 30 리세드로네이트 금기·이반드로네이트 비권장. eGFR &lt; 30이면 CKD-MBD 평가를 먼저 안내하고 테리파라타이드 금기, 데노수맙·로모소주맙은 저칼슘혈증 주의. MRONJ·비전형대퇴골절은 BP 금기·데노수맙 주의. 최근 1년 심근경색·뇌졸중은 로모소주맙 금기·테스토스테론 시작 보류. <b>식도 질환·직립 불가는 경구 BP 금기</b>(이반드로네이트는 주사만). 저칼슘혈증·비타민D 결핍은 골흡수억제제·골형성촉진제 모두 <b>투여 보류</b>(교정 후). 이반드로네이트·SERM은 폐경 후 여성, 테리본은 폐경 후 여성만 허가(남성·폐경 전 여성 해당 없음), 로모소주맙은 폐경 후 여성·남성(폐경 전 여성 해당 없음), 여성호르몬은 남성 해당 없음. 최근 1년 내 심근경색·뇌졸중이면 여성호르몬은 금기로 표시합니다.</li>
     <li><b>성선기능저하</b>: 폐경 전 여성(조기난소부전·조기 폐경·무월경)은 에스트로겐 대체, 50세 미만 남성은 테스토스테론 대체를 1차로 제시하고, 국내 주요 제품표(프로기노바·디비겔·페모스톤·안젤릭·듀파스톤 / 네비도·예나스테론·데포남성·토스트렉스겔·나테스토나잘겔)와 금기·추적을 보여 줍니다. 약제표에서도 호르몬 대체가 맨 위에 옵니다. SERM은 폐경 전 여성에게 해당 없음으로 표시합니다. 정맥혈전색전증 등으로 에스트로겐이 금기이면 제품표와 EMR 추천을 빼고 "금기·비권장 — 산부인과 협진"으로, 최근 심근경색·뇌졸중이 있으면 테스토스테론을 "시작 보류"로 표시합니다. 테스토스테론 목표는 정상 범위의 중간값(제제별 채혈 시점)입니다.</li>
     <li><b>이차 원인 검사</b>: 치료 대상(고위험 이상·GIOP 치료·젊은 환자·성선기능저하)이거나 Z ≤ −2.0·골절이 있으면 <span class="tr">표 7-2</span> 검사를 안내하고, 약물치료 대상이 아닌 저·중위험군은 칼슘·크레아티닌·25(OH)D 정도로 충분하다고 안내합니다. 폐경 후 여성·50세 이상 남성의 Z점수는 진단에 쓰지 않고 이차 원인 단서로만 씁니다.</li>
     <li><b>골형성촉진제 사용력</b>: 포스테오·테리본은 일생 1회이고 서로 교체투여가 급여로 인정되지 않으며, 로모소주맙은 일생 12회입니다.</li>
@@ -378,7 +381,7 @@ dialog th{background:var(--acs)}
     <li><b>골표지자</b>: CTX·P1NP 치료 전 값과 추적 값.</li>
     <li><b>치료실패 판단 전 확인</b> 5항목.</li>
     <li><b>치료목표</b>: 목표 T점수, 치료 시작 시 T점수, 목표 부위.</li>
-    <li><b>약제 변경 시 확인</b>(선택): 신기능, 과거 BP 효과 없음, 식도 질환, GC 급여 기준, MRONJ, 심혈관, 저칼슘혈증, 테리파라타이드 사용 제한, 골형성촉진제 사용력, <b>로모소주맙 후 전환 시점</b> — 치료실패·강화 시 대체 약제 선택과 급여에 반영됩니다.</li>
+    <li><b>약제 금기·급여 확인</b>(선택): <b>금기·주의</b>(신기능, MRONJ·비전형대퇴골절, 식도 질환, 저칼슘혈증, 심혈관, 테리파라타이드 사용 제한)와 <b>급여 조건</b>(과거 BP 효과 없음, GC 급여 기준, 골형성촉진제 사용력, 로모소주맙 후 전환 시점). 현재 약제에 금기·주의가 있으면 <b>반응이 좋아도 경고</b>하고, 금기이면 "지속" 대신 "현재 약제 재검토"로 표시합니다. 치료실패·강화·순차치료에서는 다음 약제 선택과 급여에 반영합니다.</li>
   </ol>
   <p style="margin:6px 0 0">치료 시작 시 값은 이 화면에 직접 입력합니다(초기 치료 화면의 입력값은 이어지지 않습니다). 예시 증례 24개.</p>
   <h3>1. 언제 평가하나 (진료지침 2026)</h3>
@@ -439,7 +442,7 @@ dialog th{background:var(--acs)}
     <tr><td>목표 달성 · 데노수맙 / SERM·호르몬</td><td>지속(중단하려면 BP 전환) / 지속 또는 BP 전환으로 유지</td></tr>
     <tr><td>골형성촉진제 권장 기간 도달</td><td>반응과 관계없이 골흡수억제제로 지체 없이 순차치료 (반응 부족이면 원인도 평가)</td></tr><tr><td>BP 휴약 검토 시점 · DXA 없음</td><td>휴약 판단 보류 (DXA·골절위험 평가 후)</td></tr>
     <tr><td>휴약기</td><td>휴약 유지 / 치료 재개</td></tr></table>
-  <p style="margin:4px 0 0"><b>권장 대체 약제</b>: 치료실패·강화가 결정되면 제20장 변경 전략, 초고위험군 여부(골형성촉진제 우선), 급여 판정, 6번 "약제 변경 시 확인"(신기능·과거 BP 효과 없음·GC 급여 기준·식도 질환·MRONJ·심혈관 사건·저칼슘혈증·테리파라타이드 사용 제한·골형성촉진제 사용력)을 함께 고려해 구체적인 약제를 EMR에 적습니다. 금기 약제는 "제외", 주의 약제는 "주의"로 표시하고, 우선 약제가 비급여이면 급여되는 약제를 먼저 제시합니다. 모든 대체 약제가 금기이면 약제를 고르지 않고 <b>"사용 가능한 대체 약제 없음"</b>으로 표시합니다(데노수맙이면 임의 중단 금지 안내). 데노수맙 실패 시 <b>데노수맙 + 테리파라타이드 병용</b>은 특수 상황의 선택지로만 보여 주고 자동 1순위로 두지 않으며, 비호르몬 약제 간 병용은 급여되지 않습니다(고시 일반원칙).</p>
+  <p style="margin:4px 0 0"><b>권장 대체 약제</b>: 치료실패·강화가 결정되면 제20장 변경 전략, 초고위험군 여부(골형성촉진제 우선), 급여 판정, 6번 "약제 금기·급여 확인"(신기능·과거 BP 효과 없음·GC 급여 기준·식도 질환·MRONJ·심혈관 사건·저칼슘혈증·테리파라타이드 사용 제한·골형성촉진제 사용력)을 함께 고려해 구체적인 약제를 EMR에 적습니다. 금기 약제는 "제외", 주의 약제는 "주의"로 표시하고, 우선 약제가 비급여이면 급여되는 약제를 먼저 제시합니다. 모든 대체 약제가 금기이면 약제를 고르지 않고 <b>"사용 가능한 대체 약제 없음"</b>으로 표시합니다(데노수맙이면 임의 중단 금지 안내). 데노수맙 실패 시 <b>데노수맙 + 테리파라타이드 병용</b>은 특수 상황의 선택지로만 보여 주고 자동 1순위로 두지 않으며, 비호르몬 약제 간 병용은 급여되지 않습니다(고시 일반원칙).</p>
   <p style="margin:4px 0 0">치료 강화·약제 변경이 결정되면 휴약기 안내는 표시하지 않습니다. 데노수맙을 바꾸거나 끊는 경우에는 "중단 주의"(6개월 시점 BP 전환, 7개월 이상 지연 금지)를 항상 표시합니다.</p>
 
   <h3>7. 초고위험군과 급여</h3>
@@ -502,7 +505,7 @@ dialog th{background:var(--acs)}
     <p>대략 3% 이상 감소는 재치료 근거가 될 수 있지만 LSC 미만이면 측정 오차와 구분이 어렵습니다. 다른 근거(새 골절, T ≤ −2.5)가 없으면 프로그램은 <b>"재개 고려·재평가"</b>로 표시합니다 — 골절위험·골표지자와 함께 판단하거나 1년 내 같은 기기로 재검합니다.</p></div></details>
 
   <details><summary>치료실패 시 EMR의 "대체 약제"는 어떻게 정해지나요?</summary><div>
-    <p>제20장 변경 전략 → 초고위험군이면 골형성촉진제 우선 → 급여 여부 → 6번 "약제 변경 시 확인"(신기능·과거 BP 효과 없음·식도 질환·GC 급여 기준·MRONJ·심혈관·저칼슘혈증·테리파라타이드 사용 제한·골형성촉진제 사용력) 순으로 고려합니다. 우선 약제가 비급여이면 급여되는 약제를 먼저 제시하고, 금기 약제는 "제외", 주의 약제는 "주의"로 표시합니다. 모두 금기이면 "사용 가능한 대체 약제 없음"으로 표시하고, 데노수맙 + 테리파라타이드 병용은 비급여(비호르몬 약제 간 병용 불인정)이며 자동 1순위로 두지 않습니다.</p></div></details>
+    <p>제20장 변경 전략 → 초고위험군이면 골형성촉진제 우선 → 급여 여부 → 6번 "약제 금기·급여 확인"(신기능·과거 BP 효과 없음·식도 질환·GC 급여 기준·MRONJ·심혈관·저칼슘혈증·테리파라타이드 사용 제한·골형성촉진제 사용력) 순으로 고려합니다. 우선 약제가 비급여이면 급여되는 약제를 먼저 제시하고, 금기 약제는 "제외", 주의 약제는 "주의"로 표시합니다. 모두 금기이면 "사용 가능한 대체 약제 없음"으로 표시하고, 데노수맙 + 테리파라타이드 병용은 비급여(비호르몬 약제 간 병용 불인정)이며 자동 1순위로 두지 않습니다.</p></div></details>
 
   <h3>약제 선택·금기</h3>
   <details><summary>eGFR 30 미만이면 리세드로네이트를 쓸 수 있나요? 30–34는요?</summary><div>
@@ -994,14 +997,44 @@ function render(){
     }
     recs.push(['p', `<b>${romoEnd?'로모소주맙 종료 후 순차치료 급여':'강화·변경 선택지의 급여 가능 여부'}</b> (고시 제2026-42호, 2026.3.1 시행)<table class="out ins"><tr><th>약제</th><th>급여</th><th>조건</th></tr>${rows.map(r=>`<tr><td>${r[0]}${r[3]?`<small>${r[3]}</small>`:''}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>${COND_LEGEND}<span class="hint">급여상 "효과 없음"은 1년 이상 충분히 투여했는데도 새 골절이 생긴 경우입니다. 과거 골절은 골다공증성 골절 자료를 첨부해야 합니다. 나이·골절 총수·골절 발생 시점을 입력하면 판정이 정확해집니다. ${romoEnd?' 기저치는 로모소주맙 시작 전 검사여야 하므로, "기저" 칸이 시작 전 값인지 확인하십시오.':''}${$('hxSec').checked?' <br>글루코코르티코이드 투여 환자(6개월 내 90일 초과·prednisolone 누적 450 mg 이상): 폐경 후 여성·50세 이상 남성 T < −1.5, 그 외 Z < −3.0이면 알렌드로네이트·리세드로네이트·데노수맙 급여(1년 단위, 기준 유지 시 계속).':''}</span>`]);
   }
+  // ---- 현재 약제(종료·휴약이면 다음에 쓸 골흡수억제제)의 금기·주의 — 반응이 좋아도 표시 ----
+  let curTxt = null, curNo = false;   // [HTML, 텍스트]
+  if (D) {
+    const gfr = num('e_egfr'), crcl = num('e_crcl'), ren = crcl ?? gfr, renL = crcl!=null ? `CrCl ${crcl}` : `eGFR ${gfr}`, ON = id => $(id).checked;
+    const sev = (gfr!=null && gfr<30) || (crcl!=null && crcl<30), hypo = ON('e_hypoCa'), onj = ON('e_onj'), cv = ON('e_cv'), cvR = ON('e_cvRisk') && !cv;
+    const MED = k => { const no = [], w = [];
+      if (['oralBP','ivBP','ibnIV'].includes(k)) {
+        if (onj) no.push('MRONJ·비전형대퇴골절'); if (ON('bpNo')) no.push('비스포스포네이트 사용 불가');
+        if (k==='oralBP' && ON('e_eso')) no.push('식도 질환·직립 불가');
+        if (ren!=null) { if (k==='ivBP') { if (ren<35) no.push(`${renL}: 35 미만 금기`); } else if (ren<30) no.push(`${renL}: 30 미만 금기·비권장`); else if (ren<35) w.push(k==='oralBP' ? `${renL}: 알렌드로네이트는 35 미만 비권장, 리세드로네이트·이반드로네이트는 모니터링하며 사용` : `${renL}: 경계 신기능, 정기 모니터링`); }
+        if (hypo) w.push('저칼슘혈증·비타민D 결핍 — 교정 후 투여'); }
+      if (k==='dmab') { if (hypo) w.push('저칼슘혈증·비타민D 결핍 — 교정 후 투여'); if (sev) w.push('중증 신장애 — 심한 저칼슘혈증 위험, CKD-MBD 평가와 칼슘 모니터링'); if (onj) w.push('MRONJ·비전형대퇴골절 — 데노수맙에서도 발생, 계속 여부 개별 평가'); }
+      if (k==='serm') { if (sev) no.push('중증 신장애'); if (cv||cvR) w.push('뇌졸중·심혈관 위험 — 랄록시펜은 치명적 뇌졸중 증가 보고'); }
+      if (k==='hrt') { if (cv) no.push('최근 1년 내 심근경색·뇌졸중'); if (cvR) w.push('심혈관 고위험 — 이득·위험 재평가'); }
+      if (k==='tptd'||k==='teri') { if (sev) no.push('중증 신장애'); if (ON('e_pthCI')) no.push('테리파라타이드 사용 제한 사유'); if (hypo) w.push('저칼슘혈증·비타민D 결핍 — 교정 필요'); }
+      if (k==='romo') { if (cv) no.push('최근 1년 내 심근경색·뇌졸중'); if (cvR) w.push('심혈관 고위험 — 이득·위험 재평가'); if (sev) w.push('중증 신장애 — 저칼슘혈증 주의'); if (hypo) w.push('저칼슘혈증 — 교정 후 투여'); }
+      return {no, w}; };
+    if (dk==='holiday' || (D.c==='ana' && mo!=null && mo>=D.course)) {   // 다음 약제: 경구 BP·졸레드로네이트·데노수맙
+      const rows = [['oralBP','경구 비스포스포네이트'],['ivBP','졸레드로네이트'],['dmab','데노수맙']].map(([k,n]) => { const m = MED(k); return m.no.length ? `${n} 금기(${m.no.join(', ')})` : m.w.length ? `${n} 주의(${m.w.join(', ')})` : ''; }).filter(Boolean);
+      if (rows.length) { const h = dk==='holiday' ? '재치료 시 약제 금기·주의' : '순차치료 약제 금기·주의'; curTxt = [`<b>${h}</b>: ${rows.join(' / ')}`, `${h}: ${rows.join(' / ')}`]; }
+    } else {
+      const m = MED(dk); curNo = m.no.length>0;
+      const act = !curNo ? '' : D.c==='ana' ? '다음 투여를 보류하고, 중단하면 골흡수억제제 순차치료를 지체 없이 계획하십시오.' : D.bp ? '다음 투여를 보류하고 휴약 또는 다른 약제로 변경을 검토하십시오.' : '다음 투여를 보류하고 다른 약제로 변경을 검토하십시오.';
+      const dm = dk==='dmab' && m.w.length ? '임의로 중단하지 마십시오(반동성 골소실·다발척추골절). 교정·평가를 서둘러 마지막 투여 후 7개월을 넘기지 않도록 하십시오.' : '';
+      const body = [m.no.length ? `금기: ${m.no.join(', ')}` : '', m.w.length ? `주의: ${m.w.join(', ')}` : ''].filter(Boolean).join(' / ');
+      if (body) curTxt = [`<b>현재 약제(${D.n}) ${body}</b>. ${act}${dm}`, `현재 약제(${D.n}) ${body}. ${act}${dm}`];
+    }
+  }
+  if (curNo && dec && !/강화|변경|순차|휴약|재평가/.test(dec[0])) dec = ['현재 약제 재검토', '치료 반응과 별개로 현재 약제에 금기가 있어 그대로 지속할 수 없습니다.', 'b'];
   if (vhr.length) recs.unshift(['b', `<b>초고위험군</b> (<span class="tr">표 19-1</span>): ${vhr.join(', ')} — 골형성촉진제를 일차 약제로 우선 고려하는 군입니다(제19장). 급여 조건은 아래 표를 확인하십시오.`]);
   if (swPlan) recs.unshift(['b', `<b>권장 대체 약제</b>: ${swPlan[0]}`]);
+  if (curTxt) recs.unshift(['b', curTxt[0]]);
   if (dec) recs.unshift([dec[2], `<b>치료 결정: ${dec[0]}</b> — ${dec[1]}`]);
   $('recs').innerHTML = recs.length ? recs.map(([c,t])=>`<li class="${c}">${t}</li>`).join('') : '<li>—</li>';
 
   const [vc,vb] = V[cat]||V.hold;
   $('verdict').style.setProperty('--vc',vc); $('verdict').style.setProperty('--vb',vb);
-  $('verdict').innerHTML = `<div class="k">${D?D.n:'약제 미선택'}${mo!=null?` · ${dk==='holiday'?'휴약':'치료'} ${mo}개월`:''}${D&&D.c==='ar'&&cat==='fail'&&!preOK?' · 판단 전 확인 미완료':''}</div><div class="v">${title}</div>${desc?`<div class="d">${desc}</div>`:''}${basis?`<div class="hint">${basis}</div>`:''}${goalLabel?`<div class="d" style="margin-top:6px">치료목표: <b>${goalLabel}</b></div>`:''}${vhr.length?`<div class="d" style="margin-top:6px"><span class="tag t-dn">초고위험군</span> <span class="hint">${vhr.join(' · ')}</span></div>`:''}${dec?`<div class="dec dec-${dec[2]}">치료 결정: <b>${dec[0]}</b></div>`:''}`;
+  $('verdict').innerHTML = `<div class="k">${D?D.n:'약제 미선택'}${mo!=null?` · ${dk==='holiday'?'휴약':'치료'} ${mo}개월`:''}${D&&D.c==='ar'&&cat==='fail'&&!preOK?' · 판단 전 확인 미완료':''}</div><div class="v">${title}</div>${desc?`<div class="d">${desc}</div>`:''}${basis?`<div class="hint">${basis}</div>`:''}${curTxt?`<div class="d" style="margin-top:6px;color:var(--bd);font-weight:700">⚠ ${curTxt[1]}</div>`:''}${goalLabel?`<div class="d" style="margin-top:6px">치료목표: <b>${goalLabel}</b></div>`:''}${vhr.length?`<div class="d" style="margin-top:6px"><span class="tag t-dn">초고위험군</span> <span class="hint">${vhr.join(' · ')}</span></div>`:''}${dec?`<div class="dec dec-${dec[2]}">치료 결정: <b>${dec[0]}</b></div>`:''}`;
 
   // ---- EMR ----
   if (D && cat!=='hold') {
@@ -1010,6 +1043,7 @@ function render(){
     emr.push(`[골다공증 치료반응 평가] ${D.n}${mo!=null?` ${dk==='holiday'?'휴약':'치료'} ${mo}개월`:''}`);
     emr.push('', '■ 판정');
     emr.push(`- 판정: ${title}${desc?' — '+plainE(desc):''}`);
+    if (curTxt) emr.push(`- ${curTxt[1].trim()}`);
     if (goalLabel) emr.push(`- 치료목표: ${plainE(goalLabel)}`);
     if (vhr.length) emr.push(`- 초고위험군(표 19-1): ${vhr.join(', ')}`);
     emr.push('', '■ 검사 결과');
@@ -1030,7 +1064,7 @@ function render(){
       }
     }
     // 판정·치료 결정과 겹치는 항목(초고위험군, 권장 대체 약제)은 빼고 첫 문장만
-    const notesE = recs.filter(([c])=>c==='b'||c==='w').map(([,t])=>plainE(t)).filter(t=>t && !/^(치료 결정|초고위험군|권장 대체 약제)/.test(t)).map(t=>{ const ss = t.split(/(?<=\.)\s/); return ss.length>1 && (ss[0]+ss[1]).length<=170 ? ss[0]+' '+ss[1] : ss[0]; });
+    const notesE = recs.filter(([c])=>c==='b'||c==='w').map(([,t])=>plainE(t)).filter(t=>t && !/^(치료 결정|초고위험군|권장 대체 약제|현재 약제\(|순차치료 약제 금기|재치료 시 약제 금기)/.test(t)).map(t=>{ const ss = t.split(/(?<=\.)\s/); return ss.length>1 && (ss[0]+ss[1]).length<=170 ? ss[0]+' '+ss[1] : ss[0]; });
     if (notesE.length) { emr.push('', '■ 권고·주의사항'); notesE.forEach(t=>emr.push('- '+t)); }
     emr.push('');
     emr.push('(대한골대사학회 골다공증 진료지침 2026)');
@@ -1383,6 +1417,7 @@ function renderInit(){
   if (vte) { use('serm','no','정맥혈전색전증 병력'); use('hrt','no','정맥혈전색전증 병력'); }
   if (cvRisk && !cv) { use('romo','warn','심혈관 고위험 — 이득·위험 평가 후'); use('hrt','warn','심혈관 고위험'); }
   if (cv) use('romo','no','최근 1년 내 심근경색·뇌졸중');
+  if (cv && U.hrt.st!=='na') use('hrt','no','최근 1년 내 심근경색·뇌졸중 — 여성호르몬 금기');
   if (male) { if (vte) use('testo','warn','정맥혈전색전증 병력'); if (cv) use('testo','hold','최근 심근경색·뇌졸중 — 6개월 이내면 시작하지 않음(내분비학회)'); else if (cvRisk) use('testo','warn','심혈관 고위험'); }
   if (sevCKD) {
     use('tptd','no','중증 신장애 금기'); use('teri','no','중증 신장애 — 허가사항 확인');
