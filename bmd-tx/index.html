@@ -131,14 +131,14 @@ dialog th{background:var(--acs)}
   <section class="card">
     <h2><span class="n">2</span>골밀도 (DXA, 중심골)</h2>
     <div class="scroll"><table class="in">
-      <thead><tr><th>부위</th><th>T점수</th><th>Z점수</th><th>BMD<br>(g/cm², 선택)</th></tr></thead>
+      <thead><tr><th>부위</th><th>T점수</th><th>Z점수</th></tr></thead>
       <tbody>
-        <tr><td>요추<small>Lumbar spine</small></td><td><input type="number" id="i_tLS" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_zLS" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_bLS" step="0.001" min="0.2" max="2.5"></td></tr>
-        <tr><td>대퇴골전체<small>Total hip</small></td><td><input type="number" id="i_tTH" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_zTH" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_bTH" step="0.001" min="0.2" max="2.5"></td></tr>
-        <tr><td>대퇴골경부<small>Femoral neck</small></td><td><input type="number" id="i_tFN" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_zFN" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_bFN" step="0.001" min="0.2" max="2.5"></td></tr>
+        <tr><td>요추<small>Lumbar spine</small></td><td><input type="number" id="i_tLS" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_zLS" step="0.1" min="-7" max="7"></td></tr>
+        <tr><td>대퇴골전체<small>Total hip</small></td><td><input type="number" id="i_tTH" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_zTH" step="0.1" min="-7" max="7"></td></tr>
+        <tr><td>대퇴골경부<small>Femoral neck</small></td><td><input type="number" id="i_tFN" step="0.1" min="-7" max="7"></td><td><input type="number" id="i_zFN" step="0.1" min="-7" max="7"></td></tr>
       </tbody>
     </table></div>
-    <p class="hint">폐경 후 여성·50세 이상 남성은 T점수, 폐경 전 여성·50세 미만 남성은 Z점수로 평가합니다. 폐경 후 여성·50세 이상 남성의 Z점수는 선택 입력 — 진단·치료 결정에는 쓰지 않고, Z ≤ −2.0이면 이차 원인 검사 단서로만 씁니다. BMD(g/cm²)는 치료반응 평가로 넘길 때 기저값으로 쓰입니다.</p>
+    <p class="hint">폐경 후 여성·50세 이상 남성은 T점수, 폐경 전 여성·50세 미만 남성은 Z점수로 평가합니다. 폐경 후 여성·50세 이상 남성의 Z점수는 선택 입력 — 진단·치료 결정에는 쓰지 않고, Z ≤ −2.0이면 이차 원인 검사 단서로만 씁니다.</p>
   </section>
   <section class="card">
     <h2><span class="n">3</span>골절</h2>
@@ -188,12 +188,6 @@ dialog th{background:var(--acs)}
       <label class="chk" style="padding:0"><input type="checkbox" id="i_prevRomo"><span>로모소주맙</span></label></div>
     <p class="hint">eGFR &lt; 30·과민반응·MRONJ·비전형대퇴골절은 급여상 "비스포스포네이트 사용 불가"에 해당합니다.</p>
   </section>
-  <section class="card">
-    <h2><span class="n">6</span>치료 시작 <span class="hint" style="font-weight:500">(선택 — 치료반응 평가로 넘길 값)</span></h2>
-    <div class="row"><span class="lab">선택 약제</span><select id="i_choice"><option value="">— 선택 —</option><option value="oralBP">경구 비스포스포네이트</option><option value="ivBP">졸레드로네이트</option><option value="ibnIV">이반드로네이트 주사</option><option value="dmab">데노수맙</option><option value="serm">SERM</option><option value="hrt">여성호르몬요법</option><option value="tptd">테리파라타이드 (포스테오)</option><option value="teri">테리파라타이드 아세테이트 (테리본)</option><option value="romo">로모소주맙</option></select></div>
-    <div class="row"><span class="lab">목표 T점수</span><select id="i_goal"><option value="">— 자동 —</option><option value="-2.5">T &gt; −2.5</option><option value="-2.0">T &gt; −2.0</option><option value="-1.5">T &gt; −1.5</option></select></div>
-    <div class="row"><span class="lab">치료 전 골표지자</span><span class="hint" style="margin:0">CTX</span><input type="number" id="i_ctx" step="0.001" min="0" max="5"><span class="hint" style="margin:0">ng/mL · P1NP</span><input type="number" id="i_p1np" step="1" min="0" max="1000"><span class="hint" style="margin:0">µg/L</span></div>
-  </section>
 </div>
 
 <div class="res" aria-live="polite">
@@ -202,7 +196,7 @@ dialog th{background:var(--acs)}
   <section class="card"><h2>약제별 사용 가능성 · 급여 <span class="hint" style="font-weight:500">(허가사항 · 고시 제2026-42호)</span></h2><div id="iIns" class="empty">—</div></section>
   <section class="card"><h2>치료목표 · 목표 달성 가능성 <span class="hint" style="font-weight:500">(제18장, <span class="tr">표 18-1</span>)</span></h2><div id="iGoal" class="empty">—</div></section>
   <section class="card"><h2>기본 관리 · 추적</h2><ul class="notes" id="iBase"><li>—</li></ul></section>
-  <section class="card"><h2>요약 (EMR)</h2><pre id="iEmr">—</pre><button class="cp" id="iCpBtn" type="button">요약 복사</button> <button class="cp" id="toEval" type="button" style="background:var(--ok)">치료 시작 후 → 치료반응 평가로</button> <span id="iCpMsg" class="hint"></span></section>
+  <section class="card"><h2>요약 (EMR)</h2><pre id="iEmr">—</pre><button class="cp" id="iCpBtn" type="button">요약 복사</button> <span id="iCpMsg" class="hint"></span></section>
   <section class="card disc"><h2 style="font-size:.95rem">면책 및 주의사항</h2><ul>
     <li>진료 보조 및 교육용 참고 도구이며 의학적 판단을 대신하지 않습니다. 약제 선택은 환자 상태·허가사항·급여기준을 함께 고려해 진료의가 결정합니다.</li>
     <li>골절위험군과 약제 선택은 대한골대사학회 골다공증 진료지침 2026 제18·19장, 글루코코르티코이드 유발 골다공증은 ACR 2022 지침(참고), 급여는 보건복지부 고시 제2026-42호(2026.3.1 시행)를 따릅니다. 금기·주의는 허가사항의 주요 항목만 반영했습니다.</li>
@@ -291,7 +285,7 @@ dialog th{background:var(--acs)}
       <select id="goal"><option value="-2.5">T &gt; −2.5 (최소 목표)</option><option value="-2.0">T &gt; −2.0 (골절력·고령 등)</option><option value="-1.5">T &gt; −1.5</option></select>
     </div>
     <div class="row"><span class="lab">치료 시작 시 T</span><span class="hint" style="margin:0">대퇴골전체</span><input type="number" id="pre_TH" step="0.1" min="-7" max="7"><span class="hint" style="margin:0">요추</span><input type="number" id="pre_LS" step="0.1" min="-7" max="7"><span class="hint" style="margin:0">목표 부위</span><select id="goalSite" title="비우면 치료 시작 시 T ≤ −2.5였던 부위(대퇴골전체 우선)"><option value="">자동</option><option value="TH">대퇴골전체</option><option value="LS">요추</option><option value="FN">대퇴골경부</option></select></div>
-    <p class="hint">목표 부위는 치료 시작 시 T ≤ −2.5였던 부위입니다(여럿이면 대퇴골전체 우선, 요추만 골다공증이었다면 요추). "목표 부위"에서 직접 고를 수도 있고, 초기 치료에서 넘어오면 자동으로 채워집니다. 치료 시작 시 T점수가 모두 &gt; −2.5인 환자는 대퇴골전체 +0.2, 요추 +0.5 단위 상승(치료 시작 시 대비)을 목표로 봅니다. 매년 추적할 때는 "기저" 칸이 직전 검사이므로, 치료 시작 시 T점수를 여기에 넣으십시오(비우면 기저 칸 값 사용).</p>
+    <p class="hint">목표 부위는 치료 시작 시 T ≤ −2.5였던 부위입니다(여럿이면 대퇴골전체 우선, 요추만 골다공증이었다면 요추). "목표 부위"에서 직접 고를 수도 있습니다. 치료 시작 시 T점수가 모두 &gt; −2.5인 환자는 대퇴골전체 +0.2, 요추 +0.5 단위 상승(치료 시작 시 대비)을 목표로 봅니다. 매년 추적할 때는 "기저" 칸이 직전 검사이므로, 치료 시작 시 T점수를 여기에 넣으십시오(비우면 기저 칸 값 사용).</p>
   </section>
   <section class="card">
     <h2><span class="n">6</span>약제 변경 시 확인 <span class="hint" style="font-weight:500">(선택 — 치료실패·강화 시 대체 약제 선택에 반영)</span></h2>
@@ -334,7 +328,7 @@ dialog th{background:var(--acs)}
   <h3>머리글 (화면 맨 위)</h3>
   <table><tr><th>항목</th><th>기능</th></tr>
     <tr><td><b>[사용법]</b></td><td>지금 보고 있는 모드의 사용법이 먼저 열립니다. 위쪽 탭으로 ① 초기 치료 · ② 치료반응 평가 · 공통을 오갈 수 있습니다.</td></tr>
-    <tr><td><b>[Q&amp;A]</b></td><td>자주 묻는 질문 25개(검사·평가 / 치료반응·치료실패 / 약제 선택·금기 / 급여 / 프로그램 사용). 질문을 누르면 답이 펼쳐지고, 검색창에 "급여", "Z점수", "데노수맙"처럼 입력하면 관련 질문만 남아 바로 펼쳐집니다. 약제별 1년 약값과 요양기관 종별 본인부담액, GIOP 위험도 분류표도 여기에 있습니다.</td></tr>
+    <tr><td><b>[Q&amp;A]</b></td><td>자주 묻는 질문 31개(검사·평가 / 치료반응·치료실패 / 약제 선택·금기 / 급여 / 프로그램 사용). 질문을 누르면 답이 펼쳐지고, 검색창에 "급여", "Z점수", "데노수맙"처럼 입력하면 관련 질문만 남아 바로 펼쳐집니다. 약제별 1년 약값과 요양기관 종별 본인부담액, GIOP 위험도 분류표도 여기에 있습니다.</td></tr>
     <tr><td><b>[진단]</b></td><td>골밀도 자동 판정 프로그램(DXA 결과로 골다공증 진단)을 새 탭으로 엽니다. 진단은 그 프로그램에서, 치료 결정·반응 평가는 이 프로그램에서 하도록 나눴습니다.</td></tr>
     <tr><td><b>용어 검색</b></td><td>LSC, RCV, β-CTX, P1NP, FRAX, 골절위험군, 순차치료, 휴약기, 데노수맙 중단 등 40개 용어(주요 임상연구 포함)의 정의와 기준값. 입력하면 바로 찾아지고, 오른쪽 숫자는 등록된 용어 수입니다. 칸을 누르기만 해도 전체 목록이 보입니다(Esc로 닫기).</td></tr>
     <tr><td><b>[① 초기 치료] [② 치료반응 평가]</b></td><td>모드 전환. 주소 끝에 #init 또는 #eval을 붙이면 해당 모드로 바로 열립니다.</td></tr></table>
@@ -358,11 +352,10 @@ dialog th{background:var(--acs)}
   <h3>초기 치료 — 사용 순서</h3>
   <ol>
     <li><b>환자</b>: 폐경 후 여성 / 남성 / 폐경 전 여성, 나이(남성은 필수).</li>
-    <li><b>골밀도</b>: 중심골 T점수(폐경 전 여성·50세 미만 남성은 Z점수). BMD(g/cm²)는 선택 — 평가로 넘길 때 기저값이 됩니다.</li>
+    <li><b>골밀도</b>: 중심골 T점수(폐경 전 여성·50세 미만 남성은 Z점수).</li>
     <li><b>골절</b>: 대퇴·척추, 총 개수, 뼈에 나쁜 약제(스테로이드·아로마타제 억제제·항안드로겐 치료 등) 사용 중 골절, 최근 12개월, 최근 2년.</li>
     <li><b>기타 위험인자</b>: FRAX(주요·대퇴 둘 다 넣어야 확정, 한쪽만이면 "잠정" · 40–90세 적용), 낙상, 스테로이드(사용 체크 → 종류·1일 용량·투여 기간을 넣으면 프레드니솔론 환산, GIOP 대상 여부(2.5 mg/일 이상 3개월 이상 — 미만이면 GIOP 평가 없이 일반 기준), 30일 초과, 고용량(ACR), 급여 기준, 1년 누적을 자동 판정. 용량이 바뀌었으면 1년 누적을 직접 입력).</li>
     <li><b>약제 선택에 영향을 주는 상태</b>: 신기능, BP 과민반응·MRONJ·비전형대퇴골절, 과거 BP 효과 없음, 식도 질환, 심혈관, 성선기능저하증, 정맥혈전색전증, 저칼슘혈증, 테리파라타이드 사용 제한, 골형성촉진제 사용력.</li>
-    <li><b>치료 시작</b>(선택): 실제 선택한 약제·목표 T점수·치료 전 골표지자 → [치료 시작 후 → 치료반응 평가로]로 넘깁니다.</li>
   </ol>
   <p style="margin:6px 0 0">결과: 골절위험군 → 약제 선택 → 약제별 사용 가능성·급여 → 치료목표 → 기본 관리·추적 → EMR 요약. 예시 증례 17개. 폐경 전 여성·50세 미만 남성에서 <b>성선기능저하증</b>을 체크하면 여성은 에스트로겐 대체, 남성은 테스토스테론 대체를 1차로 제시합니다.</p>
   <h3>초기 치료 — 판정 기준</h3>
@@ -374,8 +367,7 @@ dialog th{background:var(--acs)}
     <li><b>성선기능저하</b>: 폐경 전 여성(조기난소부전·조기 폐경·무월경)은 에스트로겐 대체, 50세 미만 남성은 테스토스테론 대체를 1차로 제시하고, 국내 주요 제품표(프로기노바·디비겔·페모스톤·안젤릭·듀파스톤 / 네비도·예나스테론·데포남성·토스트렉스겔·나테스토나잘겔)와 금기·추적을 보여 줍니다. 약제표에서도 호르몬 대체가 맨 위에 옵니다. SERM은 폐경 전 여성에게 해당 없음으로 표시합니다. 정맥혈전색전증 등으로 에스트로겐이 금기이면 제품표와 EMR 추천을 빼고 "금기·비권장 — 산부인과 협진"으로, 최근 심근경색·뇌졸중이 있으면 테스토스테론을 "시작 보류"로 표시합니다. 테스토스테론 목표는 정상 범위의 중간값(제제별 채혈 시점)입니다.</li>
     <li><b>이차 원인 검사</b>: 치료 대상(고위험 이상·GIOP 치료·젊은 환자·성선기능저하)이거나 Z ≤ −2.0·골절이 있으면 <span class="tr">표 7-2</span> 검사를 안내하고, 약물치료 대상이 아닌 저·중위험군은 칼슘·크레아티닌·25(OH)D 정도로 충분하다고 안내합니다. 폐경 후 여성·50세 이상 남성의 Z점수는 진단에 쓰지 않고 이차 원인 단서로만 씁니다.</li>
     <li><b>골형성촉진제 사용력</b>: 포스테오·테리본은 일생 1회이고 서로 교체투여가 급여로 인정되지 않으며, 로모소주맙은 일생 12회입니다.</li>
-    <li><b>치료목표</b>: 대퇴골전체가 −2.5 이하면 대퇴골전체, 아니면 −2.5 이하인 부위(예: 요추·대퇴골경부)를 목표 부위로 정하고, 이 목표 부위는 치료반응 평가로 넘어갑니다. <span class="tr">표 18-1</span>은 대퇴골전체·요추의 집단 추정치입니다.</li>
-    <li><b>치료반응 평가로</b>: 6번에서 선택한 약제·목표 T점수·<b>목표 부위</b>, 치료 시작 시 T점수·BMD(g/cm²)·골표지자, 골절 총 개수, 위험인자, BP 사용 불가 여부가 ② 모드의 기저값으로 넘어갑니다.</li>
+    <li><b>치료목표</b>: 대퇴골전체가 −2.5 이하면 대퇴골전체, 아니면 −2.5 이하인 부위(예: 요추·대퇴골경부)를 목표 부위로 정합니다. <span class="tr">표 18-1</span>은 대퇴골전체·요추의 집단 추정치입니다.</li>
   </ul>
   </div>
   <div data-help="eval">
@@ -388,7 +380,7 @@ dialog th{background:var(--acs)}
     <li><b>치료목표</b>: 목표 T점수, 치료 시작 시 T점수, 목표 부위.</li>
     <li><b>약제 변경 시 확인</b>(선택): 신기능, 과거 BP 효과 없음, 식도 질환, GC 급여 기준, MRONJ, 심혈관, 저칼슘혈증, 테리파라타이드 사용 제한, 골형성촉진제 사용력, <b>로모소주맙 후 전환 시점</b> — 치료실패·강화 시 대체 약제 선택과 급여에 반영됩니다.</li>
   </ol>
-  <p style="margin:6px 0 0">초기 치료에서 [치료반응 평가로]를 누르면 환자·약제·치료 시작 시 T점수·BMD·골표지자·골절·위험인자·6번 항목이 채워지므로, 치료 기간·새 골절·추적 결과만 넣으면 됩니다. 예시 증례 24개.</p>
+  <p style="margin:6px 0 0">치료 시작 시 값은 이 화면에 직접 입력합니다(초기 치료 화면의 입력값은 이어지지 않습니다). 예시 증례 24개.</p>
   <h3>1. 언제 평가하나 (진료지침 2026)</h3>
   <table><tr><th>항목</th><th>시점</th></tr>
     <tr><td>골표지자</td><td>골흡수억제제 CTX 3–6개월·P1NP 6개월, 테리파라타이드 1–3개월, 로모소주맙 1개월 (<span class="tr">표 5-3</span>). 급여: 치료 전 1회, 치료 후 연 2회 이내</td></tr>
@@ -637,8 +629,6 @@ dialog th{background:var(--acs)}
     <p class="hint">출처: AAOMS MRONJ position paper 2022(Ruggiero SL, J Oral Maxillofac Surg 2022;80:920), 대한골대사학회·대한구강악안면외과학회 MRONJ position paper, ECTS 데노수맙 중단 성명(Tsourdi E, Bone 2017), ASBMR 장기 BP 치료 Task Force(Adler RA, JBMR 2016) — 내분비 협진 회신 알고리즘(경북대병원 내분비대사내과)을 참고해 정리.</p></div></details>
 
   <h3>프로그램 사용</h3>
-  <details><summary>[치료 시작 후 → 치료반응 평가로]를 누르면 무엇이 넘어가나요?</summary><div>
-    <p>환자·나이, 선택 약제·목표 T점수, 치료 시작 시 T점수·BMD·골표지자, 골절 총 개수·병력, 위험인자, BP 사용 불가, 6번 "약제 변경 시 확인" 항목이 같은 환자의 기저값으로 채워집니다. 평가 화면에서는 치료 기간·새 골절·추적 결과만 넣으면 됩니다. 기존 평가 입력은 지워지며, 새로고침하면 모두 사라집니다(서버 저장 없음).</p></div></details>
 
   </div>
 </div></dialog>
@@ -1538,13 +1528,10 @@ function renderInit(){
   } else { $('iIns').className='empty'; $('iIns').textContent='—'; }
 
   // ===== 치료목표 · 표 18-1 (부위별) =====
-  const goalSel = $('i_goal').value;
-  let goalSite = '';
   if ((effCat==='hr' || effCat==='vhr') && tv.length) {
     const lowSites = tv.filter(([,v])=>v<=-2.5+1e-9).map(([k])=>k);
-    const tgt = lowSites.includes('TH') ? 'TH' : lowSites.length ? lowSites.reduce((a,b)=>T[b]<T[a]?b:a) : null; goalSite = tgt || '';
-    const gT = goalSel ? +goalSel : -2.5;
-    const goalTxt = tgt ? `목표 부위 <b>${NM[tgt]}</b> (현재 ${f1(T[tgt])}) → <b>T > ${gT.toFixed(1)}</b>${tgt!=='TH'?' — 대퇴골전체가 −2.5 초과이고 이 부위만 골다공증 범위이므로 이 부위를 목표로 정함(제18장)':' (대퇴골전체 우선)'}${!goalSel&&(anyFx||(age!=null&&age>=75))?' · 골절력·고령이면 T > −2.0도 고려':''}${lowSites.filter(k=>k!==tgt).length?` · ${lowSites.filter(k=>k!==tgt).map(k=>`${NM[k]} ${f1(T[k])}`).join('·')}도 함께 추적`:''}`
+    const tgt = lowSites.includes('TH') ? 'TH' : lowSites.length ? lowSites.reduce((a,b)=>T[b]<T[a]?b:a) : null;
+    const goalTxt = tgt ? `목표 부위 <b>${NM[tgt]}</b> (현재 ${f1(T[tgt])}) → <b>T > -2.5</b>${tgt!=='TH'?' — 대퇴골전체가 −2.5 초과이고 이 부위만 골다공증 범위이므로 이 부위를 목표로 정함(제18장)':' (대퇴골전체 우선)'}${(anyFx||(age!=null&&age>=75))?' · 골절력·고령이면 T > −2.0도 고려':''}${lowSites.filter(k=>k!==tgt).length?` · ${lowSites.filter(k=>k!==tgt).map(k=>`${NM[k]} ${f1(T[k])}`).join('·')}도 함께 추적`:''}`
       : '치료 시작 시 T가 모두 −2.5 초과 → 치료 시작 시 대비 대퇴골전체 +0.2·요추 +0.5 단위 상승';
     const ckR = v => v==null ? '<span class="tag t-na">—</span>' : v ? '<span class="tag t-up">≥ 50%</span>' : '<span class="tag t-dn">&lt; 50%</span>';
     $('iGoal').className=''; $('iGoal').innerHTML = `<p style="margin:0 0 8px">${goalTxt}</p>`
@@ -1565,16 +1552,15 @@ function renderInit(){
     }
     if (effCat==='hr' || effCat==='vhr' || giopTreat) {
       base.push(['', 'VFA 또는 척추 측면 X선으로 무증상 척추골절 확인(골절 수가 급여·위험군을 바꿀 수 있음).']);
-      // 추적·투약 안내는 사용 가능한 후보 약제(선택 약제가 있으면 그 약제)만 대상으로
-      const CH = {oralBP:['aln','ris','ibn'], ivBP:['zol'], ibnIV:['ibn'], dmab:['dmab'], serm:['serm'], hrt:['hrt'], tptd:['tptd'], teri:['teri'], romo:['romo']};
+      // 추적·투약 안내는 사용 가능한 후보 약제만 대상으로
       const pool = effCat==='vhr' ? ['romo','tptd','teri','dmab','zol'] : effCat==='hr' ? ['aln','ris','zol','dmab','ibn','serm'] : ['aln','ris','zol','dmab'].concat(giop==='vhr'?['tptd','romo']:[]);
-      const choice = $('i_choice').value, cand = (choice ? CH[choice] : pool).filter(can);
+      const cand = pool.filter(can);
       const has = (...ks) => ks.some(k=>cand.includes(k));
       const btm = [has('aln','ris','ibn','zol','dmab','serm','hrt') ? '골흡수억제제 CTX 3–6개월·P1NP 6개월' : null, has('tptd','teri') ? '테리파라타이드 P1NP 1–3개월' : null, has('romo') ? '로모소주맙 1개월' : null].filter(Boolean);
       base.push(['', `추적: ${btm.length?`골표지자 ${btm.join(', ')}(<span class="tr">표 5-3</span>). `:''}DXA는 치료 시작 1–2년 후 같은 기기로(급여 추적 간격 1년 이상).`]);
       const adm = [has('aln','ris') ? '경구 비스포스포네이트: 아침 공복, 물 한 컵, 30분 이상 직립(알렌드로네이트·리세드로네이트).' : null,
-        has('ibn') && choice!=='ibnIV' ? '경구 이반드로네이트(월 1회): 아침 공복, 물 한 컵, 60분 이상 직립·금식.' : null,
-        has('zol','dmab') || choice==='ibnIV' ? '주사 골흡수억제제 시작 전 치과 상태 확인(약물관련 악골괴사).' : null,
+        has('ibn') ? '경구 이반드로네이트(월 1회): 아침 공복, 물 한 컵, 60분 이상 직립·금식.' : null,
+        has('zol','dmab') ? '주사 골흡수억제제 시작 전 치과 상태 확인(약물관련 악골괴사).' : null,
         has('dmab') ? '데노수맙: 시작 전 혈청 칼슘·비타민D 확인, 6개월마다 지연 없이 투여.' : null,
         has('zol') ? '졸레드로네이트: 투여 전 신기능(CrCl) 확인, 첫 투여 후 급성기 반응(발열·근육통) 설명.' : null,
         has('tptd','teri') ? '테리파라타이드: 투여 후 혈청 칼슘 확인, 기립성 저혈압 주의.' : null,
@@ -1613,14 +1599,13 @@ function renderInit(){
     drugs.forEach(([cls,t,sh,kind]) => (isRx(cls,t,sh,kind) ? rxL : ntL).push(sh || plain(t)));
     emr.push('', '■ 추천 약제');
     rxL.forEach(x=>emr.push('- '+x));
-    if ($('i_choice').value) emr.push(`- 선택: ${$('i_choice').selectedOptions[0].textContent}${goalSel?`, 목표 T > ${(+goalSel).toFixed(1)}`:''}`);
-    if (!rxL.length && !$('i_choice').value) emr.push('- (해당 없음)');
+    if (!rxL.length) emr.push('- (해당 없음)');
     if (ntL.length) { emr.push('', '■ 권고·주의사항'); ntL.forEach(x=>emr.push('- '+x)); }
     emr.push('', '(대한골대사학회 골다공증 진료지침 2026, 고시 제2026-42호)');
     $('iEmr').textContent = emr.join('\n'); $('iCpBtn').disabled=false;
   } else { $('iEmr').textContent='—'; $('iCpBtn').disabled=true; }
   linkTables($('initMain'));
-  return {fxTot, bpUnusable, gcOn, gcIns, goalSite};
+  return {fxTot, bpUnusable, gcOn, gcIns};
 }
 
 // ===== 초기 치료 예시 =====
@@ -1672,22 +1657,6 @@ $('iExSel').addEventListener('change', e => { e.stopPropagation(); const ex = IE
   const [, , desc, v, opt={}] = ex; for (const k in v) $(k).value = v[k]; for (const k in opt) $(k).checked = !!opt[k];
   $('iExDesc').innerHTML = desc; $('iExDesc').hidden = false; renderInit(); });
 $('iCpBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('iEmr').textContent); $('iCpMsg').textContent='복사됨'; } catch(e) { const r=document.createRange(); r.selectNodeContents($('iEmr')); const g=getSelection(); g.removeAllRanges(); g.addRange(r); $('iCpMsg').textContent='선택됨 — Ctrl+C로 복사'; } setTimeout(()=>$('iCpMsg').textContent='',2500); });
-// 초기 치료 → 치료반응 평가로 값 넘기기 (치료 시작 시 값 = 기저)
-$('toEval').addEventListener('click', () => {
-  const r = renderInit();
-  if ($('iEmr').textContent.trim()==='—') { $('iCpMsg').textContent='넘길 환자 자료가 없습니다 — 나이·골밀도·골절을 먼저 입력하십시오.'; setTimeout(()=>$('iCpMsg').textContent='',3500); return; }
-  const v = id => $(id).value, c = id => $(id).checked;
-  const keep = {pt:v('i_pt'), age:v('i_age'), drug:v('i_choice'), goal:v('i_goal'),
-    pre_TH:v('i_tTH'), pre_LS:v('i_tLS'), t0_TH:v('i_tTH'), t0_LS:v('i_tLS'), t0_FN:v('i_tFN'), b0_TH:v('i_bTH'), b0_LS:v('i_bLS'), b0_FN:v('i_bFN'),
-    ctx0:v('i_ctx'), p1np0:v('i_p1np'), fxTot:String(Math.min(r.fxTot,2)), goalSite:r.goalSite};
-  const chk = {hxMajor:c('i_hipFx')||c('i_vertFx'), hxSec:r.gcOn, hxRecent:c('i_recent'), hxFall:c('i_fall'), bpNo:r.bpUnusable,
-    e_onj:c('i_onj'), e_gc:r.gcIns, e_bpFail:c('i_bpFail'), e_eso:c('i_eso'), e_cv:c('i_cv'), e_cvRisk:c('i_cvRisk'), e_hypoCa:c('i_hypoCa'), e_pthCI:c('i_pthCI'), e_prevTptd:c('i_prevTptd'), e_prevTeri:c('i_prevTeri'), e_prevRomo:c('i_prevRomo')};
-  keep.e_egfr = v('i_egfr'); keep.e_crcl = v('i_crcl');
-  $('exSel').value=''; $('exDesc').hidden=true; reset();
-  for (const k in keep) if (keep[k]!=='' && keep[k]!=null) $(k).value = keep[k];
-  for (const k in chk) $(k).checked = !!chk[k];
-  setMode('eval'); render(); try { window.scrollTo({top:0, behavior:'smooth'}); } catch(e) {}
-});
 // ===== 모드 전환 =====
 function setMode(m){ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mode===m)));
   $('initMain').hidden = m!=='init'; $('evalMain').hidden = m!=='eval';
