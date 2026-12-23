@@ -54,6 +54,7 @@ input[type=number]{width:5.6em;text-align:right}
 input[type=number]:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
 input.bad{border-color:var(--bd)}
 .hint{font-size:.8rem;color:var(--mu);margin:4px 0 0}
+.more{margin:6px 0 4px}.more>summary{display:inline-block;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--ac);padding:4px 0;list-style:none}.more>summary::-webkit-details-marker{display:none}.more>summary::before{content:"▸ "}.more[open]>summary::before{content:"▾ "}.more>summary:hover{text-decoration:underline}.more>summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.more>.hint{margin:2px 0 4px!important}
 .sub6{font-size:.88rem;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--ln);color:var(--ac)}
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;cursor:pointer;padding:3px 0}
 .chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--ac);flex:none}
@@ -164,11 +165,11 @@ dialog th{background:var(--acs)}
     <div class="row" style="margin:0 0 2px 26px"><span class="hint" style="margin:0;min-width:5.5em">1년 누적</span><input type="number" id="i_gcCum" min="0" max="100" step="0.1" placeholder="자동"><span class="hint" style="margin:0">g (비우면 자동, 용량이 바뀌었으면 직접 입력)</span></div>
     <label class="chk" style="margin:0 0 2px 26px"><input type="checkbox" id="i_gcRepl"><span>부신기능저하증 등 <b>생리적 대체요법</b> (하이드로코티손 15–25 mg/일 안팎) — GIOP·급여 기준에서 제외</span></label>
     <div id="i_gcAuto" class="hint" style="margin:2px 0 4px 26px"></div>
-    <ul class="hint" style="margin:2px 0 6px 26px;padding-left:1.1em;line-height:1.6">
+    <details class="more" style="margin-left:26px"><summary>관련 설명</summary><ul class="hint" style="margin:0;padding-left:1.1em;line-height:1.6">
       <li><b>고용량(ACR)</b>: 30 mg/일 이상 30일 초과, 또는 1년 누적 ≥ 5 g</li>
       <li><b>급여 기준</b>: 6개월 내 90일 초과 + 누적 450 mg 이상</li>
       <li><b>환산</b>(프레드니솔론 5 mg과 같은 용량):<br>메틸프레드니솔론·트리암시놀론 4 mg · 덱사메타손 0.75 mg · 베타메타손 0.6 mg<br>하이드로코티손 20 mg · 코르티손 25 mg · 데플라자코트 6 mg</li>
-      <li>자동 판정은 같은 용량을 계속 쓴 것으로 가정합니다.</li></ul>
+      <li>자동 판정은 같은 용량을 계속 쓴 것으로 가정합니다.</li></ul></details>
   </section>
   <section class="card">
     <h2><span class="n">5</span>약제 금기·급여 확인 <span class="hint" style="font-weight:500">(해당하는 것만 체크 — 약제 추천과 급여 판정에 반영)</span></h2>
@@ -190,7 +191,7 @@ dialog th{background:var(--acs)}
       <label class="chk" style="padding:0"><input type="checkbox" id="i_prevTptd"><span>포스테오</span></label>
       <label class="chk" style="padding:0"><input type="checkbox" id="i_prevTeri"><span>테리본</span></label>
       <label class="chk" style="padding:0"><input type="checkbox" id="i_prevRomo"><span>로모소주맙</span></label></div>
-    <p class="hint">eGFR &lt; 30·과민반응·MRONJ·비전형대퇴골절은 급여상 "비스포스포네이트 사용 불가"에도 해당하고, 골형성촉진제 사용력은 재사용 제한에도 반영합니다. 스테로이드 급여 기준은 4번의 용량·기간으로 자동 판정합니다. <b>체크하지 않은 항목은 "없음"으로 보고 계산</b>합니다.</p>
+    <details class="more"><summary>관련 설명</summary><p class="hint">eGFR &lt; 30·과민반응·MRONJ·비전형대퇴골절은 급여상 "비스포스포네이트 사용 불가"에도 해당하고, 골형성촉진제 사용력은 재사용 제한에도 반영합니다. 스테로이드 급여 기준은 4번의 용량·기간으로 자동 판정합니다. <b>체크하지 않은 항목은 "없음"으로 보고 계산</b>합니다.</p></details>
   </section>
 </div>
 
@@ -289,7 +290,7 @@ dialog th{background:var(--acs)}
       <select id="goal"><option value="-2.5">T &gt; −2.5 (최소 목표)</option><option value="-2.0">T &gt; −2.0 (골절력·고령 등)</option><option value="-1.5">T &gt; −1.5</option></select>
     </div>
     <div class="row"><span class="lab">치료 시작 시 T</span><span class="hint" style="margin:0">대퇴골전체</span><input type="number" id="pre_TH" step="0.1" min="-7" max="7"><span class="hint" style="margin:0">요추</span><input type="number" id="pre_LS" step="0.1" min="-7" max="7"><span class="hint" style="margin:0">목표 부위</span><select id="goalSite" title="비우면 치료 시작 시 T ≤ −2.5였던 부위(대퇴골전체 우선)"><option value="">자동</option><option value="TH">대퇴골전체</option><option value="LS">요추</option><option value="FN">대퇴골경부</option></select></div>
-    <p class="hint">목표 부위는 치료 시작 시 T ≤ −2.5였던 부위입니다(여럿이면 대퇴골전체 우선, 요추만 골다공증이었다면 요추). "목표 부위"에서 직접 고를 수도 있습니다. 치료 시작 시 T점수가 모두 &gt; −2.5인 환자는 대퇴골전체 +0.2, 요추 +0.5 단위 상승(치료 시작 시 대비)을 목표로 봅니다. 매년 추적할 때는 "기저" 칸이 직전 검사이므로, 치료 시작 시 T점수를 여기에 넣으십시오(비우면 기저 칸 값 사용).</p>
+    <details class="more"><summary>관련 설명</summary><p class="hint">목표 부위는 치료 시작 시 T ≤ −2.5였던 부위입니다(여럿이면 대퇴골전체 우선, 요추만 골다공증이었다면 요추). "목표 부위"에서 직접 고를 수도 있습니다. 치료 시작 시 T점수가 모두 &gt; −2.5인 환자는 대퇴골전체 +0.2, 요추 +0.5 단위 상승(치료 시작 시 대비)을 목표로 봅니다. 매년 추적할 때는 "기저" 칸이 직전 검사이므로, 치료 시작 시 T점수를 여기에 넣으십시오(비우면 기저 칸 값 사용).</p></details>
   </section>
   <section class="card">
     <h2><span class="n">6</span>약제 금기·급여 확인 <span class="hint" style="font-weight:500">(선택 — 현재 약제의 금기 경고, 변경·순차치료 시 약제 선택에 반영)</span></h2>
@@ -310,7 +311,7 @@ dialog th{background:var(--acs)}
       <label class="chk" style="padding:0"><input type="checkbox" id="e_prevTeri"><span>테리본</span></label>
       <label class="chk" style="padding:0"><input type="checkbox" id="e_prevRomo"><span>로모소주맙</span></label></div>
     <div class="row"><span class="lab">로모소주맙 후 전환</span><select id="e_romo1m"><option value="">미확인</option><option value="y">마지막 투여 후 1개월 이내 시작(예정)</option><option value="n">1개월 넘게 지남</option></select> <span class="hint" style="margin:0">로모소주맙 종료 후 순차치료 급여 판정용</span></div>
-    <p class="hint">eGFR &lt; 30·MRONJ·비전형대퇴골절은 급여상 "비스포스포네이트 사용 불가"에도 함께 반영하고, 골형성촉진제 사용력은 재사용 제한에도 반영합니다. <b>입력하지 않은 항목은 "없음"으로 보고 계산</b>하므로 약제를 바꾸기 전에 확인하십시오.</p>
+    <details class="more"><summary>관련 설명</summary><p class="hint">eGFR &lt; 30·MRONJ·비전형대퇴골절은 급여상 "비스포스포네이트 사용 불가"에도 함께 반영하고, 골형성촉진제 사용력은 재사용 제한에도 반영합니다. <b>입력하지 않은 항목은 "없음"으로 보고 계산</b>하므로 약제를 바꾸기 전에 확인하십시오.</p></details>
   </section>
 </div>
 
