@@ -18,6 +18,14 @@
 body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
 header{background:#1f5e7e;color:#fff;padding:18px 24px}
 header h1{margin:0;font-size:23px}
+.hd-t{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.vsw{display:inline-flex;border:1px solid rgba(255,255,255,.65);border-radius:8px;overflow:hidden}
+.vsw button{appearance:none;border:0;margin:0;background:transparent;color:#fff;font:inherit;font-size:15px;line-height:1.2;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.vsw button+button{border-left:1px solid rgba(255,255,255,.65)}
+.vsw button.on{background:#fff;color:#1f5e7e;font-weight:700}
+.vsw button:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
+body.show-src .gv{display:none}
+body:not(.show-src) .src,body:not(.show-src) .xv{display:none!important}
 header p{margin:4px 0 0;opacity:.85;font-size:14px}
 main{max-width:1600px;margin:0 auto;padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
@@ -116,7 +124,7 @@ tr.dec td:not(.conv):not(.note){background:#fff7e8}
 <body>
 <header>
 <div class="hd-l">
-<h1>진단검사의학 참고범위 (성인 기준)</h1>
+<div class="hd-t"><h1>진단검사의학 참고범위 (성인 기준)</h1><div class="vsw" role="group" aria-label="보기 방식"><button type="button" data-v="0" class="on" aria-pressed="true">일반</button><button type="button" data-v="1" aria-pressed="false">원문대조</button></div></div>
 <p>혈액 · 소변 · 타액 · 기타 체액 · 핵의학 | 관용단위(Conventional) ↔ SI 단위, 프로그램 관련 문의 : <a href="mailto:jugkim@knu.ac.kr" style="color:inherit">jugkim@knu.ac.kr</a></p>
 </div>
 <div id="converter">
@@ -1028,7 +1036,7 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  note('Calcitonin','ATA 2015는 기저 >50–100 pg/mL이면 수질암이 흔하다고 기술합니다. 수술 후 <150 pg/mL로 상승한 경우에는 진찰과 경부 초음파를 권고합니다.');
  const W=f('FNA washout Tg (림프절)');
  W.r=[['[판정] 전이 가능성 낮음','<',0,1,null,ATA15],['[판정] 중등도 의심 — 세포검사·혈청 Tg와 비교','',1,10,null,ATA15],['[판정] 전이 강하게 의심','>',10,0,null,ATA15]];
- note('FNA washout Tg (림프절)','기존 단일 기준(>1)을 ATA 2015의 3단계로 바꿨습니다. 갑상선이 남아 있으면 해석이 어렵습니다. ETA 2013은 같은 경계값을 ng/FNA 단위로 제시합니다.');
+ note('FNA washout Tg (림프절)','⟦기존 단일 기준(>1)을 ATA 2015의 3단계로 바꿨습니다.⟧ 갑상선이 남아 있으면 해석이 어렵습니다. ⟦ETA 2013은 같은 경계값을 ng/FNA 단위로 제시합니다.⟧');
  src('FNA washout calcitonin','수질암 시사',['Trimboli 등, Clin Endocrinol 2014 (병변 90개, 다기관 후향)','https://doi.org/10.1111/cen.12234']);
  src('Anti-TPO','자가면역 갑상선질환',SCH);src('Anti-Tg','자가면역 갑상선질환',SCH);
  src('TRAb','그레이브스병',HYPER,r=>{r[0]='[판정] 갑상선중독증 + TRAb 양성';r[2]='그레이브스병 확인. 음성이어도 매우 경한 그레이브스병은 배제되지 않음';});
@@ -1057,9 +1065,9 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  src(G,'말단비대증 평가 참고',ACRO,r=>{r[0]='[판정] OGTT 최저치 — 말단비대증 평가 참고 (이전 기준; IGF-1·임상 소견과 함께 해석)';});
  swap(G,'고감도 측정법',[['[판정] OGTT 최저치 — BMI <25 (2023 합의)','<',0,0.4,null,ACRO],['[판정] OGTT 최저치 — BMI ≥25 (2023 합의)','<',0,0.2,null,ACRO]]);
  src(G,'사전확률 낮음',GHD);src(G,'마키모렐린',GHD);
- note(G,'2023 합의는 전형적 소견이 있으면 IGF-1 >1.3×ULN으로 진단하고, OGTT는 진단이 불분명할 때 시행하며 BMI별 최저치를 고려하도록 합니다(측정법 의존). 마키모렐린은 원문에서 ≤2.8을 GHD로 봅니다. ITT 5.1과 글루카곤 3 기준은 원문에서 확인하지 못했습니다.');
+ note(G,'2023 합의는 전형적 소견이 있으면 IGF-1 >1.3×ULN으로 진단하고, OGTT는 진단이 불분명할 때 시행하며 BMI별 최저치를 고려하도록 합니다(측정법 의존). 마키모렐린은 ≤2.8을 GHD로 봅니다. ⟦ITT 5.1과 글루카곤 3 기준은 원문에서 확인하지 못했습니다.⟧');
  const P='Prolactin (PRL)';src(P,'줄기 압박',PRL);src(P,'프로락틴종 강하게',PRL);src(P,'거대프로락틴종',PRL);src(P,'고프로락틴혈증',PRL);
- note(P,'ES 2011이 인용한 비기능성 거대선종 226명 연구에서는 94 µg/L 초과가 프로락틴종을 구분했습니다(표의 100은 이에 가까운 값).');
+ note(P,'ES 2011이 인용한 비기능성 거대선종 226명 연구에서는 94 µg/L 초과가 프로락틴종을 구분했습니다⟦(표의 100은 이에 가까운 값)⟧.');
  src('FSH','조기난소부전',D('ESHRE 2024 조기난소부전 지침','10.1093/hropen/hoae065'));
  const C='Copeptin (CT-proAVP)',NE=D('Fenske 등, NEJM 2018','10.1056/NEJMoa1803760');
  src(C,'신성 요붕증',D('Timper 등, JCEM 2015','10.1210/jc.2014-4507'));src(C,'고장성 식염수 후(Na ≥150) — 일차성',NE);src(C,'고장성 식염수 후(Na ≥150) — 중추성',NE);
@@ -1072,14 +1080,14 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  src(K,'사실상 배제',HYPO,r=>{r[0]='[판정] 08–09시 — 부신기능저하 배제 가능성 높음';r[1]='>';r[2]=0;r[3]=15;});
  src(K,'최고치 — 정상 (구세대',PAI);src(K,'최고치 — 정상 (신세대',D('Javorsky 등, J Endocr Soc 2021','10.1210/jendso/bvab022'));
  src(K,'정상 억제',INC);src(K,'MACS',INC);src(K,'자정 혈청',CS08);
- note(K,'오전 코르티솔 구간을 ES 2016 뇌하수체저하증 지침(<3 시사, 3–15 자극검사, >15 배제 가능성 높음)에 맞췄습니다(이전 5–18). 자극검사 정상 기준은 측정법에 따라 다르며 신세대 측정법에서는 14–15 µg/dL가 제안되었습니다. 자정 혈청 기준은 깨어 있는 상태에서는 >7.5 µg/dL입니다.');
- note('Late-night salivary cortisol','ES 2008은 >145 ng/dL(4 nmol/L)를 제시하고, 2021 합의는 검사법별 참고범위를 쓰도록 합니다. 표의 100 ng/dL는 검사실 예시로 원문 대조하지 못했습니다.');
- note('Urinary free cortisol (UFC)','ES 2008은 고정 배수가 아니라 검사법별 상한 초과를 양성 기준으로 씁니다. 표의 ≥3배 기준은 원문 대조하지 못했습니다.');
+ note(K,'⟦오전 코르티솔 구간을 ES 2016 뇌하수체저하증 지침(<3 시사, 3–15 자극검사, >15 배제 가능성 높음)에 맞췄습니다(이전 5–18).⟧ 자극검사 정상 기준은 측정법에 따라 다르며 신세대 측정법에서는 14–15 µg/dL가 제안되었습니다. 자정 혈청 기준은 깨어 있는 상태에서는 >7.5 µg/dL입니다.');
+ note('Late-night salivary cortisol','ES 2008은 >145 ng/dL(4 nmol/L)를 제시하고, 2021 합의는 검사법별 참고범위를 쓰도록 합니다. ⟦표의 100 ng/dL는 검사실 예시로 원문 대조하지 못했습니다.⟧');
+ note('Urinary free cortisol (UFC)','ES 2008은 고정 배수가 아니라 검사법별 상한 초과를 양성 기준으로 씁니다. ⟦표의 ≥3배 기준은 원문 대조하지 못했습니다.⟧');
  const L='Aldosterone';
  src(L,'선별 조건 (면역측정',PA25);src(L,'선별 조건 (LC-MS/MS',PA25);src(L,'억제검사 생략',PA25);src(L,'(앙와위)',PA16);src(L,'완전 배제 아님',PA16,r=>{r[0]='[판정] 앙와위 생리식염수 부하 후 — PA 가능성 낮음 (완전 배제 아님)';});
  swap(L,'좌위 생리식염수',[['[판정] 좌위 생리식염수 부하 후 — PA 가능성 낮음 (면역측정)','<',0,7.8,null,PA25],['[판정] 좌위 생리식염수 부하 후 — PA 가능성 낮음 (LC-MS/MS)','<',0,5.8,null,PA25]]);
  swap(L,'카프토프릴',[['[판정] 카프토프릴 2시간 후 — PA 가능성 낮음 (면역측정, 레닌 억제 시에만 유효)','<',0,10,null,PA25],['[판정] 카프토프릴 2시간 후 — PA 가능성 낮음 (LC-MS/MS, 레닌 억제 시에만 유효)','<',0,7.5,null,PA25]]);
- note(L,'좌위 식염수(이전 >6)와 카프토프릴(이전 >11) 기준을 ES 2025 값으로 바꿨습니다. ES 2025는 앙와위 식염수 후 <5 ng/dL이어도 편측성 PA가 배제되지 않는다고 기술합니다. 카프토프릴 검사는 투여 후 PRA <1.0 ng/mL/h 또는 DRC <10 mU/L일 때만 해석합니다.');
+ note(L,'⟦좌위 식염수(이전 >6)와 카프토프릴(이전 >11) 기준을 ES 2025 값으로 바꿨습니다.⟧ ES 2025는 앙와위 식염수 후 <5 ng/dL이어도 편측성 PA가 배제되지 않는다고 기술합니다. 카프토프릴 검사는 투여 후 PRA <1.0 ng/mL/h 또는 DRC <10 mU/L일 때만 해석합니다.');
  src('Plasma renin activity (PRA)','레닌 억제',PA25);src('Direct renin concentration (DRC)','레닌 억제',PA25);
  src('Urinary aldosterone','경구 Na',PA16);note('Urinary aldosterone','ES 2016: <10 µg/24h이면 PA 가능성 낮음, >12(Mayo) 또는 >14(Cleveland Clinic)이면 가능성 매우 높음.');
  src('DHEA-S','안드로겐 분비종양',['McMaster Textbook — 고안드로겐증 감별 표','https://empendium.com/mcmtextbook/table/031_5077']);
@@ -1089,7 +1097,7 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  const T='Intact PTH (2세대; 절편 교차반응)';
  src(T,'KDIGO 2017',D('KDIGO 2017 CKD-MBD 지침 (권고 4.2.3)','10.1016/j.kisu.2017.04.001'));src(T,'원발성 부갑상선기능항진증',HYC);src(T,'부갑상선기능저하증',D('부갑상선기능저하증 진단 종설 (JBMR 2022)','10.1002/jbmr.4667'));
  const V='25(OH)D';src(V,'[판정] 결핍',VD11);src(V,'IOM 2011',D('IOM 2011 보고서 요약 (JCEM)','10.1210/jc.2010-2704'));src(V,'Endocrine Society 2011',VD11);src(V,'중증 결핍',['NIH ODS 비타민 D 자료','https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/']);
- note(V,'>150 ng/mL 독성 기준은 원문에서 확인하지 못했습니다. IOM은 >50 ng/mL부터 부작용 가능성을 우려하고, NIH는 지속적으로 >200 ng/mL이면 잠재적 독성으로 봅니다.');
+ note(V,'⟦>150 ng/mL 독성 기준은 원문에서 확인하지 못했습니다.⟧ IOM은 >50 ng/mL부터 부작용 가능성을 우려하고, NIH는 지속적으로 >200 ng/mL이면 잠재적 독성으로 봅니다.');
  src('1,25(OH)₂D','육아종성',D('비타민 D 매개 고칼슘혈증 종설 (Endocr Rev 2016)','10.1210/er.2016-1070'));
  src('FGF23 (intact)','FGF23 매개성 시사',D('일본 전국조사 (Endocr J 2015)','10.1507/endocrj.EJ15-0275'));
  src('FNA washout PTH','부갑상선 조직',D('Postgrad Med 2025 (절단값 99.5 ng/L)','10.1080/00325481.2025.2506983'));note('FNA washout PTH','다른 연구의 절단값은 245, 436.5 pg/mL 등으로 차이가 큽니다. 혈청 PTH와의 비(>1)도 함께 보십시오.');
@@ -1107,19 +1115,19 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  all('Insulin',HG);all('Proinsulin',HG);
  const C=f('C-peptide').r.filter(r=>r[0].startsWith('['));if(C.length!==3)throw Error('V20 C-peptide');C.forEach((r,i)=>{while(r.length<5)r.push(null);r[5]=i?S2:HG;});
  all('Gastrin',M('가스트린종','gastrointestinal-disorders/tumors-of-the-gastrointestinal-tract/gastrinoma'));
- note('Gastrin','원문에서 확인한 것은 증상이 합당할 때 >1,000 pg/mL이면 진단적이라는 기준입니다. 위산 pH <2와 10×ULN 조건, 세크레틴 검사 기준은 대조하지 못했습니다.');
- note('Glucagon','Merck Manual은 글루카곤종 환자 대부분이 >1,000 pg/mL라고 기술합니다. 표의 >500은 원문 대조하지 못했습니다.');
- note('5-HIAA','Merck Manual은 정상 <10 mg/일, 카르시노이드 증후군은 대개 >50 mg/일로 기술합니다. 표의 >25는 원문 대조하지 못했습니다.');
+ note('Gastrin','증상이 합당할 때 >1,000 pg/mL이면 진단적입니다. ⟦원문에서 확인한 것은 이 기준뿐입니다.⟧ ⟦위산 pH <2와 10×ULN 조건, 세크레틴 검사 기준은 대조하지 못했습니다.⟧');
+ note('Glucagon','Merck Manual은 글루카곤종 환자 대부분이 >1,000 pg/mL라고 기술합니다. ⟦표의 >500은 원문 대조하지 못했습니다.⟧');
+ note('5-HIAA','Merck Manual은 정상 <10 mg/일, 카르시노이드 증후군은 대개 >50 mg/일로 기술합니다. ⟦표의 >25는 원문 대조하지 못했습니다.⟧');
  const N='Sodium Na';
  ['저나트륨혈증','중등도 이상 저나트륨혈증','심한 저나트륨혈증','경증 저나트륨혈증','중등도 저나트륨혈증'].forEach(k=>src(N,'[판정] '+k,NA));src(N,'[판정] 고나트륨혈증',M('고나트륨혈증',E+'hypernatremia'));
  all('Potassium K',M('저칼륨혈증',E+'hypokalemia'));
  all('Total calcium Ca',CA);f('Total calcium Ca').r.forEach(r=>{if(r[0].includes('중증 고칼슘혈증')){r[1]='≥';}if(r[0].includes('중등도 고칼슘혈증')){r[1]='TEXT';r[2]='12 이상 14 mg/dL 미만 (3.0–3.5 mmol/L)';r[3]=0;}});
  const P='Phosphorus phosphate';src(P,'[판정] 저인산혈증',M('저인산혈증',E+'hypophosphatemia'));src(P,'[판정] 중증 저인산혈증',M('저인산혈증',E+'hypophosphatemia'));src(P,'[판정] 고인산혈증',M('고인산혈증',E+'hyperphosphatemia'));
  const G='Magnesium Mg',MG=M('저마그네슘혈증',E+'hypomagnesemia');src(G,'[판정] 저마그네슘혈증',MG,r=>{r[3]=1.8;});src(G,'[판정] 심한 저마그네슘혈증',MG,r=>{r[3]=1.25;});
- note(G,'판정 기준을 Merck Manual 값으로 맞췄습니다(이전 <1.7, <1.2). 참고범위 하한과 다를 수 있으니 검사실 기준을 우선하십시오.');
+ note(G,'⟦판정 기준을 Merck Manual 값으로 맞췄습니다(이전 <1.7, <1.2).⟧ 판정 기준은 참고범위 하한과 다를 수 있으니 검사실 기준을 우선하십시오.');
  const F='Glucose FPG';src(F,'[판정] 공복 정상',S2);src(F,'[판정] 공복혈당장애',S2);src(F,'[판정] 당뇨병',S2);src(F,'[판정] 당뇨병 치료 중 저혈당 경고',S6);src(F,'[판정] 임상적으로 중요한 저혈당',S6);
  all('HbA1c',S2);f('HbA1c').r.find(r=>r[0].startsWith('[목표]'))[5]=S6;
- const L='원문은 2026년판입니다. 2026-12-14에 나온 2027년판과는 아직 대조하지 못했습니다.';note(F,L);note('HbA1c',L);note('C-peptide','당뇨 분류 기준의 '+L);
+ const L='⟦원문은 2026년판입니다.⟧ ⟦2026-12-14에 나온 2027년판과는 아직 대조하지 못했습니다.⟧';note(F,L);note('HbA1c',L);note('C-peptide','⟦당뇨 분류 기준의 '+L.replace(/[⟦⟧]/g,'')+'⟧');
  ['GAD65 antibody','IA-2 antibody','ZnT8 antibody','IAA','Islet cell antibody (ICA)'].forEach(k=>all(k,S2));
  src('Insulin receptor antibody','[판정] B형 인슐린저항성 증후군',D('B형 인슐린저항성 종설 (2016)','10.1097/MED.0000000000000263'));
  all('Sulfonylurea meglitinide screen',HG);
@@ -1139,30 +1147,30 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
   RH=M('횡문근융해증','genitourinary-disorders/acute-kidney-injury/rhabdomyolysis'),AL=M('대사성 알칼리증','endocrine-and-metabolic-disorders/acid-base-regulation-and-disorders/metabolic-alkalosis'),
   MG=D('중증근무력증 종설 (Nat Rev Dis Primers 2019)','10.1038/s41572-019-0079-y'),AE=D('자가면역 뇌염 항체 종설 (Diagnostics 2023)','10.3390/diagnostics13152589'),PH=D('5차 PHPT 국제 워크숍 지침 (JBMR 2022)','10.1002/jbmr.4677');
  src('Total testosterone','남 성선기능저하',T18);all('SHBG',T18);
- note('Total testosterone','ES 2018은 TRT 목표를 "정상 중간 범위"로만 제시하며 400–700이라는 수치는 원문에서 확인하지 못했습니다. 264 ng/dL는 CDC 표준화 검사법에 적용되는 하한입니다.');
- note('Free testosterone','ES 2018은 유리 테스토스테론의 공통 절단값을 제시하지 않고 검사실별 범위를 쓰도록 합니다. 표의 64 pg/mL는 원문 대조하지 못했습니다.');
+ note('Total testosterone','ES 2018은 TRT 목표를 "정상 중간 범위"로만 제시합니다. ⟦400–700이라는 수치는 원문에서 확인하지 못했습니다.⟧ 264 ng/dL는 CDC 표준화 검사법에 적용되는 하한입니다.');
+ note('Free testosterone','ES 2018은 유리 테스토스테론의 공통 절단값을 제시하지 않고 검사실별 범위를 쓰도록 합니다. ⟦표의 64 pg/mL는 원문 대조하지 못했습니다.⟧');
  src('hCG (total β)','판별 구역',['AAFP 2020 자궁외임신','https://www.aafp.org/pubs/afp/issues/2020/0515/p599.html']);
  all('CSF hypocretin-1 (orexin-A)',D('Mignot 등, Arch Neurol 2002','10.1001/archneur.59.10.1553'));
  all('BNP',NP);all('NT-proBNP',NP);
  src('Uric acid','포화 농도',M('통풍','musculoskeletal-and-connective-tissue-disorders/crystal-induced-arthritides/gout'));src('Uric acid','치료목표',D('ACR 2020 통풍 지침','10.1002/acr.24180'));
  all('CK CPK',RH);all('Urine myoglobin',RH);
  all('Total cholesterol',ATP);all('HDL-C',ATP);src('Triglycerides TG','현저 증가',A26);all('Triglycerides TG',ATP);
- note('LDL-C','ESC/EAS 2025 업데이트는 2019년의 LDL-C 목표를 바꾸지 않았습니다. 목표 수치 자체는 원문 표로 대조하지 못했습니다.');
+ note('LDL-C','ESC/EAS 2025 업데이트는 2019년의 LDL-C 목표를 바꾸지 않았습니다. ⟦목표 수치 자체는 원문 표로 대조하지 못했습니다.⟧');
  all('UACR',KD);all('eGFR',KD);
  src('Lp(a)','대표 판정',A26,r=>{r[0]='[판정] 위험증강 인자 (ACC/AHA 2026)';});note('Lp(a)','ACC/AHA 2026은 ≥250 nmol/L이면 장기 위험이 2배 이상이라고 봅니다. ESC/EAS 2025의 위험증강 기준은 >105 nmol/L(>50 mg/dL)로 다릅니다.');
- src('ApoB','대표 판정',A26,r=>{r[0]='[판정] 위험증강 인자 (ACC/AHA 2026)';r[2]=120;});note('ApoB','위험증강 기준을 ACC/AHA 2026의 ≥120 mg/dL로 바꿨습니다(이전 ≥130). 지침 본문이 아니라 요약 발표자료로 확인했습니다.');
+ src('ApoB','대표 판정',A26,r=>{r[0]='[판정] 위험증강 인자 (ACC/AHA 2026)';r[2]=120;});note('ApoB','⟦위험증강 기준을 ACC/AHA 2026의 ≥120 mg/dL로 바꿨습니다(이전 ≥130). 지침 본문이 아니라 요약 발표자료로 확인했습니다.⟧');
  const CR=H.filter(h=>h.en.includes('High sensitivity CRP'));if(CR.length!==1)throw Error('V21 CRP');put(CR[0].r.find(r=>r[0].includes('심혈관 위험 증가')),A26);
- const U='Merck Manual은 신증후군을 ≥3 g/일(또는 단회뇨 비 ≥3)로 정의합니다. 표의 3,500 기준은 원문 대조하지 못했습니다.';note('UPCR',U);note('24h urine protein',U);
+ const U='Merck Manual은 신증후군을 ≥3 g/일(또는 단회뇨 비 ≥3)로 정의합니다. ⟦표의 3,500 기준은 원문 대조하지 못했습니다.⟧';note('UPCR',U);note('24h urine protein',U);
  all('Urine RBC',D('AUA/SUFU 2020 현미경적 혈뇨 지침','10.1097/JU.0000000000001297'));
  all('Cellular casts',M('급성 신손상','genitourinary-disorders/acute-kidney-injury/acute-kidney-injury-aki'));
  all('24h urine citrate',['24시간 요 결석검사 해석 표 (PMC3387413)','https://pmc.ncbi.nlm.nih.gov/articles/PMC3387413/table/T2']);
- note('Urine oxalate','다른 종설 표는 상한을 45 mg/일로 제시합니다. 표의 >40은 원문 대조하지 못했습니다.');
+ note('Urine oxalate','다른 종설 표는 상한을 45 mg/일로 제시합니다. ⟦표의 >40은 원문 대조하지 못했습니다.⟧');
  src('Spot urine sodium','SIAD',D('유럽 3개 학회 2014 저나트륨혈증 지침 (6.3)','10.1530/EJE-13-1020'));
- note('Spot urine sodium','유럽 지침은 저나트륨혈증에서 요 Na ≤30 mmol/L이면 유효동맥혈량 감소를 시사한다고 봅니다. Merck Manual은 FENa <1% 신전성, >1% 세뇨관 손상으로 구분합니다. 표의 <20과 >2%는 원문 대조하지 못했습니다.');
- note('Spot urine potassium','Merck Manual은 24시간 요 K 15 mmol/L를 경계로 신장 소실과 신외 소실을 나눕니다. 요 K/Cr 13 mEq/g은 원문 대조하지 못했습니다.');
+ note('Spot urine sodium','유럽 지침은 저나트륨혈증에서 요 Na ≤30 mmol/L이면 유효동맥혈량 감소를 시사한다고 봅니다. Merck Manual은 FENa <1% 신전성, >1% 세뇨관 손상으로 구분합니다. ⟦표의 <20과 >2%는 원문 대조하지 못했습니다.⟧');
+ note('Spot urine potassium','Merck Manual은 24시간 요 K 15 mmol/L를 경계로 신장 소실과 신외 소실을 나눕니다. ⟦요 K/Cr 13 mEq/g은 원문 대조하지 못했습니다.⟧');
  all('Spot urine chloride',AL);all('Urine urea nitrogen',D('Carvounis 등, Kidney Int 2002','10.1046/j.1523-1755.2002.00683.x'));
  src('Urine calcium creatinine ratio','청소율비',D('Christensen 등, Clin Endocrinol 2008','10.1111/j.1365-2265.2008.03259.x'));
- note('Urine calcium creatinine ratio','원문에서 최적 절단값은 <0.0115(민감도 80%, 특이도 88%)였습니다. <0.020은 FHH의 98%를 포함하지만 PHPT의 35%도 포함하므로, 이 구간은 CASR 유전자 검사로 확인합니다.');
+ note('Urine calcium creatinine ratio','FHH 감별의 청소율비(CCCR) 최적 절단값은 <0.0115(민감도 80%, 특이도 88%)였습니다. <0.020은 FHH의 98%를 포함하지만 PHPT의 35%도 포함하므로, 이 구간은 CASR 유전자 검사로 확인합니다.');
  all('24h urine calcium',PH);
  all('AQP4 IgG',D('NMOSD 국제 진단기준 2015','10.1212/WNL.0000000000001729'));all('MOG IgG',D('MOGAD 국제 진단기준 2023','10.1016/S1474-4422(22)00431-8'));
  all('AChR antibody',MG);all('MuSK antibody',MG);all('LGI1 antibody',AE);all('CASPR2 antibody',AE);
@@ -1181,27 +1189,27 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
   THR=M('혈전성향 개요',B+'thrombotic-disorders/overview-of-thrombotic-disorders'),LIV=M('간·담도 검사','hepatic-and-biliary-disorders/testing-for-hepatic-and-biliary-disorders/laboratory-tests-of-the-liver-and-gallbladder'),
   PAN=M('급성 췌장염','gastrointestinal-disorders/pancreatitis/acute-pancreatitis'),CEL=M('셀리악병','gastrointestinal-disorders/malabsorption-syndromes/celiac-disease'),MPN=D('ET 2024 업데이트 (JAK2·CALR·MPL)','10.1002/ajh.27216');
  src('Platelets PLT','혈소판감소증',PLT);src('Platelets PLT','자발출혈 위험 증가 — 긴급 평가',PLT);
- note('Platelets PLT','AAFP 2022는 >50이면 대개 무증상, 20–50이면 경한 피부 출혈, <10이면 심한 출혈 위험이 높다고 봅니다. 경증·중등도·중증 구간(100, 50)은 원문 대조하지 못했습니다.');
+ note('Platelets PLT','AAFP 2022는 >50이면 대개 무증상, 20–50이면 경한 피부 출혈, <10이면 심한 출혈 위험이 높다고 봅니다. ⟦경증·중등도·중증 구간(100, 50)은 원문 대조하지 못했습니다.⟧');
  all('MCV',ANE);all('MCHC',ANE);
  ['호중구감소증 (통상 기준)','중등도 이상 호중구감소증','중증 호중구감소증','경증 호중구감소증','중등도 호중구감소증'].forEach(k=>src('ANC',k,NEU));
  src('ALC','성인 림프구감소증',M('림프구감소증',B+'leukopenias/lymphocytopenia'));all('Eosinophils',EO);
  all('Schistocytes',D('ICSH 2021 분열적혈구 권고','10.1111/ijlh.13682'));
  all('AST GOT',LIV);all('Amylase',PAN);all('Lipase',PAN);all('Iron Fe',IDA);all('TIBC',IDA);
- src('TSAT','유전성 혈색소침착증 평가',HH);note('TSAT','Merck Manual은 철결핍에서 TSAT <15%(대개 <10%)를 제시합니다. 표의 <20%는 원문 대조하지 못했습니다.');
+ src('TSAT','유전성 혈색소침착증 평가',HH);note('TSAT','Merck Manual은 철결핍에서 TSAT <15%(대개 <10%)를 제시합니다. ⟦표의 <20%는 원문 대조하지 못했습니다.⟧');
  src('Ferritin','철결핍 의심',IDA);src('Ferritin','HLH 진단요소 중 하나',D('HLH 기준 다기관 검증 2025','10.1111/joim.20065'));src('Ferritin','현저한 고페리틴혈증',HH);
- note('Ferritin','Merck Manual은 <30 ng/mL을 철결핍에 특이적이라고 보고, 염증·감염·종양에서는 100 ng/mL까지도 철결핍과 양립할 수 있다고 봅니다. <15와 <45 기준은 원문 대조하지 못했습니다.');
+ note('Ferritin','Merck Manual은 <30 ng/mL을 철결핍에 특이적이라고 보고, 염증·감염·종양에서는 100 ng/mL까지도 철결핍과 양립할 수 있다고 봅니다. ⟦<15와 <45 기준은 원문 대조하지 못했습니다.⟧');
  all('Haptoglobin',HEM);all('LDH',HEM);all('DAT direct Coombs',HEM);all('IAT indirect Coombs',HEM);
  all('PT',RARE);all('aPTT',RARE);all('INR',M('급성 간부전','hepatic-and-biliary-disorders/approach-to-the-patient-with-liver-disease/acute-liver-failure'));
  ['II','V','VII','X','XI','XII','XIII'].forEach(k=>all('Factor '+k+' activity',RARE));
  src('Factor VIII activity','중증 A형 혈우병',HA);src('Factor VIII activity','중등도 A형 혈우병',HA);src('Factor IX activity','중증 B형 혈우병',HA);src('Factor IX activity','중등도 B형 혈우병',HA);
- ['Factor VIII activity','Factor IX activity'].forEach(k=>note(k,'Merck Manual은 경증을 5–49%로 제시합니다. 표의 40% 상한은 원문 대조하지 못했습니다.'));
+ ['Factor VIII activity','Factor IX activity'].forEach(k=>note(k,'Merck Manual은 경증을 5–49%로 제시합니다. ⟦표의 40% 상한은 원문 대조하지 못했습니다.⟧'));
  ['Antithrombin activity','Protein C activity','Free protein S antigen','Factor V Leiden F5','F2 G20210A'].forEach(k=>all(k,THR));
  all('HbA2',M('지중해빈혈',B+'anemias-caused-by-hemolysis/thalassemias'));all('G6PD activity',M('G6PD 결핍',B+'anemias-caused-by-hemolysis/glucose-6-phosphate-dehydrogenase-g6pd-deficiency'));
  all('RBC pyruvate kinase',D('PK 결핍 종설 2022','10.2147/JBM.S353907'));
  ['JAK2 V617F','CALR mutation','MPL mutation'].forEach(k=>all(k,MPN));all('BCR::ABL1',D('CML 2025 업데이트','10.1002/ajh.27443'));
  all('PNH flow cytometry',M('발작성 야간혈색소뇨증',B+'anemias-caused-by-hemolysis/paroxysmal-nocturnal-hemoglobinuria-pnh'));
  ['Indirect bilirubin','Ammonia','AMA M2','ASMA','Anti-LKM1'].forEach(k=>all(k,LIV));['tTG IgA','EMA IgA','DGP IgG'].forEach(k=>all(k,CEL));
- note('Alpha-1 antitrypsin','Merck Manual은 면역확산법 <80 mg/dL, 비탁법 <50 mg/dL를 제시하지만 µmol/L 환산값이 본문과 요약에서 서로 달라 표의 <11 µmol/L는 대조 완료로 표시하지 않았습니다.');
+ note('Alpha-1 antitrypsin','Merck Manual은 면역확산법 <80 mg/dL, 비탁법 <50 mg/dL를 제시합니다. ⟦µmol/L 환산값이 본문과 요약에서 서로 달라 표의 <11 µmol/L는 대조 완료로 표시하지 않았습니다.⟧');
 })();
 // V23: 체액·유전자 판정 기준 원문 대조 (2026-12-26)
 (()=>{
@@ -1218,13 +1226,13 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
   WHO5=D('WHO 5판 골수종양 분류 2022','10.1038/s41375-022-01613-1'),AML=M('급성골수성백혈병',B+'leukemias/acute-myeloid-leukemia-aml'),CH=D('클론성 조혈 종설 2019','10.1016/j.revmed.2019.05.005'),
   CLN=D('EuroClonality/BIOMED-2 2012','10.1038/leu.2012.246'),BR=D('난소암 유전검사 종설 2020','10.1016/j.bpobgyn.2020.01.005'),LY=D('Lynch 증후군 진료지침 2024 (체코)','10.48095/ccko2024384'),SDH=D('SDHx 국제 합의 2021','10.1038/s41574-021-00492-3'),MODY=D('MODY 종설 2022','10.1111/jdi.13860');
  all('Pleural protein',PE);all('Pleural LDH',PE);
- note('Pleural protein','Merck Manual은 경계값을 포함해 ≥0.5로 적습니다.');note('Pleural LDH','Merck Manual은 경계값을 포함해 LDH 비 ≥0.6, 흉수 LDH ≥혈청 상한의 2/3로 적습니다.');
- note('Pleural pH','Merck Manual은 pH <7.20을 폐렴연관 흉수의 불량 예후인자이자 배액 고려 소견으로 제시합니다. BTS 2023 원문의 ≤7.2 표기는 확인하지 못했습니다.');
+ note('Pleural protein','⟦Merck Manual은 경계값을 포함해 ≥0.5로 적습니다.⟧');note('Pleural LDH','⟦Merck Manual은 경계값을 포함해 LDH 비 ≥0.6, 흉수 LDH ≥혈청 상한의 2/3로 적습니다.⟧');
+ note('Pleural pH','Merck Manual은 pH <7.20을 폐렴연관 흉수의 불량 예후인자이자 배액 고려 소견으로 제시합니다. ⟦BTS 2023 원문의 ≤7.2 표기는 확인하지 못했습니다.⟧');
  all('Ascites albumin',ASC);all('Ascites cell count',SBP);all('Ascites PMN',SBP);all('Ascites culture',SBP);
- ['Ascites cell count','Ascites PMN'].forEach(k=>note(k,'Merck Manual은 경계값을 포함하지 않고 >250 cells/µL로 적습니다.'));
+ ['Ascites cell count','Ascites PMN'].forEach(k=>note(k,'⟦Merck Manual은 경계값을 포함하지 않고 >250 cells/µL로 적습니다.⟧'));
  all('Synovial crystals',M('관절 증상 평가',MS+'approach-to-the-patient-with-joint-symptoms/evaluation-of-the-patient-with-joint-symptoms'));all('Synovial culture',SA);
  src('Synovial WBC','감염성 관절염 의심 — 낮아도 배제 못함',SA);
- note('Synovial WBC','비염증성/염증성 구분값은 출처마다 다릅니다. Merck Manual은 비염증성 200–1,000, 염증성 1,000–50,000, 감염성 5,000 – >100,000 cells/µL로 제시해 표의 2,000 경계와 다릅니다.');
+ note('Synovial WBC','비염증성/염증성 구분값은 출처마다 다릅니다. Merck Manual은 비염증성 200–1,000, 염증성 1,000–50,000, 감염성 5,000 – >100,000 cells/µL로 제시합니다. ⟦표의 2,000 경계와 다릅니다.⟧');
  all('CSF OCB',D('McDonald 기준 2017','10.1016/S1474-4422(17)30470-2'));
  all('Drain amylase',D('ISGPS 2016 췌장루 정의','10.1016/j.surg.2016.11.014'));all('Drain bilirubin',D('ISGLS 2011 담즙누출 정의','10.1016/j.surg.2010.12.002'));
  all('Fecal calprotectin',D('칼프로텍틴 메타분석 2023','10.1111/apt.17754'));all('FIT',GIB);all('Guaiac FOBT',GIB);
@@ -1237,14 +1245,14 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  note('Pleural amylase','379명 연구(Arch Intern Med 2001)는 흉수 아밀라아제의 일상적 측정이 원인 감별에 도움이 되지 않았다고 보고했습니다.');
  all('CSF amyloid beta 42',AD);all('CSF total tau',AD);all('CSF neurofilament light',D('신경필라멘트 종설 2018','10.1038/s41582-018-0058-z'));
  all('CSF RT-QuIC',D('RT-QuIC 진단 성능 2020','10.1212/WNL.0000000000010086'));all('CSF 14-3-3',M('크로이츠펠트-야코프병',N+'prion-diseases/creutzfeldt-jakob-disease-cjd'));
- all('CSF serum albumin quotient',D('알부민 비율 연령별 상한 2016','10.1515/cclm-2015-0253'));note('CSF serum albumin quotient','이 연구는 연령별 상한을 (나이/25)+8 (×10⁻³)로 제안합니다. 기존 상한보다 높습니다.');
+ all('CSF serum albumin quotient',D('알부민 비율 연령별 상한 2016','10.1515/cclm-2015-0253'));note('CSF serum albumin quotient','한 연구는 연령별 상한을 (나이/25)+8 (×10⁻³)로 제안합니다. 기존 상한보다 높습니다.');
  all('HFE genotyping',D('ACG 2019 혈색소침착증','10.14309/ajg.0000000000000315'));all('UGT1A1 genotype',D('UGT1A1 변이 종설 2022','10.1002/kjm2.12579'));
  ['FLT3 ITD TKD','IDH1 mutation','IDH2 mutation','RUNX1 mutation','CBFB::MYH11'].forEach(k=>all(k,AML));
  ['NPM1 mutation','CEBPA mutation','TP53 mutation','SF3B1 mutation','SRSF2 mutation','U2AF1 mutation','EZH2 mutation','KIT mutation','CSF3R mutation','PML::RARA','RUNX1::RUNX1T1','KMT2A rearrangement'].forEach(k=>all(k,WHO5));
  ['ASXL1 mutation','TET2 mutation','DNMT3A mutation'].forEach(k=>all(k,CH));
  note('CSF3R mutation','WHO 5판은 만성호중구백혈병의 60% 이상에서 검출된다고 봅니다. 음성이어도 배제할 수 없습니다.');
  all('MYD88 L265P',D('발덴스트롬 2025 업데이트','10.1002/ajh.27666'));note('MYD88 L265P','환자의 90% 이상에서 검출되지만 IgM MGUS에서도 흔하며, 진단 필수 조건은 아닙니다.');
- all('IGH clonality',CLN);all('TCR clonality',CLN);all('Measurable residual disease MRD',D('ELN 2021 AML MRD 합의','10.1182/blood.2021013626'));note('Measurable residual disease MRD','링크된 합의문은 AML에 한정됩니다. ALL·다발골수종 기준은 대조하지 못했습니다.');
+ all('IGH clonality',CLN);all('TCR clonality',CLN);all('Measurable residual disease MRD',D('ELN 2021 AML MRD 합의','10.1182/blood.2021013626'));note('Measurable residual disease MRD','⟦링크된 합의문은 AML에 한정됩니다.⟧ ⟦ALL·다발골수종 기준은 대조하지 못했습니다.⟧');
  all('BRCA1 germline',BR);all('BRCA2 germline',BR);['MLH1','MSH2','MSH6','PMS2'].forEach(k=>all(k+' germline',LY));
  all('APC germline',D('선종성 용종증 종설 2025','10.1007/s10689-025-00460-0'));all('RET germline',D('MEN2 종설 2010','10.1016/j.beem.2010.02.001'));all('MEN1 germline',D('MEN1 권고안 2025','10.1016/S2213-8587(25)00119-6'));
  all('VHL germline',D('VHL 종설 2017','10.15586/jkcvhl.2017.88'));all('SDHB germline',SDH);all('SDHD germline',SDH);all('LDLR germline',D('FH 유전검사 JACC 전문가 합의 2018','10.1016/j.jacc.2018.05.044'));
@@ -1269,10 +1277,10 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  note('Anti-La SSB','쇼그렌병 분류기준에서 점수가 부여되는 항체는 항-Ro(SSA)뿐입니다.');
  all('Anti-RNP',D('혼합결합조직병 종설 2018','10.1016/j.medcli.2017.06.066'));
  ['aCL','Anti-beta2GPI','Lupus anticoagulant'].forEach(k=>all(k,APS));
- ['aCL','Anti-beta2GPI'].forEach(k=>note(k,'≥12주 지속 기준은 확인했으나 중등도/고역가 기준값은 원문 대조하지 못했습니다.'));
+ ['aCL','Anti-beta2GPI'].forEach(k=>note(k,'12주 이상 지속 양성인지 확인해야 합니다. ⟦중등도/고역가 기준값은 원문 대조하지 못했습니다.⟧'));
  all('Specific IgE',IGE);note('Specific IgE','비알레르기 성인 20명 중 7명(35%)에서도 0.35 kU/L 기준으로 하나 이상의 알레르겐에 양성이었습니다. 감작과 임상 알레르기를 구분해야 합니다.');
  all('Tryptase',D('트립타제 합의식 검증 2017','10.1111/all.13226'));note('Tryptase','수술 전후 아나필락시스에서 이 식의 민감도 78%, 특이도 91%, 음성예측도 44%입니다. 음성이어도 배제할 수 없습니다.');
- all('IgG subclass 4',D('IgG4 관련 질환 포괄 진단기준 2011','10.1007/s10165-011-0571-z'));note('IgG subclass 4','2011년 원문 초록은 >135 mg/dL로 적습니다. 2020년 개정판은 대조하지 못했습니다.');
+ all('IgG subclass 4',D('IgG4 관련 질환 포괄 진단기준 2011','10.1007/s10165-011-0571-z'));note('IgG subclass 4','⟦2011년 원문 초록은 >135 mg/dL로 적습니다.⟧ ⟦2020년 개정판은 대조하지 못했습니다.⟧');
  all('CH50',U('Mayo Clinic Labs — COM (CH50)','https://www.mayocliniclabs.com/test-catalog/overview/8167'));all('AH50',U('Mayo Clinic Labs — AH50','https://www.mayocliniclabs.com/test-catalog/overview/88676'));
  note('AH50','검체 보관 온도에 따른 분해로도 위저하가 생길 수 있습니다. CH50과 함께 해석합니다.');
  ['Anti-topoisomerase I Scl-70','Anticentromere CENP-B','Anti-RNA polymerase III'].forEach(k=>all(k,SSC));note('Anti-RNA polymerase III','미만형 피부침범, 신장위기, 암과의 연관이 알려져 있습니다.');
@@ -1283,24 +1291,24 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  ['AFP','CEA','CA19-9','CA125','CA15-3','PSA'].forEach(k=>all(k,TM));all('NSE',D('NSE 바이오마커 종설 2015','10.1007/978-94-017-7215-0_9'));all('CYFRA21-1',D('CYFRA 21-1 메타분석 2004','10.1038/sj.bjc.6601851'));
  note('NSE','적혈구와 혈소판에도 NSE가 있어 용혈 시 위상승합니다(<a href="https://doi.org/10.1080/00365513.2024.2359091" target="_blank" rel="noopener">용혈 보정 연구 2024</a>).');
  src('EGFR tumor mutation','TKI 감수성 변이',LC);src('EGFR tumor mutation','내성·비전형 변이',D('Osimertinib 내성 종설 2025','10.3390/cancers17030459'));
- note('EGFR tumor mutation','exon 20 삽입의 통상 TKI 저반응은 <a href="https://doi.org/10.3390/ijms25115917" target="_blank" rel="noopener">2024년 종설</a>에서 확인했습니다. 대장암 행의 BRAF 관련 부분은 대조하지 못했습니다.');
+ note('EGFR tumor mutation','⟦exon 20 삽입의 통상 TKI 저반응은 <a href="https://doi.org/10.3390/ijms25115917" target="_blank" rel="noopener">2024년 종설</a>에서 확인했습니다.⟧ ⟦대장암 행의 BRAF 관련 부분은 대조하지 못했습니다.⟧');
  all('ALK rearrangement',CAP);all('ROS1 rearrangement',CAP);
  src('BRAF tumor mutation','갑상선',D('BRAF V600E 미결정 결절 메타분석 2017','10.1016/j.ejso.2016.11.003'));src('BRAF tumor mutation','흑색종·폐암',D('Dabrafenib+trametinib 흑색종 5년 2019','10.1056/NEJMoa1904059'));src('BRAF tumor mutation','대장암',D('MLH1 메틸화·BRAF 린치 선별 2010','10.2353/jmoldx.2010.090212'));
- note('BRAF tumor mutation','미결정 갑상선 결절에서 V600E의 특이도는 약 100%이지만 민감도는 40%여서 음성으로 암을 배제할 수 없습니다. 폐암 근거 임상시험은 V600E 환자만 대상으로 했습니다(<a href="https://doi.org/10.1016/S1470-2045(17)30679-4" target="_blank" rel="noopener">2017</a>). V600K는 흑색종에서 확인했습니다. 대장암의 예후 불량은 <a href="https://doi.org/10.1080/14737140.2023.2236794" target="_blank" rel="noopener">2023년 종설</a>에서 확인했습니다.');
+ note('BRAF tumor mutation','미결정 갑상선 결절에서 V600E의 특이도는 약 100%이지만 민감도는 40%여서 음성으로 암을 배제할 수 없습니다. 폐암 근거 임상시험은 V600E 환자만 대상으로 했습니다(<a href="https://doi.org/10.1016/S1470-2045(17)30679-4" target="_blank" rel="noopener">2017</a>). ⟦V600K는 흑색종에서 확인했습니다.⟧ ⟦대장암의 예후 불량은 <a href="https://doi.org/10.1080/14737140.2023.2236794" target="_blank" rel="noopener">2023년 종설</a>에서 확인했습니다.⟧');
  src('KRAS tumor mutation','대장암',RAS);src('KRAS tumor mutation','G12C 변이',D('Sotorasib+panitumumab 대장암 2023','10.1056/NEJMoa2308795'));note('KRAS tumor mutation','대장암의 G12C 억제제는 단독 효과가 제한적이어서 항EGFR 항체와 병용한 근거입니다.');
  src('NRAS tumor mutation','대장암',RAS);src('NRAS tumor mutation','갑상선',D('RAS 변이 결절 메타분석 2024','10.17179/excli2024-6975'));note('NRAS tumor mutation','미결정 갑상선 결절에서 RAS 변이 양성의 악성률은 약 58%입니다.');
- src('RET fusion','RET 융합 양성',D('RET 억제제 종설 2021','10.3390/cancers13174415'));note('RET fusion','2016년 연구는 산발성 수질암의 RET 변이를 약 40%로 제시하고, 진행·전이 환자에서는 더 흔하다고 보고해 표의 약 50%와 다릅니다(<a href="https://doi.org/10.1136/jmedgenet-2016-103833" target="_blank" rel="noopener">원문</a>).');
- src('MET exon 14 skipping','MET exon 14 건너뜀 변이',MET);src('MET exon 14 skipping','MET 증폭',MET);note('MET exon 14 skipping','위암의 MET 증폭은 원문 대조하지 못했습니다.');
+ src('RET fusion','RET 융합 양성',D('RET 억제제 종설 2021','10.3390/cancers13174415'));note('RET fusion','2016년 연구는 산발성 수질암의 RET 변이를 약 40%로 제시하고, 진행·전이 환자에서는 더 흔하다고 보고합니다(<a href="https://doi.org/10.1136/jmedgenet-2016-103833" target="_blank" rel="noopener">원문</a>).');
+ src('MET exon 14 skipping','MET exon 14 건너뜀 변이',MET);src('MET exon 14 skipping','MET 증폭',MET);note('MET exon 14 skipping','⟦위암의 MET 증폭은 원문 대조하지 못했습니다.⟧');
  all('NTRK fusion',D('ESMO NTRK 검출 권고 2019','10.1093/annonc/mdz204'));
  src('HER2 IHC ISH','HER2-low (유방)',D('ASCO-CAP 유방암 HER2 2023','10.1200/JCO.22.02864'));src('HER2 IHC ISH','위암',D('CAP/ASCP/ASCO 위식도암 HER2 2017','10.1200/JCO.2016.69.4836'));
  note('HER2 IHC ISH','ASCO-CAP 2023은 HER2-low를 별도 결과 범주로 만드는 것은 시기상조라고 보고, 약제 적응증 평가 목적으로 다룹니다.');
- src('PD-L1 IHC','비소세포폐암',D('ASCO 비소세포폐암 지침 2022','10.1200/JCO.22.00825'));src('PD-L1 IHC','기타 암종',D('Pembrolizumab PD-L1 동반진단 종설 2020','10.1208/s12248-020-00525-1'));note('PD-L1 IHC','ASCO 지침은 2026년 판이 나와 있으나 초록에 기준값이 없어 2022년 판으로 대조했습니다. 항체 클론별 차이는 대조하지 못했습니다.');
- all('MSI tumor',D('KEYNOTE-158 MSI-H 2020','10.1200/JCO.19.02105'));note('MSI tumor','5-FU 단독 보조요법의 이득이 없다는 근거는 <a href="https://doi.org/10.1200/JCO.2009.27.1825" target="_blank" rel="noopener">2010년 통합분석</a>에서 확인했습니다.');
+ src('PD-L1 IHC','비소세포폐암',D('ASCO 비소세포폐암 지침 2022','10.1200/JCO.22.00825'));src('PD-L1 IHC','기타 암종',D('Pembrolizumab PD-L1 동반진단 종설 2020','10.1208/s12248-020-00525-1'));note('PD-L1 IHC','⟦ASCO 지침은 2026년 판이 나와 있으나 초록에 기준값이 없어 2022년 판으로 대조했습니다.⟧ ⟦항체 클론별 차이는 대조하지 못했습니다.⟧');
+ all('MSI tumor',D('KEYNOTE-158 MSI-H 2020','10.1200/JCO.19.02105'));note('MSI tumor','⟦5-FU 단독 보조요법의 이득이 없다는 근거는 <a href="https://doi.org/10.1200/JCO.2009.27.1825" target="_blank" rel="noopener">2010년 통합분석</a>에서 확인했습니다.⟧');
  src('MMR IHC','MLH1/PMS2 동시 소실',D('MLH1 메틸화·BRAF 린치 선별 2010','10.2353/jmoldx.2010.090212'));
  note('MMR IHC','<b>주의:</b> 단독 PMS2 소실은 생식세포 변이 외에 MLH1 프로모터 메틸화로도 생깁니다. 자궁내막암 연구에서 8예 중 4예가 해당했습니다(<a href="https://doi.org/10.1097/PAS.0000000000000606" target="_blank" rel="noopener">2016</a>). 유전검사 전에 MLH1 메틸화 검사를 고려합니다.');
  all('Tumor mutational burden',D('KEYNOTE-158 TMB 2020','10.1016/S1470-2045(20)30445-9'));
- all('PIK3CA mutation',D('SOLAR-1 2019','10.1056/NEJMoa1813904'));note('PIK3CA mutation','SOLAR-1에서 3등급 이상 고혈당은 alpelisib군 36.6%, 위약군 0.7%였습니다. AKT 억제제는 이 자료에 포함되지 않습니다.');
- all('ESR1 mutation',D('EMERALD 2022','10.1200/JCO.22.00338'));note('ESR1 mutation','ctDNA 반복 검사 권고는 원문 대조하지 못했습니다.');
+ all('PIK3CA mutation',D('SOLAR-1 2019','10.1056/NEJMoa1813904'));note('PIK3CA mutation','SOLAR-1에서 3등급 이상 고혈당은 alpelisib군 36.6%, 위약군 0.7%였습니다. ⟦AKT 억제제는 이 자료에 포함되지 않습니다.⟧');
+ all('ESR1 mutation',D('EMERALD 2022','10.1200/JCO.22.00338'));note('ESR1 mutation','⟦ctDNA 반복 검사 권고는 원문 대조하지 못했습니다.⟧');
 })();
 // V25: 호흡기·영양·선천대사·약물농도 판정 기준 원문 대조 (2026-12-26)
 (()=>{
@@ -1313,7 +1321,7 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  const U=(t,u)=>[t,u],VT='nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/',PS='injuries-poisoning/poisoning/',BL='Inborn errors of metabolism — blood specialty tests',UR='Inborn errors of metabolism — urine specialty tests',PA='Plasma amino acids (quantitative)';
  const AB=M('산염기장애','endocrine-and-metabolic-disorders/acid-base-regulation-and-disorders/acid-base-disorders'),SP=U('StatPearls — ABG 결과에 따른 인공호흡기 조절','https://statpearls.com/point-of-care/161107'),AED=U('항경련제 농도 표 (PMC2730002, 표 3)','https://pmc.ncbi.nlm.nih.gov/articles/PMC2730002/table/T3'),NOR=U('노르웨이 항경련제 참고범위 개정 2018, 표 1','https://pmc.ncbi.nlm.nih.gov/articles/PMC5811172/table/t1-dddt-12-271'),
   CDC=U('CDC — 일산화탄소 중독 임상지침','https://cdc.gov/carbon-monoxide/hcp/clinical-guidance/'),CCD=D('뇌 크레아틴 결핍증후군 진단 2013','10.1016/j.ymgme.2013.04.006'),FAB=M('Fabry병','pediatrics/inherited-disorders-of-metabolism/fabry-disease'),TYR=D('제1형 티로신혈증 권고 2017','10.1038/gim.2017.101');
- all('Arterial pH',AB);all('PaCO2',SP);note('PaCO2','Merck Manual 산염기장애 항목은 >40 mmHg를 고탄산혈증, <38 mmHg를 저탄산혈증으로 적어 표의 45/35와 다릅니다.');
+ all('Arterial pH',AB);all('PaCO2',SP);note('PaCO2','Merck Manual 산염기장애 항목은 >40 mmHg를 고탄산혈증, <38 mmHg를 저탄산혈증으로 봅니다. ⟦표의 45/35와 다릅니다.⟧');
  all('PaO2',U('StatPearls — 저산소혈증 감별 (제1형 호흡부전)','https://www.ncbi.nlm.nih.gov/books/NBK526127/'));
  all('HCO3',AB);note('HCO3','Merck Manual은 대사성 산증 <24, 대사성 알칼리증 >28 mmol/L로 제시합니다.');
  src('Lactate','패혈성 쇼크 진단요소',M('패혈증·패혈성 쇼크','critical-care-medicine/sepsis-and-septic-shock/sepsis-and-septic-shock'));
@@ -1324,25 +1332,25 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  all('Homocysteine',D('국내 성인 호모시스테인 연구 2022','10.3803/EnM.2021.1202'));
  all('Tacrolimus',U('Mayo Clinic Labs — Tacrolimus','https://www.mayocliniclabs.com/test-catalog/Performance/35145'));note('Tacrolimus','2019년 제2차 합의문은 장기와 환자군별로 목표를 따로 제시합니다. 신이식에서는 4–12 ng/mL(가능하면 7–12)로 인용됩니다(<a href="https://doi.org/10.1186/s12882-023-03188-0" target="_blank" rel="noopener">2023년 연구</a>).');
  all('Cyclosporine',U('Mayo Clinic Labs — Cyclosporine','https://www.mayocliniclabs.com/test-catalog/overview/35143/cyclosporine-blood'));all('Vancomycin',D('ASHP/IDSA/PIDS/SIDP 반코마이신 지침 2020','10.1093/cid/ciaa303'));
- all('Digoxin',D('DECISION 시험 설계 2024','10.1002/ejhf.3428'));note('Digoxin','채혈 시점(투약 후 6–8시간)은 원문 대조하지 못했습니다.');
+ all('Digoxin',D('DECISION 시험 설계 2024','10.1002/ejhf.3428'));note('Digoxin','⟦채혈 시점(투약 후 6–8시간)은 원문 대조하지 못했습니다.⟧');
  all('Lithium',D('ISBD/IGSLI 리튬 권고 2019','10.1111/bdi.12805'));note('Lithium','반응은 좋으나 내약성이 나쁘면 0.40–0.60, 반응이 부족하고 내약성이 좋으면 0.80–1.00 mmol/L로 조정할 수 있습니다.');
  ['Valproate','Carbamazepine','Phenobarbital','Ethosuximide'].forEach(k=>all(k,AED));['Phenytoin','Lamotrigine'].forEach(k=>all(k,NOR));
  note('Lamotrigine','표의 3–15는 개정 전 범위이고, 2018년 개정 범위는 3–13 mg/L입니다. 영국 Epilepsy Society 검사실은 2.5–15 mg/L를 씁니다.');
- note('Levetiracetam','범위가 출처마다 다릅니다(노르웨이 5–41, 영국 Epilepsy Society 12–46 mg/L). 표의 10–40과 일치하는 원문은 찾지 못했습니다.');
+ note('Levetiracetam','범위가 출처마다 다릅니다(노르웨이 5–41, 영국 Epilepsy Society 12–46 mg/L). ⟦표의 10–40과 일치하는 원문은 찾지 못했습니다.⟧');
  note('Phenobarbital','노르웨이 개정 범위는 12–30 mg/L로 표보다 낮습니다.');
  all('Free phenytoin',U('Epilepsy Society 항경련제 농도 측정 안내','https://epilepsysociety.org.uk/sites/default/files/2026-05/TDM-FRM-SER-010_v3.0%20%281%29.pdf'));
- note('Theophylline','표의 5–15와 일치하는 원문을 찾지 못했습니다. Mayo Clinic Labs는 8–20, 미시간대·미시시피대 검사실은 10–20 µg/mL로 제시합니다.');
+ note('Theophylline','⟦표의 5–15와 일치하는 원문을 찾지 못했습니다.⟧ Mayo Clinic Labs는 8–20, 미시간대·미시시피대 검사실은 10–20 µg/mL로 제시합니다.');
  all('Acetaminophen',M('아세트아미노펜 중독',PS+'acetaminophen-poisoning'));all('Salicylate',U('OHSU 검사실 — Salicylate','https://www.ohsu.edu/lab-services/salicylate'));all('Lead',M('납 중독',PS+'lead-poisoning'));
  all('Voriconazole',D('Voriconazole 농도 모니터링 2008','10.1086/524669'));all('Carboxyhemoglobin',CDC);
- all('Methemoglobin',D('메트헤모글로빈혈증 종설 2008','10.1590/s0034-70942008000600011'));note('Methemoglobin','확진은 CO-oximetry로 합니다. 이 종설은 1.5% 초과에서 청색증이 나타난다고 적습니다.');
+ all('Methemoglobin',D('메트헤모글로빈혈증 종설 2008','10.1590/s0034-70942008000600011'));note('Methemoglobin','확진은 CO-oximetry로 합니다. ⟦이 종설은 1.5% 초과에서 청색증이 나타난다고 적습니다.⟧');
  src(PA,'페닐케톤뇨증(PKU)',D('유럽 PKU 지침 2017','10.1186/s13023-017-0685-2'));src(PA,'단풍당뇨증(MSUD)',D('MSUD 종설 2017','10.2147/TACG.S125962'));src(PA,'티로신혈증',TYR);src(PA,'고메티오닌혈증·호모시스틴뇨증',D('CBS 결핍 지침 2017','10.1007/s10545-016-9979-0'));
- note(PA,'PKU의 Phe/Tyr 비와 BH4 대사이상 감별, 요소회로 이상의 세부 아미노산 패턴은 원문 대조하지 못했습니다.');
+ note(PA,'⟦PKU의 Phe/Tyr 비와 BH4 대사이상 감별, 요소회로 이상의 세부 아미노산 패턴은 원문 대조하지 못했습니다.⟧');
  all('Free carnitine',D('카르니틴 수송 종설 2016','10.1016/j.bbamcr.2016.01.023'));all('Acylcarnitine profile',D('분지쇄 유기산뇨증 종설 2002','10.1053/siny.2001.0087'));
  note('Acylcarnitine profile','정상 결과로 지방산 산화장애를 배제할 수 없습니다. 근육병형 CPT II 결핍에서는 13명 중 5명이 횡문근융해 시에도 정상이었습니다(<a href="https://doi.org/10.1515/jpem-2023-0298" target="_blank" rel="noopener">2024</a>).');
  src(BL,'비오티니다제 (Biotinidase activity)',D('비오티니다제 결핍 변이 2001','10.1002/humu.1208'));src(BL,'초장쇄지방산 (Very long chain fatty acids)',D('부신백질이영양증 영상 종설 2021','10.1055/s-0041-1730937'));src(BL,'피탄산 (Phytanic acid)',D('Refsum병 종설 2002','10.1046/j.0022-3042.2002.00766.x'));
  src(BL,'프리스탄산 (Pristanic acid)',D('AMACR 결핍 증례·문헌고찰 2024','10.1002/jmd2.12437'));src(BL,'콜레스탄올 (Cholestanol)',D('뇌건황색종증 선별 연구 2026','10.1007/s11011-026-01827-7'));src(BL,'7-디하이드로콜레스테롤 (7-dehydrocholesterol)',D('SLOS 종설 2025','10.1016/j.gim.2025.101450'));
  src(BL,'알파갈락토시다제 A (Alpha-galactosidase A activity)',FAB);src(BL,'글루코세레브로시다제 (Glucocerebrosidase activity)',D('Gaucher병 종설 2017','10.3390/ijms18020441'));src(BL,'리소 GL1 (Lyso-GL1)',D('Lyso-Gb1 체계적 고찰 2020','10.3390/ijms21197159'));
- note(BL,'콜레스탄올이 정상인 뇌건황색종증도 보고되어(<a href="https://doi.org/10.1016/j.jacl.2024.04.128" target="_blank" rel="noopener">2024</a>), 정상 결과로 배제할 수 없습니다. 고전적 갈락토스혈증의 표준 진단은 적혈구 GALT 활성 측정입니다(<a href="https://doi.org/10.1007/s10545-006-0382-0" target="_blank" rel="noopener">2006</a>). 갈락토스-1-인산과 리소 Gb3 행은 원문 대조하지 못했습니다.');
+ note(BL,'콜레스탄올이 정상인 뇌건황색종증도 보고되어(<a href="https://doi.org/10.1016/j.jacl.2024.04.128" target="_blank" rel="noopener">2024</a>), 정상 결과로 배제할 수 없습니다. 고전적 갈락토스혈증의 표준 진단은 적혈구 GALT 활성 측정입니다(<a href="https://doi.org/10.1007/s10545-006-0382-0" target="_blank" rel="noopener">2006</a>). ⟦갈락토스-1-인산과 리소 Gb3 행은 원문 대조하지 못했습니다.⟧');
  src(UR,'요 유기산 (Urine organic acids profile)',D('분지쇄 유기산뇨증 종설 2002','10.1053/siny.2001.0087'));src(UR,'요 오로트산 (Urine orotic acid)',D('성인 요소회로 이상 종설 2007','10.1016/s0035-3787(07)92632-6'));src(UR,'요 숙시닐아세톤 (Urine succinylacetone)',TYR);src(UR,'요 호모젠티스산 (Urine homogentisic acid)',D('알캅톤뇨증 종설 2024','10.1038/s41572-024-00498-x'));
  src(UR,'요 글리코사미노글리칸 (Urine glycosaminoglycans)',D('뮤코다당증 진단 2020','10.3390/diagnostics10030172'));src(UR,'요 올리고당 (Urine oligosaccharides)',D('올리고당 축적질환 LC-MS/MS 2017','10.1002/rcm.7860'));src(UR,'요 크레아틴 (Urine creatine)',CCD);src(UR,'요 구아니디노아세트산 (Urine guanidinoacetate)',D('뇌 크레아틴 결핍증후군 종설 2007','10.1007/978-1-4020-6486-9_8'));
  note(UR,'요 크레아틴/Cr 비는 식이와 희석뇨로 위양성이 많고, 여성에서는 민감도가 낮습니다. 뮤코다당증 확진에는 효소 활성 검사가 필요합니다. 제1형 티로신혈증 권고는 혈액 숙시닐아세톤을 선별 표지자로 씁니다.');
@@ -1361,13 +1369,13 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
   EBV=M('감염성 단핵구증',ID+'herpesviruses/infectious-mononucleosis'),CMV=M('CMV 감염',ID+'herpesviruses/cytomegalovirus-cmv-infection'),TOX=M('톡소포자충증',ID+'extraintestinal-protozoa/toxoplasmosis'),MMR=U('CDC — MMRV 검사 안내','https://www.cdc.gov/chickenpox/downloads/MMRV-Testing-for-Clinicians.pdf'),
   SCR=D('쯔쯔가무시 ELISA 기준값 고찰 2019','10.1371/journal.pntd.0007158'),DEN=M('뎅기열',ID+'arboviruses-arenaviridae-and-filoviridae/dengue'),ARB=D('뎅기·지카·치쿤구니야 신경계 감염 종설 2023','10.1055/s-0043-1777104'),LES=D('HSV·VZV 병변 PCR 평가 2026','10.1128/jcm.00535-26');
  ['HBsAg','Anti-HBs','Anti-HBc','Anti-HBc IgM'].forEach(k=>all(k,CB));['HBV DNA','HBeAg','Anti-HBe'].forEach(k=>all(k,MB));['Anti-HCV','HCV RNA','HAV IgM','HAV IgG','HDV RNA'].forEach(k=>all(k,MV));
- note('HBsAg','B형간염 백신 접종 후 30일 이내에는 일시적으로 양성일 수 있습니다. 6개월 지속 기준은 이번 원문에서 확인하지 못했습니다.');note('Anti-HBs','CDC 페이지는 백신 접종 완료 후 >10 mIU/mL로 적습니다.');
+ note('HBsAg','B형간염 백신 접종 후 30일 이내에는 일시적으로 양성일 수 있습니다. ⟦6개월 지속 기준은 이번 원문에서 확인하지 못했습니다.⟧');note('Anti-HBs','⟦CDC 페이지는 백신 접종 완료 후 >10 mIU/mL로 적습니다.⟧');
  note('HAV IgG','Merck Manual은 IgG가 아니라 총 항-HAV를 기준으로 면역을 설명합니다.');
  all('HEV IgM',HEV);all('HEV RNA',HEV);note('HEV IgM','IgM은 약 12개월까지 지속될 수 있습니다.');
  all('HIV Ag/Ab',HIV);all('HIV viral load',HIV);all('RPR VDRL',SY);all('TPPA TPHA',SY);
  ['IGRA','MTB NAAT sputum','AFB smear sputum','Mycobacterial culture'].forEach(k=>all(k,TB));
  all('Galactomannan',GM);all('BAL galactomannan',GM);note('BAL galactomannan','혈액암 환자 메타분석은 BAL에서 지수 1.0을 가장 적절한 기준으로 제시합니다(민감도 75%, 특이도 96%).');
- src('Beta-D-glucan','Fungitell 양성',D('Fungitell·Wako 비교 2020','10.1371/journal.pone.0236095'));note('Beta-D-glucan','<60 음성 기준은 원문 대조하지 못했습니다.');
+ src('Beta-D-glucan','Fungitell 양성',D('Fungitell·Wako 비교 2020','10.1371/journal.pone.0236095'));note('Beta-D-glucan','⟦<60 음성 기준은 원문 대조하지 못했습니다.⟧');
  all('CMV PCR',CMV);all('CMV IgM',CMV);['EBV VCA IgM','EBV VCA IgG','EBNA IgG'].forEach(k=>all(k,EBV));
  all('EBV PCR',D('이식 후 EBV DNA 모니터링 종설 2002','10.1080/10428190290016971'));
  all('HSV blood PCR',D('HSV 혈청 DNA 연구 2002','10.1111/j.1346-8138.2002.tb00294.x'));note('HSV blood PCR','재발성 구순포진 환자 10명 중 7명에서도 혈청 DNA가 검출되었습니다. 혈액 PCR 양성만으로 전신 감염을 진단할 수 없습니다.');
@@ -1395,7 +1403,7 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  note('Pneumococcal urine antigen','비인두 보균 소아와 COPD 성인에서 위양성률이 21~54%로 보고되어 소아에는 권고하지 않습니다.');
  note('Leptospira PCR','발병 첫 주에는 혈액을 씁니다.');
  note('Norovirus stool PCR','회복 후에도 바이러스 배출이 지속될 수 있습니다.');
- note('Shigella stool PCR','표적이 EIEC와 겹친다는 문구는 이번 원문에서 확인하지 못했습니다.');
+ note('Shigella stool PCR','⟦표적이 EIEC와 겹친다는 문구는 이번 원문에서 확인하지 못했습니다.⟧');
  note('CMV IgM','Merck Manual은 IgM 양전을 새 감염의 근거로 설명합니다. EBV 감염이나 면역질환에서 위양성이 생길 수 있습니다(IDSA/ASM 2024).');
  note('VZV IgG','백신 접종 후 면역 확인을 위한 일상적 검사는 권고하지 않습니다.');
  all('Anti-HDV',D('D형간염 이중 반사검사 2023','10.1016/j.jhep.2023.02.041'));
@@ -1414,7 +1422,7 @@ Object.entries(V9).forEach(([i,rows])=>H[Number(i)].r.push(...rows));
  all('Wound culture',D('피부연조직감염 검체 종설 2026','10.1097/QCO.0000000000001185'));note('Wound culture','복잡한 감염에서는 표면 면봉보다 심부 조직이나 흡인 검체가 더 정확합니다.');
  all('MRSA nasal screen',D('S. aureus 비강 보균 후 감염 위험 2008','10.1016/j.amjmed.2007.07.034'));all('VRE rectal screen',D('ICU 다제내성균 장 집락화 메타분석 2024','10.1186/s13054-024-04999-9'));all('CRE rectal screen',D('CRE 집락화 후 감염 위험 2016','10.1016/j.ajic.2015.12.005'));
  note('CRE rectal screen','보균자의 약 16.5%에서 이후 감염이 발생했다는 체계적 고찰이 있습니다.');
- all('Adenovirus urine PCR',D('아데노바이러스 PCR 증례 1999','10.1128/JCM.37.3.686-689.1999'));note('Adenovirus urine PCR','근거는 골수이식 환자 증례 보고입니다.');
+ all('Adenovirus urine PCR',D('아데노바이러스 PCR 증례 1999','10.1128/JCM.37.3.686-689.1999'));note('Adenovirus urine PCR','⟦근거는 골수이식 환자 증례 보고입니다.⟧');
  // 오래된 미완료 문구를 현재 링크 상태에 맞게 정리
  H.forEach(h=>{if(!h.n)return;const o=h.n;let n=o.replace(/\s*\(개별 원문 대조 미완료\)/g,'').replace(/\s*V[34] 신규: 개별 원문 (?:검증|대조) 전\./g,'').replace(/\s*개별 원문 대조 미완료\./g,'').replace(/\(교육용 요약, 개별 원문 대조 전\)/g,'(교육용 요약)');
   if(n===o)return;const d=h.r.filter(isJ),u=d.filter(r=>!r[5]).length;n=n.trim();const t=!d.length?'참고범위는 원문 미확인.':u===d.length?'판정 기준은 원문 미확인.':u?'출처 링크가 없는 판정 행은 원문 미확인.':'';
@@ -1507,6 +1515,14 @@ function searchPlan(raw){const forced=/^질환\s*:/i.test(raw);const query=raw.r
 
 function pick(ca,sel){if(ca!=='all')expanded.add(ca);CA=ca;SEL=sel;draw();document.querySelector('.tblwrap').scrollTop=0;}
 
+// 일반/원문대조 보기: 임상 해석은 항상 표시하고, 대조 기록(⟦⟧)·출처 표시는 .xv로 감싸 일반 보기에서 숨김
+function xvWrap(n){if(!n)return'—';const X=t=>'<span class="xv">'+t+'</span>',vis=t=>t.replace(/<span class="xv">[\s\S]*?<\/span>/g,'').replace(/<[^>]+>/g,'').trim();
+ const o=n.split(/(?=<br><b>)/).map(t=>{const m=/^<br><b>(V\d+ 원문 대조:)<\/b>/.exec(t);
+  if(m){const b=t.slice(m[0].length).replace(/⟦([\s\S]*?)⟧/g,(_,x)=>X(x)).replace(/\s*\((?:<a [^>]*>[^<]*<\/a>)\)/g,X);
+   return vis(b)?'<br><b class="xv">'+m[1]+'</b><b class="gv">임상 해석:</b>'+b:'<span class="xv">'+m[0]+t.slice(m[0].length).replace(/[⟦⟧]/g,'')+'</span>';}
+  return t.replace(/\s*(?:참고범위는 원문 미확인|판정 기준은 원문 미확인|출처 링크가 없는 판정 행은 원문 미확인|판정 행은 ["“]원문 대조["”] 링크가 붙은 행만 대조 완료|원문 대조 필요)\.?|\s*[(·]?\s*개별 원문 미대조\)?\.?/g,X);}).join('');
+ return vis(o)?o:o+'<span class="gv">—</span>';}
+document.querySelectorAll('.vsw button').forEach(b=>b.onclick=()=>{const v=b.dataset.v==='1';document.body.classList.toggle('show-src',v);document.querySelectorAll('.vsw button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});});
 function draw(){const s=norm(q.value);const plan=searchPlan(q.value);const filt=!s;st.style.opacity=1;
  /* 1) 좌측: 검체·검색·표시모드로 거른 검사 목록 */
  const V=[];H.forEach((h,i)=>{if(!DEPT[dept.value].includes(h.c))return;if(SP!=='all'&&h.sp!==SP)return;
@@ -1531,7 +1547,7 @@ function draw(){const s=norm(q.value);const plan=searchPlan(q.value);const filt=
   rows.forEach((r,i)=>{const d=isDec(r);const lab='<span class="tag '+(d?'tag-d':'tag-r')+'">'+({ref:'참고',dec:'판정',target:'목표',special:'기관별'}[kind(r)])+'</span>'+esc(r[0].replace(/^\[(판정|목표|비표준)\] /,''));
    const src=r[5];const evidence=src?`<a class="src" href="${esc(src[1])}" target="_blank" rel="noopener noreferrer">원문 대조: ${esc(src[0])}</a>`:'';
    html+=`<tr class="${d?'dec':''}"><td>${lab}${evidence}</td>${r[1]==='TEXT'?`<td colspan="2" class="criterion-text">${esc(String(r[2]))}</td>`:`<td class="num">${esc(rng(r,h,'c'))}</td><td class="num">${esc(rng(r,h,'s'))}</td>`}</tr>`;});
-  html+=`<tr class="detail"><td colspan="3"><span class="conv"><b>단위 변환:</b> ${convTxt(h)}</span><b>비고:</b> ${h.n||'—'}</td></tr>`;
+  html+=`<tr class="detail"><td colspan="3"><span class="conv"><b>단위 변환:</b> ${convTxt(h)}</span><b>비고:</b> ${xvWrap(h.n)}</td></tr>`;
  });
  document.querySelector('#tbl tbody').innerHTML=html||'<tr><td colspan="3" class="note">해당 항목 없음</td></tr>';}
 draw();
