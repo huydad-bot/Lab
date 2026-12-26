@@ -395,6 +395,14 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
   <p class="hint" id="qnaN"></p>
   <div id="qnaList">
 
+  <h3>프로그램 사용</h3>
+  <details><summary>간단 모드와 상세 모드는 언제 쓰나요?</summary><div>
+    <p><b>간단 모드</b>는 검진 판독용으로 골밀도 수치만으로 판정합니다. <b>상세 모드</b>는 외래 진료용으로 취약골절·위험인자·신기능을 반영하고 판정 근거와 급여까지 보여 줍니다. 입력값은 모드를 바꿔도 그대로 유지됩니다.</p></div></details>
+  <details><summary>결과지를 불러왔는데 값이 틀립니다.</summary><div>
+    <p>자동 인식은 숫자나 부호를 잘못 읽을 수 있어 <b>반드시 원본과 대조</b>해야 합니다. 주황색 칸은 확실하지 않은 값입니다. 사진보다 PDF나 화면 캡처가 정확하며, 틀린 칸은 직접 고치면 됩니다.</p></div></details>
+  <details><summary>환자 정보가 외부로 전송되나요?</summary><div>
+    <p>아닙니다. 입력값과 결과지는 이 브라우저 안에서만 처리되고 저장되지 않습니다. 방문 통계(Google Analytics)는 페이지 조회만 집계합니다.</p></div></details>
+
   <h3>판정 기준</h3>
   <details><summary>T점수와 Z점수 중 무엇으로 판정하나요?</summary><div>
     <p><b>폐경 후 여성·50세 이상 남성은 T점수</b>, <b>폐경 전 여성·50세 미만 남성은 Z점수</b>입니다. 여성은 나이가 아니라 <b>폐경 여부</b>가 기준이므로, 43세라도 폐경했으면 T점수로 판정합니다.</p></div></details>
@@ -447,14 +455,6 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
     <p>급여 간격은 <b>정상 골밀도이면 2년, 그 밖에는 1년 이상</b>입니다. 3개월 이상 스테로이드를 쓰거나 부갑상선항진증으로 약물치료 중이면 별도 기준이 있으니 최신 고시를 확인하십시오.</p></div></details>
   <details><summary>골다공증이면 바로 급여로 치료할 수 있나요?</summary><div>
     <p>중심골 <b>T ≤ −2.5</b>이거나 <b>골다공증성 골절</b>이 확인되면 일반 급여 기준에 해당합니다. 약제마다 허가사항과 세부 기준이 다르고, 폐경 전 여성은 대부분의 약제가 허가 범위 밖입니다. 약제 선택은 <a href="https://huydad-bot.github.io/Lab/bmd-tx/" target="_blank" rel="noopener">골다공증 치료 프로그램</a>을 이용하십시오.</p></div></details>
-
-  <h3>프로그램 사용</h3>
-  <details><summary>간단 모드와 상세 모드는 언제 쓰나요?</summary><div>
-    <p><b>간단 모드</b>는 검진 판독용으로 골밀도 수치만으로 판정합니다. <b>상세 모드</b>는 외래 진료용으로 취약골절·위험인자·신기능을 반영하고 판정 근거와 급여까지 보여 줍니다. 입력값은 모드를 바꿔도 그대로 유지됩니다.</p></div></details>
-  <details><summary>결과지를 불러왔는데 값이 틀립니다.</summary><div>
-    <p>자동 인식은 숫자나 부호를 잘못 읽을 수 있어 <b>반드시 원본과 대조</b>해야 합니다. 주황색 칸은 확실하지 않은 값입니다. 사진보다 PDF나 화면 캡처가 정확하며, 틀린 칸은 직접 고치면 됩니다.</p></div></details>
-  <details><summary>환자 정보가 외부로 전송되나요?</summary><div>
-    <p>아닙니다. 입력값과 결과지는 이 브라우저 안에서만 처리되고 저장되지 않습니다. 방문 통계(Google Analytics)는 페이지 조회만 집계합니다.</p></div></details>
 
   </div></div>
 </dialog>
@@ -544,7 +544,7 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
     <h3>4. 머리글 기능</h3>
     <ul>
       <li><b>간단 / 상세</b>: 보기 모드 전환. 항상 간단 모드로 시작합니다. 사용법은 지금 모드의 탭이 먼저 열립니다.</li>
-      <li><b>Q&amp;A</b>: 판정 기준, 요추 제외, 골절·수술, 판정 이후, 프로그램 사용에 관한 자주 묻는 질문. 질문을 누르면 답이 펼쳐지고, 위쪽 칸에서 검색할 수 있습니다.</li>
+      <li><b>Q&amp;A</b>: 프로그램 사용, 판정 기준, 요추 제외, 골절·수술, 판정 이후에 관한 자주 묻는 질문. 질문을 누르면 답이 펼쳐지고, 위쪽 칸에서 검색할 수 있습니다.</li>
       <li><b>용어 검색</b>: T점수, 골감소증, 취약골절, 요추 배제, FRAX 등의 정의. 입력하면 바로 찾아지고, 오른쪽 숫자는 등록된 용어 수입니다.</li>
       <li><b>표 번호</b>: 본문의 "표 7-2" 등을 누르면 진료지침 2026의 해당 표가 열립니다.</li>
     </ul>
