@@ -201,15 +201,15 @@ details.rfl b{font-size:.82rem;color:var(--ac)}
       <span id="menoRow" class="pg"><span class="pl">폐경</span><div class="seg sm"><label><input type="radio" name="meno" value="pre"><span>전</span></label><label><input type="radio" name="meno" value="post" checked><span>후</span></label></div></span>
     </div>
     <p class="hint" id="menoHint">폐경 여부는 50세 전후로 임의 추정 — 실제 폐경 여부를 알면 직접 선택</p>
-    <div class="row dt"><button type="button" class="lab fxInfo" id="fxInfoBtn" aria-haspopup="dialog" title="취약골절 자세히 보기">취약골절 <span aria-hidden="true">ⓘ</span></button>
+    <div class="row dt" id="fxRow"><button type="button" class="lab fxInfo" id="fxInfoBtn" aria-haspopup="dialog" title="취약골절 자세히 보기">취약골절 <span aria-hidden="true">ⓘ</span></button>
       <select id="fx">
         <option value="none">없음</option>
         <option value="major">척추 또는 대퇴골 취약골절</option>
         <option value="other">기타 부위 취약골절 (요골·상완골·골반·천골·발목)</option>
       </select>
+      <label class="chk dt"><input type="checkbox" id="ckdAdv"><span>만성콩팥병 G3b–5(D) (eGFR &lt; 45 또는 투석)</span></label>
     </div>
-    <p class="hint dt">취약골절: 서 있는 높이 이하에서 넘어지는 정도의 약한 충격으로 생긴 골절. 판정 기준은 <b>취약골절 ⓘ</b>를 눌러 확인하십시오.</p>
-    <label class="chk dt" style="margin-top:6px"><input type="checkbox" id="ckdAdv"><span>만성콩팥병 G3b–5(D) (eGFR &lt; 45 또는 투석)</span></label>
+    <p class="hint dt fxHint">취약골절: 서 있는 높이 이하에서 넘어지는 정도의 약한 충격으로 생긴 골절. 판정 기준은 <b>취약골절 ⓘ</b>를 눌러 확인하십시오.</p>
     <div id="rfBox" class="hide dt" style="margin-top:10px">
       <div class="lab" style="margin-bottom:4px">주요 위험인자 (Z점수 판정군)</div>
       <label class="chk"><input type="checkbox" id="rfGC"><span>글루코코티코이드 치료</span></label>
@@ -276,10 +276,9 @@ table.bmd input:disabled{opacity:.45;cursor:not-allowed}
     </div>
     <div class="row hide" id="radRow" style="margin-top:12px"><span class="lab">요골 측정 사유</span><select id="radWhy" aria-label="요골 측정 사유"><option value="">선택 안 함 — 참고값으로만 표시</option><option value="ns">요추·대퇴골 측정·판독 불가</option><option value="hpt">부갑상선기능항진증</option><option value="ob">고도비만(장비 체중 한계 초과)</option><option value="etc">기타 임상적 사유</option></select></div>
     <p class="hint hide" id="radHint" style="margin-top:2px">요골 원위 1/3은 위 사유가 있을 때만 진단에 씁니다(ISCD). 사유를 고르지 않으면 판정에서 빼고 참고값으로만 보여 줍니다.</p>
-    <p class="hint dt">요추는 L1–L4 전부를 평가하는 것이 원칙이며, 골절·금속 삽입물·뚜렷한 퇴행 변화가 있거나 인접 요추와 T점수 차이가 기준을 넘는 경우만 제외합니다. 최소 2개 요추가 남아야 하며, 판독자의 임의 제외는 허용되지 않습니다. 대퇴골전자부·Ward 부위는 진단에 쓰지 않습니다.</p>
   </section>
 
-  <section class="card dt" aria-labelledby="h-ins">
+  <section class="card dt" id="insIn" aria-labelledby="h-ins">
     <h2 id="h-ins"><span class="ic" style="--c:var(--ok)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>급여 판단용 추가 정보 (선택)</h2>
     <label class="chk"><input type="checkbox" id="onTx"><span>현재 골다공증 약물치료 중 (비스포스포네이트·SERM·데노수맙) — 추적검사 결과 판정</span></label>
     <label class="chk"><input type="checkbox" id="gcIns"><span>글루코코티코이드 급여 기준 충족: 6개월 이내 90일 초과, 프레드니솔론 총 450 mg 이상(또는 상응 용량)</span></label>
@@ -324,7 +323,8 @@ pre#emr{white-space:pre-wrap;font:.88rem/1.6 Pretendard,system-ui,sans-serif;bac
 <div class="res" aria-live="polite">
   <div class="verdict dt" id="verdict"><div class="empty">나이와 골밀도 값을 입력하면 판정 결과가 표시됩니다.</div></div>
   <section class="card dt"><h2><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/></svg></span>부위별 결과</h2><div id="siteBox" class="empty">입력값 없음</div></section>
-  <section class="card dt"><h2><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="8" height="4" rx="1.5"/><rect x="8" y="10" width="8" height="4" rx="1.5"/><rect x="8" y="17.5" width="8" height="4" rx="1.5"/></svg></span>요추 평가 과정</h2><div id="spineBox" class="empty">요추 값 없음</div></section>
+  <section class="card dt"><h2><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="8" height="4" rx="1.5"/><rect x="8" y="10" width="8" height="4" rx="1.5"/><rect x="8" y="17.5" width="8" height="4" rx="1.5"/></svg></span>요추 평가 과정</h2><div id="spineBox" class="empty">요추 값 없음</div>
+    <p class="hint dt">요추는 L1–L4 전부를 평가하는 것이 원칙이며, 골절·금속 삽입물·뚜렷한 퇴행 변화가 있거나 인접 요추와 T점수 차이가 기준을 넘는 경우만 제외합니다. 최소 2개 요추가 남아야 하며, 판독자의 임의 제외는 허용되지 않습니다. 대퇴골전자부·Ward 부위는 진단에 쓰지 않습니다.</p></section>
   <section class="card dt"><h2><span class="ic" style="--c:var(--wn)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>임상 참고</h2><ul class="notes" id="notes"></ul></section>
   <section class="card dt"><h2><span class="ic" style="--c:var(--ok)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>건강보험 급여 참고 <span class="hint" style="font-weight:500">(2026.8.1 기준)</span></h2><ul class="notes" id="ins"></ul></section>
   <section class="card emrc"><h2><span class="ic" style="--c:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg></span>골밀도 검사 판정</h2><ul class="notes" id="warn"></ul><pre id="emr">—</pre><div id="ptBox"></div><button class="cp" id="cpBtn" type="button">요약 복사</button> <span id="cpMsg" class="hint"></span></section>
@@ -565,6 +565,49 @@ details table{border-collapse:collapse;font-size:.9rem;margin:8px 0}
 details td,details th{border:1px solid var(--ln);padding:6px 10px;text-align:left}
 details th{background:var(--acs)}
 details p,details li{font-size:.92rem}
+</style>
+<style>
+/* 한 화면 맞춤 (PC 폭 901px 이상): 행 높이 --rh를 화면 높이에 맞춰 26~40px로 자동 조절. 휴대폰·좁은 화면은 기존 크기 유지 */
+@media (min-width:901px){
+:root{--rh:clamp(26px,calc((100vh - 384px)/11),40px);--ih:calc(var(--rh) - 5px)}
+header{padding-top:7px;padding-bottom:7px}
+header .sub{display:inline-block;margin-right:14px;font-size:.78rem;line-height:1.4}
+main{padding-top:10px;padding-bottom:12px;gap:16px}
+.card{padding:9px 16px;margin-bottom:10px}
+.card h2,.h2row h2{margin-bottom:6px;font-size:1rem}
+.ic{width:24px;height:24px;border-radius:6px}.ic svg{width:15px;height:15px}
+.prow+.hint{margin:4px 0 0}.exDesc{margin:0 0 6px;padding:5px 10px}
+main .row{margin-bottom:4px}
+main>div:first-child .card>.row,main>div:first-child .card>.chk{margin-top:6px!important}
+main .chk{padding:1px 0}
+main .row .seg span{padding:3px 11px;min-height:30px;line-height:24px;font-size:.86rem}
+main .row select{min-height:32px;padding:3px 8px}
+table.bmd th{padding:1px 4px 3px;line-height:1.25}
+table.bmd th small{display:inline}
+table.bmd th br{display:none}
+table.bmd td{padding:2px 4px;line-height:1.2}
+table.bmd tbody tr:not(.grp){height:var(--rh)}
+table.bmd tr.grp td{padding:2px 12px;font-size:.8rem;line-height:18px}
+table.bmd input[type=number]{min-height:0;height:var(--ih);padding:2px 8px}
+table.bmd td select{min-height:0;height:var(--ih);padding:1px 6px;font-size:.86rem}
+table.bmd td small{font-size:.7rem;line-height:1.1}
+table.bmd tr:not([id$=LTOT]):not([id$=LCMB]) td:first-child small{display:inline;margin-left:7px}   /* 경부 Femoral neck: 한 줄로 */
+.h2row{margin-bottom:5px}.h2row h2{margin-bottom:0}.exDesc{font-size:.78rem;line-height:1.4}
+/* 제외 사유 선택 상자와 상태 표시(평가·자동 제외)를 한 줄에 */
+table.bmd td:nth-child(4){white-space:nowrap;text-align:left}
+table.bmd th:nth-child(4){white-space:nowrap}
+table.bmd td select{width:7.8em}
+#fxRow{flex-wrap:nowrap;gap:8px}#fxRow .lab{min-width:0;white-space:nowrap}#fxRow select{flex:1 1 0;min-width:7em}#fxRow .chk{white-space:nowrap;font-size:.86rem;margin:0}
+.fxHint{display:none}
+#rfBox:not(.hide){display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px!important}#rfBox .lab{flex:0 0 100%;margin:0!important}#rfBox .rfl{flex:1 1 100%;margin-left:0;padding:2px 12px}#rfBox .chk{font-size:.86rem}
+#insIn .chk{font-size:.86rem;line-height:1.35}
+/* 자동 계산값을 입력 칸 위가 아니라 왼쪽에 나란히 */
+table.bmd tr:not(.grp) td:nth-child(2),table.bmd tr:not(.grp) td:nth-child(3){text-align:right;white-space:nowrap}
+table.bmd th:nth-child(2),table.bmd th:nth-child(3){text-align:right;padding-right:1.9rem}
+table.bmd .calc{display:inline-block;margin:0 5px 0 0;vertical-align:middle;font-size:.95rem}
+table.bmd .calc.dim{font-size:.8rem}
+.res{top:76px}
+}
 </style>
 <footer>
 <details class="dt">
@@ -1554,6 +1597,19 @@ const clearChecks = () => document.querySelectorAll('main input[type=checkbox]')
 clearChecks();
 window.addEventListener('pageshow', ev => { if (ev.persisted) { clearChecks(); render(); } });
 render();
+
+// 왼쪽 입력부가 한 화면에 들어오도록 표의 행 높이를 남는 공간에 맞춤 (PC 폭에서만)
+const leftCol = document.querySelector('main > div'), fitRows = [...document.querySelectorAll('table.bmd tbody tr:not(.grp)')];
+const fitLeft = () => {
+  const root = document.documentElement;
+  if (innerWidth <= 900) { root.style.removeProperty('--rh'); return; }
+  const rowsH = fitRows.reduce((h,tr) => h + tr.getBoundingClientRect().height, 0);
+  const fixed = leftCol.getBoundingClientRect().bottom + scrollY - rowsH;   // 표의 행을 뺀 나머지 높이
+  root.style.setProperty('--rh', Math.max(26, Math.min(40, Math.floor((innerHeight - fixed) / fitRows.length * 2) / 2)) + 'px');
+};
+new ResizeObserver(fitLeft).observe(leftCol);
+addEventListener('resize', fitLeft);
+fitLeft();
 }
 </script>
 </body>
