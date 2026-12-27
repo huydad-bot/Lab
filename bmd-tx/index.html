@@ -149,7 +149,8 @@ dialog th{background:var(--acs)}
     <label class="chk"><input type="checkbox" id="i_vertFx"><span>척추골절 병력 (무증상 형태계측 골절 포함)</span></label>
     <div class="row" style="margin:6px 0 4px"><span class="lab">골다공증성 골절<br>총 개수</span><select id="i_fxTot"><option value="">— (체크 항목으로 계산) —</option><option value="0">0개</option><option value="1">1개</option><option value="2">2개 이상</option></select><span class="hint" style="margin:0">급여 인정 부위: 대퇴골·척추·요골·상완골·골반골·천골·발목</span></div>
     <label class="chk"><input type="checkbox" id="i_recent"><span>최근 12개월 내 <span class="gterm" data-term="취약골절" title="취약골절 설명 보기">취약골절</span></span></label>
-    <label class="chk"><input type="checkbox" id="i_gcFx"><span>스테로이드·아로마타제 억제제·항안드로겐 치료 등 뼈에 나쁜 약제 사용 중 발생한 골절</span></label>
+    <label class="chk"><input type="checkbox" id="i_gcFx"><span>뼈에 나쁜 약제 <b>사용 중 생긴 골절</b> <span class="hint" style="margin:0">(스테로이드, 아로마타제 억제제, 항안드로겐 치료 등)</span></span></label>
+    <div id="i_gcFxHint" class="hint" style="margin:0 0 4px 26px;color:var(--wn)" hidden>지금도 스테로이드를 쓰고 있으면 <b>4. 기타 위험인자의 "스테로이드 사용"</b>도 입력하십시오. 그래야 GIOP 위험도·FRAX 보정·스테로이드 급여 기준이 판정됩니다.</div>
     <label class="chk"><input type="checkbox" id="i_imminent"><span>최근 2년 내 척추·대퇴·골반 골절 (임박골절위험)</span></label>
     <p class="hint"><span class="gterm" data-term="취약골절" title="취약골절 설명 보기">취약골절</span>만 셉니다. 어느 골절 항목을 체크해도 "골절 있음"(최소 1개)으로 계산합니다. 골절이 2개 이상이면 총 개수를 고르십시오.</p>
   </section>
@@ -1290,6 +1291,7 @@ reset();
 // 판정 3단계를 분리: ① 임상적 위험군·적응증 → ② 약제별 허가·금기(의학적 사용) → ③ 건강보험 급여
 const IRANK = {low:0, mod:1, hr:2, vhr:3}, INAME = {low:'저위험군', mod:'중위험군', hr:'고위험군', vhr:'초고위험군'};
 function renderInit(){
+  $('i_gcFxHint').hidden = !$('i_gcFx').checked || $('i_gcUse').checked;   // 3번만 체크 → 4번 입력 안내
   $('i_gcBox').hidden = !$('i_gcUse').checked;   // 사용에 체크했을 때만 입력 칸을 보임
   const pt = $('i_pt').value, age = num('i_age');
   const T = {LS:num('i_tLS'), TH:num('i_tTH'), FN:num('i_tFN')}, Z = {LS:num('i_zLS'), TH:num('i_zTH'), FN:num('i_zFN')};
@@ -1632,7 +1634,7 @@ function renderInit(){
     if (giop) emr.push(`- GIOP(ACR 2022): ${INAME[giop]}${giopProv?'(잠정)':''}${giopWhy.length?' — '+giopWhy.join(', '):''}`);
     if (tv.length) emr.push(`- T점수: ${tv.map(([k,v])=>`${NM[k]} ${f1(v)}`).join(', ')}`);
     if (zv.length) emr.push(`- Z점수 최저 ${f1(minZ)}`);
-    emr.push(`- 골절: ${anyFx?`${[hip?'대퇴':null, vert?'척추':null].filter(Boolean).join('·')||'기타'} ${fxTot>=2?'2개 이상':'1개'}${recent?', 최근 12개월 내':imminent?', 최근 2년 내':''}`:'없음'}`);
+    emr.push(`- 골절: ${anyFx?`${[hip?'대퇴':null, vert?'척추':null].filter(Boolean).join('·')||'기타'} ${fxTot>=2?'2개 이상':'1개'}${recent?', 최근 12개월 내':imminent?', 최근 2년 내':''}${gcFx?', 뼈에 나쁜 약제 사용 중 발생':''}`:'없음'}`);
     if (fraxKnown) emr.push(`- FRAX: 주요 ${fM??'—'}%, 대퇴 ${fH??'—'}%`);
     if (gcOn) { const gt = $('i_gcType').selectedOptions[0].textContent.replace(/\s*\(.*\)/,''), isPd = $('i_gcType').value==='5';
       emr.push(`- 스테로이드: ${[gcDose!=null?(isPd?`${gt} ${gcDose} mg/일`:`${gt} ${$('i_gcRaw').value} mg/일(프레드니솔론 환산 ${gcDose} mg/일)`):null, gcDays!=null?`${gcDays}일`:null, gcCum!=null?`1년 누적 ${gcCum} g(추정)`:null, gcRepl?'생리적 대체요법':null, gcIns?'급여 기준 충족':null].filter(Boolean).join(', ')||'사용'}`); }
