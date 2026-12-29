@@ -39,7 +39,7 @@ main{max-width:1640px;margin:0 auto;padding:10px 0 0;display:grid;grid-template-
 .sb{font-size:.84rem;font-weight:700;padding:4px 11px;min-height:36px;border-radius:7px;border:1.5px solid var(--ac);background:var(--sf);color:var(--ac);cursor:pointer}
 .sb:hover{background:var(--acs)}.sb.on{background:var(--ac);color:var(--on)}.sb:disabled{opacity:.45;cursor:default}
 select.sb{max-width:9.5em}@media(min-width:1100px){.sb,.op button{min-height:31px!important;padding:2px 9px!important;font-size:.83rem!important}input[type=number]{min-height:31px!important;width:4.3em!important;font-size:.9rem!important}}
-#drop{border:2px dashed var(--ln);border-radius:10px;padding:26px 14px;text-align:center;color:var(--mu);cursor:pointer;width:100%;background:var(--bg)}
+#ph .sl{margin:0 0 9px}.dz{border:2px dashed var(--ln);border-radius:10px;padding:26px 14px;text-align:center;color:var(--mu);cursor:pointer;width:100%;background:var(--bg)}.dz:hover{border-color:var(--ac);background:var(--acs)}.dz b{color:var(--ac)}#drop{border:2px dashed var(--ln);border-radius:10px;padding:26px 14px;text-align:center;color:var(--mu);cursor:pointer;width:100%;background:var(--bg)}
 #drop:hover,#drop.on{border-color:var(--ac);background:var(--acs)}#drop b{color:var(--ac)}
 #cv{display:block;margin:0 auto;max-width:100%;border-radius:8px;background:#000;touch-action:none;cursor:crosshair}
 .tools{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
@@ -114,8 +114,10 @@ body[data-mode=learn] .rd,body[data-mode=read] .ln{display:none!important}
     <button type="button" class="sb" id="camB" style="width:100%;margin-top:8px">카메라로 촬영</button><input type="file" id="cam" accept="image/*" capture="environment" hidden><p class="hint" id="camM" aria-live="polite">화면 정면에서 결절과 깊이 눈금이 함께 나오게 찍으십시오.</p></div>
     <input type="file" id="file" accept="image/*" hidden>
     <div id="ph" hidden>
+      <div class="tools sl" role="group" aria-label="사진 종류"><button class="sb" type="button" data-sl="0">횡단면 (가로·앞뒤)</button><button class="sb" type="button" data-sl="1">종단면 (세로)</button></div>
+      <button type="button" class="dz" id="dropL" hidden><b>같은 결절의 종단면 사진 선택</b> 또는 끌어다 놓기<br><small>Ctrl+V (Mac ⌘V)로 붙여넣기. 횡단면에서 잰 값은 그대로 남습니다.</small></button>
       <canvas id="cv" aria-label="불러온 초음파 사진. 끌어서 선을 그리면 측정됩니다."></canvas>
-      <div class="tools" id="tools"><button class="sb" data-m="cal" type="button">눈금 보정</button><button class="sb" data-m="T" type="button">가로 재기</button><button class="sb" data-m="AP" type="button">앞뒤 재기</button><button class="sb" data-m="roi" type="button">분석 영역</button><button class="sb" id="clr" type="button">선 지우기</button><button class="sb" id="chg" type="button">다른 사진</button><button class="sb" id="cam2" type="button">다시 촬영</button><label id="calL" hidden>그은 길이 <input type="number" id="calmm" value="10" min="1" step="1"> mm</label></div>
+      <div class="tools" id="tools"><button class="sb" data-m="cal" type="button">눈금 보정</button><button class="sb" data-m="T" type="button">가로 재기</button><button class="sb" data-m="AP" type="button">앞뒤 재기</button><button class="sb" data-m="L" type="button">세로 재기</button><button class="sb" data-m="roi" type="button">분석 영역</button><button class="sb" id="clr" type="button">선 지우기</button><button class="sb" id="chg" type="button">다른 사진</button><button class="sb" id="cam2" type="button">다시 촬영</button><label id="calL" hidden>그은 길이 <input type="number" id="calmm" value="10" min="1" step="1"> mm</label></div>
       <p class="hint" id="tip"></p>
       <div id="aiBox">
         <div class="tools" style="margin:0"><button class="sb" id="aiBtn" type="button" disabled>AI와 비교</button><button class="sb" id="aiStop" type="button" hidden>중지</button><span class="hint" id="aiSt" style="margin:0" aria-live="polite">AI 사용 가능 여부 확인 중</span></div>
@@ -201,7 +203,7 @@ dialog img{display:block;width:100%;max-height:68vh;object-fit:contain;backgroun
 <dialog id="how" aria-labelledby="howT"><div class="hd"><h2 id="howT">사용법</h2><button class="sb" id="howX" type="button">닫기</button></div><div class="bd">
 <h3>처음이라면</h3><ol><li>"학습"의 개념 1–14를 차례로 봅니다.</li><li>퀴즈를 "소견 하나씩", "사진 전체 판독" 순서로 풉니다.</li><li>"증례"에서 진료 순서대로 적용해 봅니다.</li><li>"내 기록"에서 약한 항목을 골라 다시 풉니다.</li></ol>
 <p style="margin-top:6px">위쪽의 <b>학습</b>은 공부하는 화면, <b>판정</b>은 사진이나 소견을 넣어 K-TIRADS 등급을 확인하는 화면입니다.</p>
-<h3>학습 화면의 버튼</h3><dl><dt>개념</dt><dd>초음파 기기 사용법과 검사 순서부터 결절 밖 소견, 결절 없는 갑상선까지 13단계와 실습 체크리스트. 도식과 실제 사진을 비교하고, 사진을 누르면 크게 봅니다. "답 보기"는 먼저 생각한 뒤 누르십시오.</dd><dt>퀴즈</dt><dd><b>소견 하나씩</b>: 사진에서 한 가지 소견만 맞힙니다. <b>사진 전체 판독</b>: 소견, 등급, 조직검사까지 정합니다. <b>도식으로 등급 연습</b>: 새로 그려지는 도식으로 등급 규칙을 익힙니다.</dd><dt>하나만 바꾸면?</dt><dd>소견이나 크기 하나를 바꿨을 때 등급과 조직검사가 어떻게 달라지는지 예측합니다. "직접 바꿔 보기"에서는 자유롭게 바꿀 수 있습니다.</dd><dt>증례</dt><dd>병력부터 혈액검사, 초음파, 조직검사, 결과 뒤 처치까지 한 단계씩 풉니다. 병력과 검사값은 교육용 가상입니다.</dd><dt>임상 적용</dt><dd>판독지 읽기, 조직검사 결정, 세침흡인 결과가 나온 뒤의 대처를 문답으로 봅니다.</dd><dt>내 기록</dt><dd>항목별 정답률을 봅니다. 많이 틀린 항목이 "소견 하나씩"에 더 자주 나옵니다.</dd></dl><h3>판정 화면의 버튼</h3><dl><dt>사진 촬영</dt><dd>휴대폰은 카메라, PC는 웹캠으로 초음파 화면을 찍습니다. 정면에서 찍고, 이름과 번호는 빼십시오.</dd><dt>예시 사진</dt><dd>논문 사진을 등급과 소견별로 모아 봅니다. "판정에 적용"을 누르면 그 소견이 입력됩니다.</dd><dt>AI 시험(교수용)</dt><dd>여러 사진으로 내 판독과 AI 판독의 일치도를 계산하고 CSV로 저장합니다.</dd><dt>판정 기준</dt><dd>K-TIRADS 등급표와 사진 출처를 봅니다.</dd><dt>눈금 보정 · 가로 재기 · 앞뒤 재기</dt><dd>깊이 눈금에 선을 긋고 길이(mm)를 넣은 뒤 결절을 재면 크기가 입력됩니다.</dd><dt>재지 않은 방향은 이보다 짧음</dt><dd>한두 방향만 쟀을 때, 그 값이 가장 긴 길이임을 확인했으면 표시합니다. 표시가 없으면 조직검사 판단을 보류합니다. 크기를 바꾸면 표시가 풀립니다.</dd><dt>잰 단면</dt><dd>횡단면을 골라야 가로와 앞뒤 값으로 방향을 자동 판정합니다.</dd><dt>TSH·이전 세침흡인 결과</dt><dd>TSH가 낮으면 스캔을 먼저 안내하고, 이전 결과가 있으면 결과별 대처를 안내합니다.</dd><dt>분석 영역</dt><dd>AI에 보낼 부분만 네모로 지정합니다. 지정해야 AI로 보낼 수 있습니다. 이름과 번호는 빼십시오.</dd><dt>AI와 비교</dt><dd>내 판독을 모두 고른 뒤 누르면 AI와 다른 항목만 표시합니다. Claude 화면에서만 작동합니다.</dd><dt>용어 설명</dt><dd>각 소견의 정의와 "의심" 표시의 뜻을 펼칩니다.</dd><dt>판정문 복사 · 새로입력</dt><dd>결과를 글로 복사하거나, 사진과 입력을 모두 지웁니다.</dd></dl>
+<h3>학습 화면의 버튼</h3><dl><dt>개념</dt><dd>초음파 기기 사용법과 검사 순서부터 결절 밖 소견, 결절 없는 갑상선까지 13단계와 실습 체크리스트. 도식과 실제 사진을 비교하고, 사진을 누르면 크게 봅니다. "답 보기"는 먼저 생각한 뒤 누르십시오.</dd><dt>퀴즈</dt><dd><b>소견 하나씩</b>: 사진에서 한 가지 소견만 맞힙니다. <b>사진 전체 판독</b>: 소견, 등급, 조직검사까지 정합니다. <b>도식으로 등급 연습</b>: 새로 그려지는 도식으로 등급 규칙을 익힙니다.</dd><dt>하나만 바꾸면?</dt><dd>소견이나 크기 하나를 바꿨을 때 등급과 조직검사가 어떻게 달라지는지 예측합니다. "직접 바꿔 보기"에서는 자유롭게 바꿀 수 있습니다.</dd><dt>증례</dt><dd>병력부터 혈액검사, 초음파, 조직검사, 결과 뒤 처치까지 한 단계씩 풉니다. 병력과 검사값은 교육용 가상입니다.</dd><dt>임상 적용</dt><dd>판독지 읽기, 조직검사 결정, 세침흡인 결과가 나온 뒤의 대처를 문답으로 봅니다.</dd><dt>내 기록</dt><dd>항목별 정답률을 봅니다. 많이 틀린 항목이 "소견 하나씩"에 더 자주 나옵니다.</dd></dl><h3>판정 화면의 버튼</h3><dl><dt>사진 촬영</dt><dd>휴대폰은 카메라, PC는 웹캠으로 초음파 화면을 찍습니다. 정면에서 찍고, 이름과 번호는 빼십시오.</dd><dt>예시 사진</dt><dd>논문 사진을 등급과 소견별로 모아 봅니다. "판정에 적용"을 누르면 그 소견이 입력됩니다.</dd><dt>AI 시험(교수용)</dt><dd>여러 사진으로 내 판독과 AI 판독의 일치도를 계산하고 CSV로 저장합니다.</dd><dt>판정 기준</dt><dd>K-TIRADS 등급표와 사진 출처를 봅니다.</dd><dt>눈금 보정 · 가로 재기 · 앞뒤 재기</dt><dd>깊이 눈금에 선을 긋고 길이(mm)를 넣은 뒤 결절을 재면 크기가 입력됩니다. 깊이 눈금이 없는 사진에서는 실제 크기를 알 수 없습니다.</dd><dt>종단면 (세로)</dt><dd>같은 결절의 종단면 사진을 따로 넣고 눈금을 보정한 뒤 "세로 재기"로 잽니다. 횡단면에서 잰 값은 그대로 남습니다. 새 환자를 볼 때는 "새로입력"을 누르십시오.</dd><dt>재지 않은 방향은 이보다 짧음</dt><dd>한두 방향만 쟀을 때, 그 값이 가장 긴 길이임을 확인했으면 표시합니다. 표시가 없으면 조직검사 판단을 보류합니다. 크기를 바꾸면 표시가 풀립니다.</dd><dt>잰 단면</dt><dd>횡단면을 골라야 가로와 앞뒤 값으로 방향을 자동 판정합니다.</dd><dt>TSH·이전 세침흡인 결과</dt><dd>TSH가 낮으면 스캔을 먼저 안내하고, 이전 결과가 있으면 결과별 대처를 안내합니다.</dd><dt>분석 영역</dt><dd>AI에 보낼 부분만 네모로 지정합니다. 지정해야 AI로 보낼 수 있습니다. 이름과 번호는 빼십시오.</dd><dt>AI와 비교</dt><dd>내 판독을 모두 고른 뒤 누르면 AI와 다른 항목만 표시합니다. Claude 화면에서만 작동합니다.</dd><dt>용어 설명</dt><dd>각 소견의 정의와 "의심" 표시의 뜻을 펼칩니다.</dd><dt>판정문 복사 · 새로입력</dt><dd>결과를 글로 복사하거나, 사진과 입력을 모두 지웁니다.</dd></dl>
 <h3>면책 조항</h3><ul><li>교육과 진료 보조를 위한 참고 자료이며, 의학적 진단이나 치료 결정을 대신하지 않습니다. 최종 판단은 담당 의사가 내려야 합니다.</li><li>학회 공식 승인 프로그램이 아니며, 지침은 바뀔 수 있으므로 최신 권고안을 확인하십시오.</li><li>AI의 답은 정확도가 검증되지 않았습니다. 환자를 알아볼 수 있는 정보는 넣지 마십시오.</li><li>이 프로그램을 사용해 생긴 결과에 대해 제작자는 법적 책임을 지지 않습니다.</li></ul>
 <h3>관련 문의</h3><p><a href="mailto:jugkim@knu.ac.kr">jugkim@knu.ac.kr</a></p></div></dialog>
 <dialog id="camD" aria-label="사진 촬영"><video id="camV" autoplay playsinline muted></video><div class="tools" style="justify-content:center"><button class="sb on" id="shot" type="button">촬영</button><button class="sb" id="camX" type="button">취소</button></div></dialog>
@@ -457,7 +459,7 @@ let S=blank(), A=null, note='', cur='';
 const EB={'일반 결절':'Discrete nodule','결절 없음':'No nodule','완전 석회화 결절':'Entirely calcified','결절 없이 퍼진 점상 고에코':'Diffuse punctate foci','미만성 침윤 병변':'Diffusely infiltrative','고형':'Solid','고형 우세':'Predom. solid','낭성 우세':'Predom. cystic','순수 낭종':'Pure cyst','스폰지형':'Spongiform','현저한 저에코':'Marked hypoechoic','경도 저에코':'Mild hypoechoic','등에코':'Isoechoic','고에코':'Hyperechoic','매끈':'Smooth','불분명':'Ill-defined','불규칙':'Irregular','불규칙 변연':'Irregular margin','평행':'Parallel','비평행':'Nonparallel','없음':'None','해당 없음':'None','점상 고에코':'Punctate foci','거대석회화':'Macrocalcification','테두리석회화':'Rim calcification','낭성부 내 혜성꼬리':'Intracystic comet-tail','권고':'Biopsy','개별 판단':'Individualize','하지 않음':'No biopsy'},EH={'유형':'Pattern','구성':'Composition','에코':'Echogenicity','고형부 에코':'Echogenicity','변연':'Margin','방향':'Orientation','고에코 초점':'Echogenic foci','특징 소견':'US features','조직검사':'Biopsy'};
 const eb=t=>EB[t]?`<small class="eb" lang="en">${EB[t]}</small>`:'',eh=t=>EH[t]?` <span class="en" lang="en">${EH[t]}</span>`:'';
 $('rows').innerHTML=Object.entries(F).map(([k,[n,o,h,g]])=>`<div class="fr" data-r="${k}"><b>${n}${EH[n]?`<small class="eb" lang="en">${EH[n]}</small>`:''}${g?`<button type="button" data-g="${g}">예시</button>`:''}</b><div class="op" role="group" aria-label="${n}">${o.map(([v,l,s])=>`<button type="button" data-k="${k}" data-v="${v}" class="${s?'sus':''}"${s?' title="의심 소견: 있으면 등급이 한 단계 올라갑니다 (2등급 유형은 제외)"':''}>${l}${s?'<i>의심</i>':''}${eb(l)}</button>`).join('')}</div><p class="hint">${h}</p></div>`).join('')+
-`<div class="fr" data-r="size"><b>크기 (mm)<small class="eb" lang="en">Size</small></b><div class="sz">${[['T','가로'],['AP','앞뒤'],['L','세로']].map(([k,l])=>`<label>${l} <input type="number" id="i${k}" min="0" max="150" step="0.1" inputmode="decimal"></label>`).join('')}</div><label class="ck" id="mxL" style="grid-column:2" hidden><input type="checkbox" data-c="mx"><span>재지 않은 방향은 이보다 짧음 (입력한 값이 가장 긴 길이)</span></label><p class="hint">가로와 앞뒤는 횡단면에서, 세로는 종단면에서 잽니다. 가장 긴 값으로 판단하므로, 한두 방향만 쟀으면 그 값이 최대인지 확인하고 표시하십시오. 크기를 바꾸면 표시가 풀립니다.</p></div>
+`<div class="fr" data-r="size"><b>크기 (mm)<small class="eb" lang="en">Size</small></b><div class="sz">${[['T','가로'],['AP','앞뒤'],['L','세로']].map(([k,l])=>`<label>${l} <input type="number" id="i${k}" min="0" max="150" step="0.1" inputmode="decimal"></label>`).join('')}</div><label class="ck" id="mxL" style="grid-column:2" hidden><input type="checkbox" data-c="mx"><span>재지 않은 방향은 이보다 짧음 (입력한 값이 가장 긴 길이)</span></label><p class="hint">가로와 앞뒤는 횡단면에서, 세로는 종단면에서 잽니다. 가장 긴 값으로 판단하므로, 한두 방향만 쟀으면 그 값이 최대인지 확인하고 표시하십시오. 크기를 바꾸면 표시가 풀립니다.</p><p class="oriM" id="szM" hidden></p></div>
 <div class="fr" data-r="view"><b>잰 단면<small class="eb" lang="en">Scan plane</small></b><div class="op" role="group" aria-label="가로와 앞뒤를 잰 단면">${[['ax','횡단면','Transverse'],['sag','종단면','Longitudinal'],['unk','확인 불가','Unknown']].map(([v,l,e])=>`<button type="button" data-k="view" data-v="${v}">${l}<small class="eb" lang="en">${e}</small></button>`).join('')}</div><p class="oriM" id="oriM" aria-live="polite"></p></div>
 <div class="fr"><b>임상 정보<small class="eb" lang="en">Clinical information</small></b><div id="ckg">${[...RISK,...LOC].map(([k,l,h])=>`<label class="ck" title="${h||''}"><input type="checkbox" id="c_${k}" data-c="${k}"><span>${l}${h?`<span class="hint" style="display:var(--h,none)"> (${h})</span>`:''}</span></label>`).join('')}</div><div class="cx" id="lnB" hidden><label>림프절 짧은지름 <input type="number" id="lnmm" min="0" max="60" step="0.1" inputmode="decimal"> mm</label><p>낭성 변화, 석회화, 피질 고에코, 비정상 혈류 중 하나라도 있을 때만 "전이 의심"으로 표시합니다. 고에코 문이 안 보이기만 하면 "불확정"입니다.</p></div>
 <details class="cx" id="more"><summary>TSH·이전 세침흡인 결과 (선택)</summary><div><label>TSH <select class="sb" id="tsh"><option value="">모름</option><option value="n">정상 또는 높음</option><option value="l">낮음</option></select></label><label>이 결절의 이전 결과 <select class="sb" id="fna"><option value="">없음 또는 모름</option>${Object.entries(FN).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label></div></details></div>`;
@@ -551,7 +553,7 @@ function calc(){
   $('out').innerHTML=h; sim(ks);
   const parts=n?[S.comp&&'구성 '+lab('comp',S.comp),S.echo&&S.comp!=='cyst'&&'에코 '+lab('echo',S.echo),S.margin&&S.comp!=='cyst'&&'변연 '+lab('margin',S.margin),S.orient&&S.comp!=='cyst'&&'방향 '+lab('orient',S.orient),S.foci.length&&S.comp!=='cyst'&&'고에코 초점 '+S.foci.map(x=>lab('foci',x)).join('·')].filter(Boolean).join(', '):lab('pat',S.pat);
   const ci=[...[...RISK,...LOC].filter(([q])=>S.c[q]&&!(k===1&&q==='adh')).map(([,l])=>l),S.tsh&&'TSH '+(S.tsh==='l'?'낮음':'정상 또는 높음'),S.fna&&k>1&&'이전 세침흡인 '+FN[S.fna]].filter(Boolean);
-  report=[cur==='ex'&&'[교육용 예시 — 실제 환자 판독 아님]',`[갑상선 초음파] 2021 K-TIRADS ${k} (${KN[k]}${RISKP[k]?', 암 위험도 '+RISKP[k]:''})`,`소견: ${parts}`,na.length&&`평가하지 않은 항목: ${na.map(x=>NM[x]).join(', ')}`,sz&&`크기: ${sz}${ok?'':' (최대 직경 미확인)'}`,ci.length&&`임상 정보: ${ci.join(', ')}`,S.c.ln&&`림프절: 전이 의심, ${lnT()[1]}`,k>1&&(S.fna?`대처: ${bt}`:`조직검사: ${bt}`),k>1&&fu&&`추적(조직검사 미시행 시): ${FU[k]} (2021 영상의학회) / ${FK[k]} (2024 갑상선학회)`].filter(Boolean).join('\n');
+  report=[cur==='ex'&&'[교육용 예시 — 실제 환자 판독 아님]',`[갑상선 초음파] 2021 K-TIRADS ${k} (${KN[k]}${RISKP[k]?', 암 위험도 '+RISKP[k]:''})`,`소견: ${parts}`,na.length&&`평가하지 않은 항목: ${na.map(x=>NM[x]).join(', ')}`,sz&&`크기: ${sz}${ok?'':' (최대 직경 미확인)'}${cur==='ex'&&['T','AP','L'].some(k=>S.ms?.[k]&&S.ms[k]===S[k])?' (연습용 값, 실제 크기 아님)':''}`,ci.length&&`임상 정보: ${ci.join(', ')}`,S.c.ln&&`림프절: 전이 의심, ${lnT()[1]}`,k>1&&(S.fna?`대처: ${bt}`:`조직검사: ${bt}`),k>1&&fu&&`추적(조직검사 미시행 시): ${FU[k]} (2021 영상의학회) / ${FK[k]} (2024 갑상선학회)`].filter(Boolean).join('\n');
 }
 $('mb').onclick=()=>$('res').scrollIntoView({behavior:'smooth'});
 function paint(){
@@ -561,17 +563,19 @@ function paint(){
   for(const k of ['T','AP','L']){const e=$('i'+k);if(document.activeElement!==e)e.value=S[k]??''}
   document.querySelectorAll('[data-c]').forEach(e=>e.checked=!!S.c[e.dataset.c]);{const n=[S.T,S.AP,S.L].filter(x=>x>0).length;$('mxL').hidden=!n||n===3}
   $('lnB').hidden=!S.c.ln;if(document.activeElement!==$('lnmm'))$('lnmm').value=S.lnmm??'';$('tsh').value=S.tsh;$('fna').value=S.fna;if(S.tsh||S.fna)$('more').open=true;
+  const ml=['T','AP','L'].some(k=>S.ms?.[k]&&S.ms[k]===S[k]),sm=$('szM');sm.hidden=!ml||S.pat==='none';sm.className='oriM'+(cur==='ex'?' w':'');sm.textContent=cur==='ex'?'예시 사진에서 잰 연습용 값입니다. 실제 크기가 아닙니다.':'그은 눈금 길이가 맞아야 크기도 맞습니다. 깊이 눈금이 보이지 않는 사진으로는 실제 크기를 알 수 없습니다.';
   const two=oriV(),m=$('oriM'),cf=S.om&&S.orient&&S.om!==S.orient;m.className='oriM'+(cf?' w':'');m.textContent=!two?'횡단면을 고르고 가로와 앞뒤를 재면 방향이 자동으로 정해집니다.':S.view==='ax'?(cf?`잰 값으로는 ${lab('orient',S.om)}입니다. 위에서 고른 방향과 다릅니다.`:`앞뒤가 가로보다 ${two[0]>two[1]?'길어 비평행':'길지 않아 평행'}으로 정했습니다.`):S.view?'횡단면이 아니면 방향을 자동으로 정하지 않습니다. 횡단면에서 다시 확인하십시오.':'두 값을 횡단면에서 쟀으면 "횡단면"을 누르십시오. 그때 방향이 정해집니다.';
   calc();const t=$('big').querySelector('strong').textContent;$('mb').hidden=!t.startsWith('K');$('mb').textContent=t+' · 판정 보기';
 }
-const oriV=()=>S.T>0&&S.AP>0?[S.AP,S.T]:len('T')&&len('AP')?[len('AP'),len('T')]:null;
+const ln0=()=>slot?SL[0]?.ln||{}:ln;
+const oriV=()=>S.T>0&&S.AP>0?[S.AP,S.T]:len('T',ln0())&&len('AP',ln0())?[len('AP',ln0()),len('T',ln0())]:null;
 /* 방향은 횡단면에서 잰 두 값으로만 자동 판정. 직접 고른 값은 덮어쓰지 않고 다르면 알림 */
 function autoOri(){const a=oriV(),v=a&&S.view==='ax'&&S.pat==='nod'&&S.comp!=='cyst'?(a[0]>a[1]?'non':'par'):null;S.om=v;
   if(v){if(!S.orient||S.oa)S.orient=S.oa=v}else{if(S.oa&&S.orient===S.oa)S.orient=null;S.oa=null}}
 /* 유형에 해당하지 않는 이전 값 지우기 */
 function tidy(){if(S.pat!=='nod')Object.assign(S,{comp:null,view:null});
   if(S.pat!=='nod'||S.comp==='cyst')Object.assign(S,{echo:null,margin:null,orient:null,oa:null,om:null,foci:[]});
-  if(S.pat==='none'){Object.assign(S,{T:null,AP:null,L:null,ms:{},fna:''});delete S.c.mx;delete S.c.adh;for(const k of['T','AP'])delete ln[k];draw()}}
+  if(S.pat==='none'){Object.assign(S,{T:null,AP:null,L:null,ms:{},fna:''});delete S.c.mx;delete S.c.adh;for(const o of[ln,SL[0]?.ln,SL[1]?.ln])if(o)for(const k of['T','AP','L'])delete o[k];draw()}}
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.g){filter(b.dataset.g);$('galD').open=true;$('gal').scrollIntoView({behavior:'smooth'});return}
   const{k,v}=b.dataset; note='';
@@ -584,22 +588,34 @@ function copy(t,m){navigator.clipboard.writeText(t).then(()=>m.textContent='복�
 
 /* ===== 사진과 측정 ===== */
 const cv=$('cv'),cx=cv.getContext('2d');let im=null,sc=1,mode='',ln={},drag=null;
-const TIP={'':'횡단면 사진이면 가로와 앞뒤 선을 긋고 "잰 단면"에서 횡단면을 고르십시오. 크기는 눈금 보정 뒤 계산됩니다.',cal:'사진 옆 깊이 눈금에서 아는 길이만큼 선을 긋고, 그 길이를 mm로 넣으십시오.',T:'횡단면에서 결절의 가로 길이를 따라 끌어 주십시오.',AP:'횡단면에서 결절의 앞뒤 길이를 따라 끌어 주십시오.',roi:'결절과 주변 갑상선·앞목근육이 들어가도록 네모로 끌어 주십시오. 이름과 번호는 빼십시오.'};
-const COL={cal:'#ffd54a',T:'#4fd8ff',AP:'#ff9a6b',roi:'#8dff9a'},LN={cal:'눈금',T:'가로',AP:'앞뒤',roi:'분석 영역'};
-function setMode(m){mode=m;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('tip').textContent=TIP[m];$('calL').hidden=!(m==='cal'||ln.cal)}
+const TIP={'':'횡단면 사진이면 가로와 앞뒤 선을 긋고 "잰 단면"에서 횡단면을 고르십시오. 크기는 눈금 보정 뒤 계산됩니다.',cal:'사진 옆 깊이 눈금에서 아는 길이만큼 선을 긋고, 그 길이를 mm로 넣으십시오.',T:'횡단면에서 결절의 가로 길이를 따라 끌어 주십시오.',AP:'횡단면에서 결절의 앞뒤 길이를 따라 끌어 주십시오.',L:'종단면에서 결절의 가장 긴 머리–발 방향 길이를 따라 끌어 주십시오.',roi:'결절과 주변 갑상선·앞목근육이 들어가도록 네모로 끌어 주십시오. 이름과 번호는 빼십시오.'};
+const COL={cal:'#ffd54a',T:'#4fd8ff',AP:'#ff9a6b',L:'#e79bff',roi:'#8dff9a'},LN={cal:'눈금',T:'가로',AP:'앞뒤',L:'세로',roi:'분석 영역'};
+function setMode(m){mode=m;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('tip').textContent=slot&&!im?'':slot&&!m?'종단면의 깊이 눈금으로 눈금 보정을 다시 한 뒤 세로를 재십시오. 횡단면과 배율이 다를 수 있습니다.':TIP[m];$('calL').hidden=!im||!(m==='cal'||ln.cal);
+  document.querySelectorAll('[data-m]').forEach(b=>b.hidden=!im||(slot?!['cal','L'].includes(b.dataset.m):b.dataset.m==='L'));$('clr').hidden=$('chg').hidden=$('cam2').hidden=!im}
+/* 사진 두 칸: 0 횡단면, 1 종단면. 사진·선·눈금을 따로 기억 */
+let slot=0,SL=[null,null];
+function showSlot(n){if(slot===n&&im===(SL[n]?.im||null)&&im){}else if(SL[slot]){SL[slot].ln=ln;SL[slot].mm=$('calmm').value}
+  slot=n;const s=SL[n];im=s?.im||null;ln=s?.ln||{};$('calmm').value=s?.mm??10;drag=null;cv.hidden=!im;$('dropL').hidden=!!im;$('aiBox').hidden=!!n;
+  document.querySelectorAll('[data-sl]').forEach(b=>{const o=+b.dataset.sl===n;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+  if(im)fit(im);setMode('');draw()}
+function fit(i){const m=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight));cv.width=Math.round(i.naturalWidth*m);cv.height=Math.round(i.naturalHeight*m);cv.style.width=`min(100%,${Math.min(620,Math.max(cv.width,480))}px,max(220px,calc((100vh - 400px)*${(cv.width/cv.height).toFixed(4)})))`}
+/* 종단면 사진 넣기: 환자와 소견, 횡단면 값은 그대로 두고 세로만 새로 잼 */
+function takeL(f){if(!f||!f.type.startsWith('image/'))return;setM('read');const i=new Image,u=URL.createObjectURL(f),my=++ldN;i.onload=()=>{URL.revokeObjectURL(u);if(my!==ldN||!SL[0])return;if(slot===1){ln={};SL[1]=null}SL[1]={im:i,ln:{},mm:10};if(S.ms?.L){if(S.L===S.ms.L){S.L=null;delete S.c.mx}S.ms.L=null}im=null;showSlot(1);paint()};
+  i.onerror=()=>{URL.revokeObjectURL(u);$('tip').textContent='이 파일은 열 수 없습니다. JPG나 PNG 사진을 선택하십시오.'};i.src=u}
+const put=(f,cam)=>slot===1&&SL[0]?takeL(f):take(f,cam);
 function draw(){if(!im)return;cx.drawImage(im,0,0,cv.width,cv.height);const u=Math.max(cv.width/520,1);cx.lineWidth=2*u;cx.font=`700 ${14*u}px sans-serif`;
   for(const k in ln){const[a,b,c,d]=ln[k];cx.strokeStyle=cx.fillStyle=COL[k];cx.beginPath();if(k==='roi')cx.rect(a,b,c-a,d-b);else{cx.moveTo(a,b);cx.lineTo(c,d)}cx.stroke();if(k!=='roi')for(const[x,y]of[[a,b],[c,d]]){cx.beginPath();cx.arc(x,y,3.5*u,0,7);cx.fill()}
     cx.lineWidth=3*u;cx.strokeStyle='#000';const x=Math.min(Math.max(a,c)+6*u,cv.width-60*u),y=Math.max(Math.min(b,d)-5*u,15*u);cx.strokeText(LN[k],x,y);cx.fillText(LN[k],x,y);cx.lineWidth=2*u}}
-const len=k=>{const l=ln[k];return l?Math.hypot(l[2]-l[0],l[3]-l[1]):0};
-function measure(){const mmv=parseFloat($('calmm').value),r=len('cal')&&mmv>0?mmv/len('cal'):0,o=[S.T,S.AP].join();S.ms=S.ms||{};if(S.pat==='none'){draw();return}
-  for(const k of['T','AP']){if(r&&len(k)){S[k]=S.ms[k]=Math.round(len(k)*r*10)/10}else{if(S.ms[k]&&S[k]===S.ms[k])S[k]=null;S.ms[k]=null}}
-  if(o!==[S.T,S.AP].join())delete S.c.mx;autoOri();
+const len=(k,o=ln)=>{const l=o[k];return l?Math.hypot(l[2]-l[0],l[3]-l[1]):0};
+function measure(){const mmv=parseFloat($('calmm').value),r=len('cal')&&mmv>0?mmv/len('cal'):0,o=[S.T,S.AP,S.L].join();S.ms=S.ms||{};if(S.pat==='none'){draw();return}
+  for(const k of slot?['L']:['T','AP']){if(r&&len(k)){S[k]=S.ms[k]=Math.round(len(k)*r*10)/10}else{if(S.ms[k]&&S[k]===S.ms[k])S[k]=null;S.ms[k]=null}}
+  if(o!==[S.T,S.AP,S.L].join())delete S.c.mx;autoOri();
   paint()}
 const DROP=$('drop').innerHTML;
-function noImg(){im=null;ln={};$('ph').hidden=true;$('emp').hidden=false;$('drop').innerHTML=DROP}
+function noImg(){im=null;ln={};SL=[null,null];slot=0;$('ph').hidden=true;$('emp').hidden=false;$('drop').innerHTML=DROP}
 /* 새 사진·새 환자: 이전 사진, 눈금, 입력칸, AI 요청을 먼저 정리 */
 let ldN=0;function fresh(){ctl?.abort();ldN++;document.activeElement?.blur?.();S=blank();newCase('');note='';$('calmm').value=10;$('exSel').value='';$('more').open=false;noImg();paint()}
-function load(src,then){const i=new Image,my=++ldN;i.onload=()=>{if(src.startsWith('blob:'))URL.revokeObjectURL(src);if(my!==ldN)return;im=i;const m=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight));cv.width=Math.round(i.naturalWidth*m);cv.height=Math.round(i.naturalHeight*m);cv.style.width=`min(100%,${Math.min(620,Math.max(cv.width,480))}px,max(220px,calc((100vh - 400px)*${(cv.width/cv.height).toFixed(4)})))`;ln={};$('ph').hidden=false;$('emp').hidden=true;setMode('');draw();then?.()};i.onerror=()=>{if(my!==ldN)return;fresh();$('drop').innerHTML='<b>이 파일은 열 수 없습니다.</b> JPG나 PNG 사진을 선택하십시오.'};i.src=src}
+function load(src,then){const i=new Image,my=++ldN;i.onload=()=>{if(src.startsWith('blob:'))URL.revokeObjectURL(src);if(my!==ldN)return;SL=[{im:i,ln:{},mm:10},null];im=null;$('ph').hidden=false;$('emp').hidden=true;slot=0;showSlot(0);then?.()};i.onerror=()=>{if(my!==ldN)return;fresh();$('drop').innerHTML='<b>이 파일은 열 수 없습니다.</b> JPG나 PNG 사진을 선택하십시오.'};i.src=src}
 function take(f,cam){if(!f||!f.type.startsWith('image/'))return;setM('read');fresh();load(URL.createObjectURL(f),cam&&(()=>{setMode('roi');$('tip').textContent='촬영한 사진입니다. '+TIP.roi}))}
 /* 촬영: 휴대폰·태블릿은 기본 카메라 앱, PC는 웹캠 */
 let stream=null;const camMsg=t=>{$('camM').textContent=t;if(im)$('tip').textContent=t};
@@ -608,18 +624,18 @@ async function camera(){if(matchMedia('(pointer:coarse)').matches){$('cam').clic
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});$('camV').srcObject=stream;$('camD').showModal()}
   catch(e){camOff();camMsg(e?.name==='NotAllowedError'?'카메라 사용이 허용되지 않았습니다. 브라우저 권한을 허용하거나 휴대폰에서 여십시오.':'이 기기에서 카메라를 찾지 못했습니다. 휴대폰에서 열거나 사진 파일을 넣으십시오.')}}
 $('camB').onclick=$('camTop').onclick=$('cam2').onclick=camera;$('camX').onclick=camOff;$('camD').addEventListener('close',camOff);
-$('shot').onclick=()=>{const v=$('camV');if(!v.videoWidth)return;const q=document.createElement('canvas');q.width=v.videoWidth;q.height=v.videoHeight;q.getContext('2d').drawImage(v,0,0);q.toBlob(b=>{camOff();take(b,1)},'image/jpeg',.95)};
-$('cam').onchange=e=>{take(e.target.files[0],1);e.target.value=''};
+$('shot').onclick=()=>{const v=$('camV');if(!v.videoWidth)return;const q=document.createElement('canvas');q.width=v.videoWidth;q.height=v.videoHeight;q.getContext('2d').drawImage(v,0,0);q.toBlob(b=>{camOff();put(b,1)},'image/jpeg',.95)};
+$('cam').onchange=e=>{put(e.target.files[0],1);e.target.value=''};
 $('helpB').onclick=()=>{const o=$('feat').classList.toggle('help');$('helpB').classList.toggle('on',o);$('helpB').setAttribute('aria-pressed',o)};
-$('drop').onclick=$('chg').onclick=()=>$('file').click();$('file').onchange=e=>{take(e.target.files[0]);e.target.value=''};
+document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>showSlot(+b.dataset.sl));$('drop').onclick=$('dropL').onclick=$('chg').onclick=()=>$('file').click();$('file').onchange=e=>{put(e.target.files[0]);e.target.value=''};
 addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('on')});addEventListener('dragleave',()=>$('drop').classList.remove('on'));
-addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('on');take(e.dataTransfer.files[0])});
-addEventListener('paste',e=>{const f=[...e.clipboardData.files][0];if(f){e.preventDefault();take(f)}});
+addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('on');put(e.dataTransfer.files[0])});
+addEventListener('paste',e=>{const f=[...e.clipboardData.files][0];if(f){e.preventDefault();put(f)}});
 $('tools').addEventListener('click',e=>{const m=e.target.dataset?.m;if(m)setMode(mode===m?'':m)});$('clr').onclick=()=>{ln={};draw();setMode('');measure()};$('calmm').oninput=measure;
 const pt=e=>{const r=cv.getBoundingClientRect(),q=(v,m)=>Math.min(Math.max(v,0),m);return[q((e.clientX-r.left)*cv.width/r.width,cv.width),q((e.clientY-r.top)*cv.height/r.height,cv.height)]};
 cv.onpointerdown=e=>{if(!mode){$('tip').textContent='먼저 아래에서 무엇을 잴지 고르십시오.';return}cv.setPointerCapture(e.pointerId);const p=pt(e);drag=ln[mode]=[...p,...p]};
 cv.onpointermove=e=>{if(!drag)return;[drag[2],drag[3]]=pt(e);draw()};
-cv.onpointerup=cv.onpointercancel=()=>{if(!drag)return;const l=drag,k=mode;drag=null;if(Math.hypot(l[2]-l[0],l[3]-l[1])<8){delete ln[k];draw();if(k!=='roi')measure();return}if(k==='roi')ln.roi=[Math.min(l[0],l[2]),Math.min(l[1],l[3]),Math.max(l[0],l[2]),Math.max(l[1],l[3])];draw();if(k!=='roi')measure();setMode(k==='cal'?'T':k==='T'?'AP':'')};
+cv.onpointerup=cv.onpointercancel=()=>{if(!drag)return;const l=drag,k=mode;drag=null;if(Math.hypot(l[2]-l[0],l[3]-l[1])<8){delete ln[k];draw();if(k!=='roi')measure();return}if(k==='roi')ln.roi=[Math.min(l[0],l[2]),Math.min(l[1],l[3]),Math.max(l[0],l[2]),Math.max(l[1],l[3])];draw();if(k!=='roi')measure();setMode(k==='cal'?slot?'L':'T':k==='T'?'AP':'')};
 $('reset').onclick=fresh;
 
 /* ===== AI 소견 제안 ===== */
@@ -671,11 +687,11 @@ const off=()=>{$('aiBtn').disabled=true;st('이 화면에서는 AI 버튼을 쓸
 (async()=>{try{sample=await window.claude?.use?.('sample');const l=sample&&await sample.limits();maxImg=l?.images?.maxCount||0}catch{}if(sample&&maxImg){$('aiBtn').disabled=false;st('')}else off()})();
 const blobOf=()=>new Promise(r=>{const[a,b,c,d]=ln.roi||[0,0,cv.width,cv.height],q=document.createElement('canvas');q.width=c-a;q.height=d-b;q.getContext('2d').drawImage(im,a*im.naturalWidth/cv.width,b*im.naturalHeight/cv.height,(c-a)*im.naturalWidth/cv.width,(d-b)*im.naturalHeight/cv.height,0,0,q.width,q.height);q.toBlob(r,'image/jpeg',.93)});
 const d2b=u=>{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})};
-$('aiBtn').onclick=async()=>{if(!im||!ready())return;if(!ln.roi&&cur!=='ex'){setMode('roi');$('aiOut').textContent='먼저 사진에서 AI로 보낼 부분을 네모로 지정하십시오. 환자 이름과 번호는 빼야 합니다.';return}const ref=A?.ref||pick(S);ctl=new AbortController;$('aiBtn').disabled=true;$('aiStop').hidden=false;st('사진을 보는 중. 보통 10초에서 1분 걸립니다.');const mine=im;let dead=false;
+$('aiBtn').onclick=async()=>{if(!im||!ready())return;if(!ln.roi&&cur!=='ex'){setMode('roi');$('aiOut').textContent='먼저 사진에서 AI로 보낼 부분을 네모로 지정하십시오. 환자 이름과 번호는 빼야 합니다.';return}const ref=A?.ref||pick(S);ctl=new AbortController;$('aiBtn').disabled=true;$('aiStop').hidden=false;st('사진을 보는 중. 보통 10초에서 1분 걸립니다.');const mine=SL[0].im;let dead=false;
   try{const refs=REFS.filter(i=>IMG[i]).slice(0,Math.max(0,maxImg-1)),D=id=>EX.find(e=>e.id===id).d.replace(/\. .*암$|\. 양성.*$/,'');
     const p=PROMPT+(refs.length?`\n\n첨부 영상: 1번이 판독할 영상입니다. 2번부터는 소견 용어를 맞추기 위한 참고 영상이며 판독 대상이 아닙니다.\n${refs.map((r,i)=>`${i+2}번: ${D(r)}`).join('\n')}`:'');
     const j=await sample.json(p,{images:[await blobOf(),...refs.map(r=>d2b(IMG[r]))],modelTier:'complex',signal:ctl.signal});
-    if(mine===im){applyAI(j,ref);st('')}
+    if(mine===SL[0]?.im){applyAI(j,ref);st('')}
   }catch(e){dead=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'].includes(e?.code);st(e?.code==='cancelled'?'중지했습니다.':dead?'AI 사용이 허용되지 않아 직접 입력으로 진행합니다.':e?.code==='rate_limited'?'사용 한도에 걸렸습니다. 잠시 뒤 다시 누르십시오.':'답을 받지 못했습니다. 다시 누르거나 직접 입력하십시오.')}
   $('aiStop').hidden=true;$('aiBtn').disabled=dead};
 $('aiStop').onclick=()=>ctl?.abort();
@@ -782,7 +798,7 @@ const CC=[
 {n:'14. 실습 체크리스트',f:null,chk:1,h:'실제 환자를 검사할 때마다 한 항목씩 확인하고, 지도전문의와 함께 어디까지 혼자 할 수 있는지 표시합니다.'}];
 
 /* --- 실습 체크리스트 --- */
-const PK='ktirads-prac-v1',PL=[['준비','환자를 확인하고, 목을 편 자세와 탐촉자 방향 표시를 맞춤',[[1],[0,3]]],['화면 조절','갑상선 프리셋을 고르고 깊이, 초점, 게인을 맞춤',[[0,2]]],['횡단면','양쪽 엽을 위에서 아래까지, 협부까지 빠짐없이 훑음',[[1]]],['종단면','양쪽 엽을 안쪽에서 바깥쪽까지 훑음',[[1]]],['갑상선 바탕','크기와 실질 에코가 고른지 평가함',[[2],[12]]],['결절 측정','위치를 적고 가로와 앞뒤는 횡단면, 세로는 종단면에서 잼',[[1],[6]]],['결절 소견','구성, 에코, 변연, 방향, 고에코 초점을 차례로 말함',[[3],[4],[5],[6],[7]]],['피막 침범','피막, 띠근육, 기관, 되돌이후두신경 쪽을 확인함',[[11]]],['림프절','중심경부와 양쪽 옆 목을 보고, 의심되면 짧은지름을 잼',[[1],[11]]],['저장과 판독','기본 사진을 저장하고 등급, 조직검사, 추적까지 판독문을 씀',[[1,'s'],[9]]]],PN=['아직','도움 받아','혼자'];
+const PK='ktirads-prac-v1',PL=[['준비','환자를 확인하고, 목을 편 자세와 탐촉자 방향 표시를 맞춤',[[0,3],[1]]],['화면 조절','갑상선 프리셋을 고르고 깊이, 초점, 게인을 맞춤',[[0,2]]],['횡단면','양쪽 엽을 위에서 아래까지, 협부까지 빠짐없이 훑음',[[1]]],['종단면','양쪽 엽을 안쪽에서 바깥쪽까지 훑음',[[1]]],['갑상선 바탕','크기와 실질 에코가 고른지 평가함',[[2],[12]]],['결절 측정','위치를 적고 가로와 앞뒤는 횡단면, 세로는 종단면에서 잼',[[1],[6]]],['결절 소견','구성, 에코, 변연, 방향, 고에코 초점을 차례로 말함',[[3],[4],[5],[6],[7]]],['피막 침범','피막, 띠근육, 기관, 되돌이후두신경 쪽을 확인함',[[11]]],['림프절','중심경부와 양쪽 옆 목을 보고, 의심되면 짧은지름을 잼',[[1],[11]]],['저장과 판독','기본 사진을 저장하고 등급, 조직검사, 추적까지 판독문을 씀',[[1,'s'],[9]]]],PN=['아직','도움 받아','혼자'];
 let pr={};try{pr=JSON.parse(localStorage.getItem(PK))||{}}catch{}
 const prS=()=>{try{localStorage.setItem(PK,JSON.stringify(pr))}catch{}},prN=v=>PL.filter((_,i)=>pr[i]===v).length;let prZ=0;
 const pracH=()=>`<div class="pn"><p style="margin:0 0 4px"><b>혼자 ${prN(2)} / ${PL.length}</b> · 도움 받아 ${prN(1)}</p>${PL.map(([a,b,c],i)=>`<div class="pc"><div><b>${i+1}. ${a}</b> <span>${b}</span> <span class="lks">${c.map(([q,z])=>`<button type="button" class="lk" data-lk="${q}" data-z2="${z??''}">${CC[q].n}${q===0&&z?' ('+DT[z]+')':z==='s'?' (저장 확인표)':''}</button>`).join('')}</span></div><div class="ch" role="group" aria-label="${a}">${PN.map((x,v)=>`<button type="button" data-pc="${i}-${v}" class="${(pr[i]||0)===v?'on':''}" aria-pressed="${(pr[i]||0)===v}">${x}</button>`).join('')}</div></div>`).join('')}<div class="tools" style="margin-top:10px"><button type="button" class="sb go" data-a="pcp">결과 복사</button><button type="button" class="sb" data-a="pcz">${prZ?'정말 지우기':'모두 지우기'}</button><span class="hint" id="pcM" aria-live="polite"></span></div><p class="hint" style="margin-top:6px">이 브라우저에만 저장됩니다. 환자 이름과 번호는 적지 않습니다. 스스로 점검하는 표이며 공식 평가 도구가 아닙니다.</p></div>`;
