@@ -112,7 +112,8 @@ main#read{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)}.rs{
 @media(max-width:1099px){main#read{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:760px){#cl button{white-space:nowrap}.cg,.vc,.qz,.two,main#read,.os.stp,#usG{grid-template-columns:minmax(0,1fr)}#cl{flex-direction:row;overflow-x:auto}#cl button{flex:none}.gh{flex:none;align-self:center}.usw>div{min-width:520px}.swh{display:inline}.os{grid-template-columns:repeat(2,minmax(0,1fr))}.qz .im img{max-height:44vh}.pcs{grid-template-columns:minmax(0,1fr)}.cs .pk,.cs .im,.cs .dg{height:130px}.cs .pk img,.cs .im img{height:126px}}
 .dv{position:relative}.dv .vd{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none;border-radius:8px}.vbar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;margin:8px 0 4px}.vbar .on{background:var(--ac);color:var(--on)}.vbar .vn{font-size:.84rem;color:var(--mu);font-variant-numeric:tabular-nums;min-width:4.6em}.im{position:relative}.vi{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.72);color:#ffd54a;font-style:normal;font-size:.75rem;line-height:1;padding:4px 6px;border-radius:5px}[data-novid] .vbar,[data-novid] .vi{display:none}
-/* 모의 검사 */
+.chg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chg h3 .tn{display:inline;margin-left:5px}.cht th{width:auto}.cht .df>*{background:var(--wnb)}.lv .sb:has(.tn){line-height:1.2;text-align:center}
+/* 도플러 연습 */
 .cg.sm{grid-template-columns:max-content minmax(0,1.55fr) minmax(300px,1fr)}.sm #cl{gap:2px}.sm #cl button{padding:5px 10px;white-space:nowrap}#smC{display:block;width:100%;height:auto;background:#000;border-radius:8px;touch-action:none;cursor:crosshair}#smC:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.smv .hr{margin-bottom:6px}.smv .hint{margin:8px 0 0}.smv .tools .on,.smk .op .on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 .smr{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.9em;gap:8px;align-items:center;font-size:.88rem;margin:3px 0}.smr[hidden]{display:none}.smr>.op{grid-column:2/4}.smr .op button{min-height:32px;padding:3px 10px;font-size:.85rem}.smr input{width:100%;accent-color:var(--ac)}.smr b{text-align:right;font-variant-numeric:tabular-nums}
 .smm{background:var(--acs);border-radius:9px;padding:7px 12px;font-size:.9rem}.smm .num{font-size:1.18rem;margin-right:8px;font-variant-numeric:tabular-nums}.smm span{display:block;margin-top:2px}#smI .simt{margin:7px 0 0;line-height:1.42}#smI p{font-size:.9rem;line-height:1.5}
@@ -125,7 +126,7 @@ main#read{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)}.rs{
 <body data-mode="learn">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="usB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62686d"/><stop offset=".6" stop-color="#4b5055"/><stop offset="1" stop-color="#1d2023"/></linearGradient><pattern id="usT" width="22" height="9" patternUnits="userSpaceOnUse"><path d="M2 2h8M13 6.5h6" stroke="#8d9499" stroke-width="1.3"/></pattern><pattern id="usL" width="90" height="9" patternUnits="userSpaceOnUse"><path d="M0 2h70M30 6.5h60" stroke="#858c91" stroke-width="1.2"/></pattern><filter id="usN" x="0" y="0" width="1" height="1"><feGaussianBlur in="SourceGraphic" stdDeviation=".7" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".16 .3" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.62" result="a"/><feFlood flood-color="#fff"/><feComposite in2="a" operator="in" result="n"/><feComposite in="s" in2="n" operator="arithmetic" k1=".85" k2=".62" k3="0" k4="0" result="m"/><feComposite in="m" in2="s" operator="in"/></filter><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs></svg>
 <div class="wrap">
-<header><div class="t"><h1>경동맥 초음파</h1><div class="seg2" role="group" aria-label="화면"><button type="button" data-md="learn">학습</button><button type="button" data-md="read">판정</button></div><button type="button" class="ln" data-tab="c">개념</button><button type="button" class="ln" data-tab="s">모의 검사</button><button type="button" class="ln" data-tab="q">퀴즈</button><button type="button" class="ln" data-tab="w">하나만 바꾸면?</button><button type="button" class="ln" data-tab="v">증례</button><button type="button" class="ln" data-tab="x">임상 적용</button><button type="button" class="ln" data-tab="r">내 기록</button><button type="button" id="howB" aria-haspopup="dialog">사용법</button></div>
+<header><div class="t"><h1>경동맥 초음파</h1><div class="seg2" role="group" aria-label="화면"><button type="button" data-md="learn">학습</button><button type="button" data-md="read">판정</button></div><button type="button" class="ln" data-tab="c">개념</button><button type="button" class="ln" data-tab="s">도플러 연습</button><button type="button" class="ln" data-tab="q">퀴즈</button><button type="button" class="ln" data-tab="v">증례</button><button type="button" class="ln" data-tab="x">임상 Q&amp;A</button><button type="button" class="ln" data-tab="r">내 기록</button><button type="button" id="howB" aria-haspopup="dialog">사용법</button></div>
 <p>교육·진료 보조용 참고 자료이며 의학적 판단을 대신하지 않습니다. 관련 문의: <a href="mailto:jugkim@knu.ac.kr">jugkim@knu.ac.kr</a></p><p>협착 기준: IAC 수정 기준(2021·2023, 50% 협착 PSV 180). 2003년 SRU 기준과 다르면 함께 표시합니다. 학회 공식 승인 프로그램은 아닙니다.</p></header>
 <div id="learn"></div>
 <main id="read" hidden>
@@ -133,10 +134,10 @@ main#read{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)}.rs{
 <div class="card" id="inp"></div>
 <div><div class="card"><div class="hr"><h2>3. 결과 <span class="en">Result</span></h2><button type="button" class="sb" id="rst">새로 입력</button></div><div id="res" aria-live="polite"></div></div><div class="card"><div class="hr"><h2>결과지 문구 <span class="en">Report text</span></h2><button type="button" class="sb" id="cp">복사</button></div><textarea id="rep" readonly aria-label="결과지 문구"></textarea></div></div>
 </main>
-<details class="card" id="src"><summary>판정 기준과 출처</summary><ul id="refs"></ul><p class="hint">사진과 동영상은 각 논문의 사용 조건(CC BY, CC BY-NC)에 따라 잘라 쓰고 출처를 적었습니다. 영리 목적으로는 쓸 수 없습니다. 파형과 혈관 도식, 화면 해부 그림은 제작자가 그린 약도입니다. 모의 검사의 화면과 소리는 계산으로 만든 것이며, 협착률에 따른 속도는 교육용 대표값입니다. 실제 환자는 같은 협착률에서도 속도가 다릅니다.</p></details>
+<details class="card" id="src"><summary>판정 기준과 출처</summary><ul id="refs"></ul><p class="hint">사진과 동영상은 각 논문의 사용 조건(CC BY, CC BY-NC)에 따라 잘라 쓰고 출처를 적었습니다. 영리 목적으로는 쓸 수 없습니다. 파형과 혈관 도식, 화면 해부 그림은 제작자가 그린 약도입니다. 도플러 연습의 화면과 소리는 계산으로 만든 것이며, 협착률에 따른 속도는 교육용 대표값입니다. 실제 환자는 같은 협착률에서도 속도가 다릅니다.</p></details>
 </div>
 <dialog id="how" aria-labelledby="howT"><div class="hd"><h2 id="howT">사용법</h2><button class="sb" id="howX" type="button">닫기</button></div>
-<h3>학습</h3><ul><li><b>개념</b>: 13단원입니다. 1번에서 도플러 각도와 속도 눈금을 직접 움직여 봅니다. 사진과 화면 그림은 누르면 크게 보입니다. "▶ 동영상" 표시가 있는 것은 누르면 움직이며, 한 장면씩 넘기거나 느리게 볼 수 있습니다. 동영상은 video 폴더에 있습니다.</li><li><b>모의 검사</b>: 움직이는 이중초음파 화면에서 탐촉자 기울기, 빔 방향, 각도 보정, 눈금, 증폭을 직접 맞춥니다. 소리를 켜면 흐름 속도에 따라 높이가 달라집니다. "이름 가리고 판정"에서는 틀어진 설정을 바로잡고 협착 정도를 고릅니다. 계산으로 그린 화면이며 실제 환자 영상이 아닙니다.</li><li><b>퀴즈</b>: 사진, 파형 읽기, 숫자 판정, 개념 문제가 나옵니다. 파형과 숫자는 매번 새로 만들어집니다.</li><li><b>하나만 바꾸면?</b>: 값 하나가 바뀌었을 때 판정이 어떻게 달라지는지 맞힙니다.</li><li><b>증례</b>: 순서대로 답하며 풀고, 다 풀면 사진 설명과 정리가 나옵니다.</li><li><b>임상 적용</b>: 누구를 검사하고, 결과를 어떻게 쓰고, 언제 다시 보는지 정리했습니다.</li></ul>
+<h3>학습</h3><ul><li><b>개념</b>: 13단원입니다. 1번에서 도플러 각도와 속도 눈금을 직접 움직여 봅니다. 사진과 화면 그림은 누르면 크게 보입니다. "▶ 동영상" 표시가 있는 것은 누르면 움직이며, 한 장면씩 넘기거나 느리게 볼 수 있습니다. 동영상은 video 폴더에 있습니다.</li><li><b>도플러 연습</b>: 움직이는 이중초음파 화면에서 탐촉자 기울기, 빔 방향, 각도 보정, 눈금, 증폭을 직접 맞춥니다. 소리를 켜면 흐름 속도에 따라 높이가 달라집니다. "이름 가리고 판정"에서는 틀어진 설정을 바로잡고 협착 정도를 고릅니다. 계산으로 그린 화면이며 실제 환자 영상이 아닙니다. 실제 영상은 "▶ 동영상" 표시가 있는 사진입니다.</li><li><b>퀴즈</b>: 사진, 파형 읽기, 숫자 판정, 개념 문제가 나옵니다. 사진과 개념 문제는 한 바퀴를 다 돌 때까지 되풀이되지 않고, 숫자는 매번 새로 만들어집니다. 틀린 사진·개념 문제는 "틀린 문제"에 모여 다시 풀 수 있습니다. "조건이 바뀌면"에서는 플라크 크기, 반대쪽 폐색, 스텐트처럼 한 가지가 달라졌을 때 판정이 어떻게 바뀌는지 맞힙니다.</li><li><b>증례</b>: 순서대로 답하며 풀고, 다 풀면 사진 설명과 정리가 나옵니다.</li><li><b>임상 Q&amp;A</b>: 누구를 검사하고, 결과를 어떻게 쓰고, 언제 다시 보는지 정리했습니다.</li></ul>
 <h3>판정</h3><ul><li>오른쪽과 왼쪽을 바꿔 가며 기기에 나온 PSV, EDV와 총경동맥 PSV를 넣습니다.</li><li>증상과 시기를 먼저 고릅니다. 최근 뇌졸중·TIA 증상이 있으면 협착과 관계없이 응급 안내가 맨 위에 나옵니다.</li><li>플라크 크기와 흐름 모양을 함께 넣으십시오. 속도와 맞지 않거나 석회화가 길게 가리면 등급을 정하지 않고 "재평가 필요" 또는 "판정 불가"로 나옵니다.</li><li>결과지 문구에는 화면과 같은 판정과 제한점이 들어갑니다.</li><li>사진에서 재려면 먼저 깊이 눈금 두 점을 눌러 크기를 맞춘 다음, 잴 곳의 양 끝을 누릅니다.</li><li>결과지 문구는 복사해 고쳐 쓸 수 있습니다.</li></ul>
 <h3>용어</h3><p>PSV: 수축기 최고 속도. EDV: 확장기 말 속도. 비율: 내경동맥 PSV ÷ 총경동맥 PSV.</p><h3>관련 문의</h3><p><a href="mailto:jugkim@knu.ac.kr">jugkim@knu.ac.kr</a></p></dialog>
 <dialog id="usD" aria-labelledby="usH"><div class="hd"><h2 id="usH"></h2><button class="sb" id="usX" type="button">닫기</button></div><div id="usG"></div><p id="usP" style="margin:8px 0"></p><button class="sb" id="usO" type="button">이름 숨기기</button><p class="hint">그림은 위치 관계를 보여 주는 약도입니다. 실제 사진은 환자와 탐촉자 위치에 따라 모양이 다릅니다.</p></dialog>
@@ -157,8 +158,8 @@ const TE={
 '흉쇄유돌근':'Sternocleidomastoid','띠근육':'Strap muscles','속목정맥':'Internal jugular vein','갑상선':'Thyroid','미주신경':'Vagus nerve','목긴근':'Longus colli','외경동맥 가지':'ECA branch','가까운 벽':'Near wall','팽대부':'Carotid bulb','재는 구간 10 mm':'10 mm segment','내강–내막 경계':'Lumen–intima interface','중막–외막 경계':'Media–adventitia interface','깊은 목근육':'Deep neck muscles','가로돌기':'Transverse process','그림자':'Acoustic shadow','척추정맥':'Vertebral vein',
 /* 증례, 임상 적용, 기록 */
 '플라크와 위험도':'Plaque and risk','협착 정도 정하기':'Grading stenosis','치료와 추적':'Treatment and follow-up','동맥경화가 아닌 경우':'Non-atherosclerotic disease','검사 기술':'Technique','속도만 믿으면 틀리는 경우':'Velocity pitfalls',
-'누가 검사하나':'Indications','결과를 받은 뒤':'After the result','추적 검사':'Follow-up','다른 검사가 필요할 때':'When to use other imaging','떠다니는 혈전':'Free-floating thrombus','혈관 구별':'ICA vs ECA','기기':'Instrumentation','허상':'Artifacts','그 밖의 병':'Other diseases','모의 검사':'Simulated scan','증례':'Cases',
-/* 모의 검사 */
+'누가 검사하나':'Indications','결과를 받은 뒤':'After the result','추적 검사':'Follow-up','다른 검사가 필요할 때':'When to use other imaging','떠다니는 혈전':'Free-floating thrombus','혈관 구별':'ICA vs ECA','기기':'Instrumentation','허상':'Artifacts','조건이 바뀌면':'Discordant findings','파형 읽기':'Waveform reading','개념':'Concepts','반대쪽 내경동맥':'Contralateral ICA','검사 순서':'Scanning protocol','임상':'Clinical use','틀린 문제':'Review missed','그 밖의 병':'Other diseases','도플러 연습':'Doppler simulator','증례':'Cases',
+/* 도플러 연습 */
 '도혈':'Subclavian steal','그 밖':'Others','연습':'Practice','이름 가리고 판정':'Blinded reading','표시':'Display mode','흑백':'B-mode','파워':'Power Doppler','빔 방향':'Beam steering','협착률':'Stenosis (NASCET)','탐촉자 기울기':'Heel-toe angle','각도 보정':'Angle correction','표본 용적 크기':'Gate size','속도 눈금 폭':'Velocity scale','기준선 내리기':'Baseline shift','파형 증폭':'Spectral gain','색 눈금':'Color scale (PRF)','색 증폭':'Color gain','화면 밝기':'B-mode gain','표본 용적 위치':'Sample volume position','각도 보정선':'Angle cursor','속도 눈금':'Velocity scale','증폭':'Gain','기기 조작':'Machine controls',
 '↙ 왼쪽':'Left','↓ 똑바로':'Straight','↘ 오른쪽':'Right','반전':'Invert','❚❚ 정지':'Freeze','▶ 다시 움직임':'Unfreeze','측두동맥 두드리기':'Temporal tap',
 /* 판정 */
@@ -538,9 +539,9 @@ const CQ=[['누가 검사하나',[
 ['다른 검사가 필요할 때',[
  ['초음파만으로 부족한 경우는?','속도와 플라크가 맞지 않을 때, 거의 막힘이나 폐색이 의심될 때, 석회화가 1 cm 넘게 가릴 때, 분기부가 높아 끝까지 보이지 않을 때, 시술을 계획할 때, 박리나 혈관염이 의심될 때입니다.'],
  ['CT와 MR 혈관조영술은 어떻게 고릅니까?','CT는 빠르고 석회화와 가는 내강을 잘 보여 주지만 조영제와 방사선이 필요합니다. MR은 방사선이 없지만 협착을 심하게 보이게 할 수 있습니다. 콩팥 기능이 떨어진 환자는 영상의학과와 상의합니다.']]]];
-/* ===== 하나만 바꾸면? ===== */
+/* ===== 퀴즈: 조건이 바뀌면 (바탕값과 바꿀 값) ===== */
 const WB=()=>rnd([{psv:150,edv:38,cca:90,pl:'lt'},{psv:210,edv:70,cca:80,pl:'ge'},{psv:95,edv:30,cca:75,pl:'lt'},{psv:260,edv:110,cca:60,pl:'ge'},{psv:240,edv:80,cca:75,pl:'ge'},{psv:80,edv:28,cca:75,pl:'none'}]);
-const WC=[b=>({k:'내경동맥 PSV',v:{...b,psv:b.psv>=180?rnd([110,160]):rnd([195,250])}}),b=>({k:'총경동맥 PSV',v:{...b,cca:b.psv/b.cca>=2?Math.round(b.psv/1.5):Math.round(b.psv/2.6)}}),b=>b.pl==='ge'?{k:'흐름 모양',v:{...b,flow:'string'}}:null,b=>({k:'플라크 크기',v:{...b,pl:{none:'ge',lt:'ge',ge:'none'}[b.pl]}}),b=>({k:'EDV',v:{...b,edv:b.edv>=100?60:120}}),b=>b.pl==='none'?null:{k:'반대쪽',v:{...b,contra:1}},b=>b.pl==='none'?null:{k:'스텐트',v:{...b,stent:1}}];
+const WC=[b=>({k:'총경동맥 PSV',v:{...b,cca:b.psv/b.cca>=2?Math.round(b.psv/1.5):Math.round(b.psv/2.6)}}),b=>b.pl==='ge'?{k:'흐름 모양',v:{...b,flow:'string'}}:null,b=>({k:'플라크 크기',v:{...b,pl:{none:'ge',lt:'ge',ge:'none'}[b.pl]}}),b=>b.psv<200?null:({k:'EDV',v:{...b,edv:b.edv>=100?60:120}}),b=>b.pl==='none'?null:{k:'반대쪽',v:{...b,contra:1}},b=>b.pl==='none'?null:{k:'스텐트',v:{...b,stent:1}}];
 const REFS=[
 ['The POCUS Atlas. Vascular: carotid bulb, carotid and IJ, carotid dissection','https://www.thepocusatlas.com/vascular','정상과 박리 동영상 CC BY-NC 4.0 (잘라서 줄임)'],
 ['Kanber B, et al. Dynamic variations in the ultrasound greyscale median of carotid artery plaques. Cardiovasc Ultrasound 2013;11:21','10.1186/1476-7120-11-21','플라크 움직임 동영상 CC BY 2.0 (줄임)'],
@@ -574,6 +575,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(REC))}catch(e){}},hi
 const flip=s=>s.replace(/왼쪽|오른쪽/g,m=>m==='왼쪽'?'오른쪽':'왼쪽');
 const pic=(id,big)=>IMG[id]?`<button type="button" class="im" data-z="${id}" aria-label="사진 크게 보기"><img src="${IMG[id]}" alt="${esc(EX[id][0])}">${VID[id]?'<i class="vi">▶ 동영상</i>':""}</button>`:D[id]?`<div class="dg">${D[id]()}</div>`:'';
 const srcOf=id=>EX[id]?`${EX[id][1]} <span class="hint">(${EX[id][0]})</span>`:'제작한 도식';
+if(REC.q['하나만 바꾸면?']){const a=REC.q['하나만 바꾸면?'],b=REC.q['조건이 바뀌면']||{n:0,ok:0};REC.q['조건이 바뀌면']={n:a.n+b.n,ok:a.ok+b.ok};delete REC.q['하나만 바꾸면?'];save()}
+if(REC.q['모의 '+'검사']){const o='모의 '+'검사',a=REC.q[o],b=REC.q['도플러 연습']||{n:0,ok:0};REC.q['도플러 연습']={n:a.n+b.n,ok:a.ok+b.ok};delete REC.q[o];save()}
 let tab='c',ci=0,cq=null;const L=$('learn');
 const UL={"0":"st","1":"cca","2":"cca","3":"eca","4":"ica","5":"cca","6":"calc","7":"st","8":"near","9":"partial","10":"dis","11":"calc"};document.addEventListener('click',e=>{const b=e.target.closest('[data-sk2]');if(b){SIM._.load(b.dataset.sk2);go('s')}});
 /* ===== 개념 ===== */
@@ -591,30 +594,128 @@ function simU(){if(!$('s1'))return;const r=Math.PI/180,c=Math.cos,e=ang+5>=89?nu
  $('s1').innerHTML=`<svg class="wv" viewBox="0 0 640 170" role="img" aria-label="도플러 각도 그림"><rect width="640" height="170" fill="#3b4247"/><rect y="66" width="640" height="60" fill="#8e2a24"/><path d="M0 64H640M0 128H640" stroke="#dfe4e7" stroke-width="3"/><path d="M250 ${y}H470" stroke="#fff" stroke-width="3"/><path d="M470 ${y}l-14 -7v14Z" fill="#fff"/><path d="M${x-lx} ${y-ly}L${x+lx*.35} ${y+ly*.35}" stroke="#FFC629" stroke-width="3" stroke-dasharray="8 5"/><path d="M${x-44} ${y}A44 44 0 0 1 ${x-44*c(a)} ${y-44*Math.sin(a)}" stroke="#FFC629" stroke-width="3" fill="none"/><text x="${x-52}" y="${y+22}" fill="#FFC629" font-size="20" font-weight="700" text-anchor="end">${ang}°</text><text x="482" y="${y+6}" fill="#fff" font-size="16">혈류</text><text x="12" y="24" fill="#FFC629" font-size="16">초음파 빔</text></svg><p class="${ok?'g':'b'}"><b>${ang===0?'각도 보정이 필요 없는 이상적인 각도이지만 경동맥에서는 만들기 어렵습니다.':ang<30?'속도는 정확하지만 경동맥에서는 만들기 어려운 각도입니다.':ok?'알맞은 각도입니다.':ang>=80?'거의 직각이라 흐름이 잡히지 않습니다.':'60도를 넘었습니다. 탐촉자 끝을 눌러 각도를 줄입니다.'}</b> ${e==null?'':`각도 보정선을 5도 잘못 맞추면 100 cm/s가 <b>${100+e} cm/s</b>로 나옵니다.`}</p>`;$('rAv').textContent=ang+'도';
  const mn=-Math.round(sc*(50-bl)/100),mx=sc+mn,al=225>mx;$('s2').innerHTML=wave({type:'ica',psv:225,edv:60,max:mx,min:mn,broad:1,h:170,lab:'둘러겹침 도식'})+`<p class="${al?'b':'g'}"><b>${al?'둘러겹침이 있습니다.':'둘러겹침이 없습니다.'}</b> 실제 PSV는 225 cm/s이고, 위쪽 한계는 ${mx} cm/s입니다.${al?' 눈금을 올리거나 기준선을 내리십시오.':''}</p>`;$('rSv').textContent=sc;$('rBv').textContent=bl+'%'}
 function drawC(){const u=CC[ci];if(!cq&&u.q)newCmp();
- L.innerHTML=`<div class="cg"><nav class="pn" id="cl" aria-label="개념 목록">${CC.map((q,i)=>`<button type="button" data-ci="${i}" class="${i===ci?'on':''}">${i+1}. ${q.n}${tn(q.en)}</button>`).join('')}</nav><div><div class="pn"><h2>${u.n} <span class="en">${u.en}</span></h2><p>${u.h}${UL[ci]?` <button type="button" class="lk mv in" data-sk2="${UL[ci]}">▶ 모의 검사에서 움직이는 화면 보기</button>`:""}</p>${u.steps?stepsH():u.anat?anatH():u.chk?chkH():''}${u.o?`<div class="os">${u.o.map(([id,n,e,d])=>`<div class="o">${pic(id)}<div><b>${n} <span class="en">${e}</span></b>${d}${SIM.LV[id]?`<button type="button" class="lk mv" data-sv="${id}">▶ 움직이는 화면</button>`:""}</div></div>`).join('')}</div>`:''}${u.tb?tbl(u.tb,u.tn):''}</div>${u.sim?simH():''}${u.t?`<div class="two"><div class="pn"><h3>자주 틀리는 점</h3><ul>${u.t.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="pn" id="cmp">${cmpH()}</div></div>`:''}</div></div>`;simU();const on=L.querySelector('#cl .on');if(on&&innerWidth<761)on.parentNode.scrollLeft=on.offsetLeft-40}
+ L.innerHTML=`<div class="cg"><nav class="pn" id="cl" aria-label="개념 목록">${CC.map((q,i)=>`<button type="button" data-ci="${i}" class="${i===ci?'on':''}">${i+1}. ${q.n}${tn(q.en)}</button>`).join('')}</nav><div><div class="pn"><h2>${u.n} <span class="en">${u.en}</span></h2><p>${u.h}${UL[ci]?` <button type="button" class="lk mv in" data-sk2="${UL[ci]}">▶ 도플러 연습에서 보기</button>`:""}</p>${u.steps?stepsH():u.anat?anatH():u.chk?chkH():''}${u.o?`<div class="os">${u.o.map(([id,n,e,d])=>`<div class="o">${pic(id)}<div><b>${n} <span class="en">${e}</span></b>${d}${SIM.LV[id]?`<button type="button" class="lk mv" data-sv="${id}">▶ 도플러 연습에서 보기</button>`:""}</div></div>`).join('')}</div>`:''}${u.tb?tbl(u.tb,u.tn):''}</div>${u.sim?simH():''}${u.t?`<div class="two"><div class="pn"><h3>자주 틀리는 점</h3><ul>${u.t.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="pn" id="cmp">${cmpH()}</div></div>`:''}</div></div>`;simU();const on=L.querySelector('#cl .on');if(on&&innerWidth<761)on.parentNode.scrollLeft=on.offsetLeft-40}
 /* ===== 퀴즈 ===== */
-const QM=[['mix','섞어서'],['p','사진'],['w','파형 읽기'],['n','숫자 판정'],['t','개념']];let qm='mix',Q=null,last='';
+const QM=[['mix','섞어서'],['p','사진'],['w','파형 읽기'],['n','숫자 판정'],['c','조건이 바뀌면'],['t','개념'],['r','틀린 문제']];let qm='mix',Q=null,last='';
+/* ===== 추가 문제 (내용은 개념·임상 Q&A와 같은 근거) ===== */
+QP.push(
+['ka10','허상','기관(TR) 안에 겹겹이 보이는 밝은 줄(화살표)은?',['반향 허상','석회화 플라크','기관 안의 종괴','혈관 박리의 막'],0,'공기와 조직의 경계에서 초음파가 여러 번 되돌아와 생기는 반향 허상입니다. 그 뒤가 검은 것은 음향음영입니다.'],
+['ka12','허상','플라크의 밝은 점(빈 화살표) 뒤로 짧게 이어지는 밝은 꼬리(흰 화살표)는?',['혜성꼬리 허상','둘러겹침','플라크 안 출혈','궤양'],0,'작은 석회화나 결정에서 생기는 혜성꼬리 허상입니다. 병변이 그만큼 긴 것이 아닙니다.'],
+['ka14b','척추동맥','척추동맥을 보는데 혈관이 끊어져 보입니다. 화살표가 가리키는 검은 띠의 원인은?',['목뼈 가로돌기의 그림자','척추동맥 폐색','석회화 플라크','척추정맥'],0,'척추동맥은 목뼈 가로돌기의 구멍을 지나므로, 뼈의 그림자 사이로 끊어져 보이는 것이 정상입니다.'],
+['p3a','그 밖의 병','분기부의 두 혈관 아래와 사이를 채운 저에코 종괴입니다. 가장 의심되는 것은?',['경동맥소체종양','갑상선 결절','떠다니는 혈전','다카야스동맥염'],0,'분기부에서 내경동맥과 외경동맥을 벌리는 종괴는 경동맥소체종양을 먼저 생각합니다. 부신경절종이므로 메타네프린을 확인합니다.'],
+['p4c','그 밖의 병','총경동맥 한 혈관 안에서 색이 위아래 두 층으로 나뉘고 방향도 다릅니다. 진단은?',['박리로 생긴 두 내강','속목정맥이 겹친 것','정상 팽대부의 역류','색 증폭 과다'],0,'한 혈관 안에서 나뉜 두 흐름은 진짜 내강과 가짜 내강입니다. 흑백에서 막을 찾습니다.'],
+['p5b','그 밖의 병','젊은 여자의 총경동맥 종단면입니다. 벽이 길게 두껍고 내강이 잘 안 보입니다. 함께 볼 것은?',['양팔 혈압과 염증 수치','심박출량과 폐기능','갑상선 자가항체','경동맥 잡음만'],0,'다카야스동맥염입니다. 양팔 혈압 차이, ESR·CRP, 대동맥 영상을 확인합니다.'],
+['w2a','내중막두께','총경동맥 먼 벽에 밝은 두 줄이 나란히 보입니다. 내중막두께는 어디에서 어디까지입니까?',['내강–내막 경계에서 중막–외막 경계까지','밝은 외막의 두께','가까운 벽에서 먼 벽까지','두 밝은 줄의 바깥 끝까지'],0,'먼 벽에서 첫 번째 밝은 줄의 앞쪽 경계(내강–내막)부터 두 번째 밝은 줄의 앞쪽 경계(중막–외막)까지입니다.'],
+['w5a','기기','혈관이 탐촉자와 나란히(수평으로) 보입니다. 이 자세가 알맞은 것은?',['내중막두께 측정','도플러 속도 측정','둘러겹침 교정','척추동맥 방향 확인'],0,'벽에 빔이 직각으로 닿아 두 줄이 또렷합니다. 속도를 잴 때는 각도가 90도에 가까워 알맞지 않습니다.'],
+['w5b','기기','혈관을 비스듬히 두었습니다. 이렇게 하는 이유는?',['빔과 혈류의 각도를 60도 이하로 만들려고','내중막두께를 더 두껍게 보려고','석회화 그림자를 만들려고','정맥을 눌러 없애려고'],0,'탐촉자 한쪽 끝을 눌러 혈관을 기울이면 도플러 각도가 줄어 속도를 믿을 수 있습니다.'],
+['n1','거의 막힘','CT 혈관조영술입니다. 협착 뒤의 내경동맥(흰 화살표)이 반대쪽보다 가늡니다. 뜻하는 것은?',['거의 막힌 협착','50% 미만 협착','정상 변이만의 소견','경동맥소체종양'],0,'심한 협착 뒤로 피가 줄어 혈관이 쪼그라든 모습입니다. 일반적인 70% 이상 협착과 치료가 다릅니다.'],
+['n2b','거의 막힘','가장 좁은 곳의 속도가 7.1 m/s입니다. 일반적인 70% 이상 협착과 거의 막힌 협착을 구별하려면?',['CT 혈관조영술로 협착 뒤 혈관의 굵기를 봄','PSV가 높으므로 구별할 필요 없음','내중막두께를 잼','6개월 뒤 초음파를 다시 함'],0,'거의 막힌 협착에서도 속도가 매우 높을 수 있습니다. 협착 뒤 내경동맥이 가늘어졌는지 확인해야 합니다.'],
+['fe','떠다니는 혈전','CT 혈관조영술 횡단면에서 조영제가 고리처럼 보입니다(화살표). 의미는?',['내강 안의 혈전 둘레로 피가 흐름','벽 전체의 석회화','정상 경동맥','혈관염으로 두꺼워진 벽'],0,'도넛 징후입니다. 가운데의 검은 부분이 혈전이고 둘레로 조영제가 흐릅니다.'],
+['cij','혈관 구별','나란한 두 혈관 가운데 속목정맥을 확인하는 가장 쉬운 방법은?',['탐촉자로 살짝 눌러 납작해지는지 봄','푸른색이면 정맥으로 봄','더 작은 쪽을 고름','색 증폭을 올림'],0,'정맥은 살짝만 눌러도 납작해지고 동맥은 둥글게 남습니다. 색은 방향을 나타낼 뿐 동맥과 정맥을 구별해 주지 않습니다.'],
+['clg','허상','정상 총경동맥인데 색이 군데군데 뒤바뀝니다. 색 막대의 눈금은 ±8 cm/s입니다. 해야 할 일은?',['색 눈금을 올림','협착으로 기록','색 증폭을 올림','색 눈금을 더 내림'],0,'혈류 속도에 비해 눈금이 너무 낮아 둘러겹침이 생긴 것입니다. 눈금을 올리면 색이 고르게 됩니다.'],
+['swp','혈관 구별','동영상에서 처음 보이는 붉은 혈관은 색이 고르고, 뒤에 나타나는 푸른 혈관은 박동마다 색이 변합니다. 푸른 혈관은?',['총경동맥','속목정맥','척추정맥','갑상선 정맥'],0,'박동에 따라 변하는 쪽이 동맥입니다. 이 영상에서는 동맥이 푸르게 보입니다. 색만으로 판단하면 틀립니다.'],
+['dpa','그 밖의 병','큰 정맥 아래의 둥근 동맥 안에서 가는 줄이 박동마다 흔들립니다. 환자는 심한 가슴 통증이 있습니다. 가장 급한 것은?',['대동맥 박리가 이어진 것인지 응급 확인','6개월 뒤 추적','스타틴 시작 후 재검','내중막두께 측정'],0,'경동맥 안의 흔들리는 막은 박리입니다. 가슴 통증이 있으면 대동맥 박리가 올라온 것을 의심하고 바로 CT 혈관조영술과 응급 의뢰를 합니다.'],
+['dvt','그 밖의 병','총경동맥 횡단면입니다. (1)과 (2)를 나누는 곡선 모양의 흰 줄은?',['박리된 내막','석회화 플라크','정상 혈관벽','속목정맥의 벽'],0,'한 동맥 안에서 두 내강을 나누는 박리된 내막입니다. 이 환자에서는 (1)이 가짜 내강, (2)가 진짜 내강입니다.'],
+['fvd','떠다니는 혈전','동영상에서 내강 안의 덩이가 혈관벽과 따로 흔들립니다. 하지 말아야 할 일은?',['탐촉자로 누르거나 반복해 문지름','CT 혈관조영술','뇌졸중팀 연락','증상 확인'],0,'떠다니는 혈전은 떨어져 나가 뇌졸중을 일으킬 수 있습니다. 누르지 말고 바로 의뢰합니다.'],
+['w3a','플라크','먼 벽에 튀어나온 플라크가 보입니다. 이 종단면 한 장으로 정하면 안 되는 것은?',['협착률','플라크가 있다는 사실','석회화가 있는지','표면이 매끈한지'],0,'플라크는 한쪽으로 치우친 것이 많아 종단면의 각도에 따라 크기가 달라 보입니다. 횡단면과 속도를 함께 봅니다.']);
+QT.push(
+['기기','각도 보정선은 무엇에 맞춥니까?',['피가 흐르는 방향','가까운 혈관벽','피부 면','초음파 빔'],0,'한쪽으로 치우친 플라크에서는 혈관벽과 혈류의 방향이 다릅니다. 피가 흐르는 방향에 맞춥니다.'],
+['기기','실제 각도는 60도인데 보정선을 70도로 맞추었습니다. 화면의 속도는?',['실제보다 높게 나옴','실제보다 낮게 나옴','변화 없음','측정되지 않음'],0,'속도는 보정 각도의 cos 값으로 나누어 계산합니다. cos 70도(0.34)는 cos 60도(0.50)보다 작아 약 1.5배로 높게 나옵니다.'],
+['기기','협착이 있는 혈관에서 표본 용적은 어디에 둡니까?',['가장 좁은 곳','협착 5 cm 뒤','혈관벽 바로 위','총경동맥의 시작 부위'],0,'가장 좁은 곳에서 최고 속도가 나옵니다. 협착 앞과 뒤도 재어 비교합니다.'],
+['기기','색도플러 증폭이 너무 높으면 생기는 문제는?',['색이 벽 밖으로 번져 플라크를 가림','흐름이 모두 사라짐','각도가 커짐','내중막이 얇아짐'],0,'색이 내강 밖으로 번져 작은 플라크를 덮습니다. 흑백 영상과 번갈아 봅니다.'],
+['기기','느린 흐름이 남아 있는지 확인할 때 알맞은 설정은?',['색 눈금과 벽 필터를 낮춤','색 눈금과 벽 필터를 높임','각도를 90도로 맞춤','깊이를 최대로 늘림'],0,'느린 흐름은 눈금과 벽 필터가 높으면 지워집니다. 파워 도플러도 함께 씁니다.'],
+['검사 순서','먼저 횡단면으로 끝까지 훑는 이유는?',['옆벽의 플라크를 놓치지 않으려고','속도를 더 정확히 재려고','도플러 각도를 줄이려고','정맥을 눌러 없애려고'],0,'종단면은 벽의 앞뒤만 보여 줍니다. 옆벽의 플라크는 횡단면에서 찾습니다.'],
+['검사 순서','탐촉자를 목에 세게 누르면 안 되는 이유가 아닌 것은?',['둘러겹침이 생김','정맥이 눌려 사라짐','목동맥굴이 자극되어 맥박이 느려질 수 있음','떠다니는 혈전이 있으면 떨어질 수 있음'],0,'둘러겹침은 속도 눈금의 문제입니다. 나머지는 모두 세게 누르지 않는 이유입니다.'],
+['검사 순서','한쪽만 증상이 있어도 양쪽 경동맥을 모두 보는 까닭은?',['한쪽이 막히면 반대쪽 속도가 달라짐','보험 기준 때문','양쪽의 내중막두께가 늘 같아서','한쪽만 보면 눈금이 틀려서'],0,'반대쪽이 심하게 좁거나 막히면 이쪽 속도가 실제 협착보다 높게 나옵니다.'],
+['혈관 구별','내경동맥이 막힌 환자의 외경동맥 파형은 어떻게 변할 수 있습니까?',['저항이 낮아져 내경동맥처럼 보임','늘 거꾸로 흐름','확장기 흐름이 완전히 사라짐','변하지 않음'],0,'외경동맥이 뇌로 가는 샛길이 되어 확장기 흐름이 늘어납니다. 가지와 두드리기로 확인합니다.'],
+['혈관 구별','외경동맥임을 가장 확실하게 알려 주는 소견은?',['목에서 가지가 나옴','더 굵음','더 깊이 있음','확장기 흐름이 많음'],0,'내경동맥은 목에서 가지를 내지 않습니다. 굵기와 위치는 사람마다 달라 대체로만 맞습니다.'],
+['파형','양쪽 총경동맥 파형이 모두 늦게 오르고 낮습니다. 먼저 생각할 것은?',['대동맥판협착이나 심부전','왼쪽 내경동맥 폐색','갑상선기능저하증','경동맥소체종양'],0,'양쪽이 같이 약하면 심장이나 대동맥판의 문제입니다. 한쪽만 그러면 그쪽 총경동맥 시작 부위의 협착을 찾습니다.'],
+['파형','한쪽 총경동맥만 확장기 흐름이 거의 없습니다. 의심할 것은?',['같은 쪽 내경동맥의 폐색이나 심한 협착','반대쪽 척추동맥 도혈','빈혈','정상 소견'],0,'피가 저항이 높은 외경동맥으로만 가면 총경동맥 파형도 저항이 높아집니다.'],
+['내중막두께','내중막두께는 심장 주기의 언제 잽니까?',['이완기 말','수축기 최고점','수축기 초기','아무 때나'],0,'수축기에는 혈관이 늘어나 벽이 얇아집니다. 지름이 가장 작은 이완기 말에 잽니다.'],
+['내중막두께','심혈관 위험을 더 잘 예측하는 것은?',['플라크가 있는지','내중막두께 0.05 mm의 변화','총경동맥의 지름','척추동맥의 굵기'],0,'플라크 유무가 내중막두께보다 위험도를 더 잘 예측합니다.'],
+['플라크','"플라크 있음, 협착 없음"인 환자의 다음 단계는?',['위험인자를 점검하고 치료함','1년 안에 초음파를 다시 함','바로 스텐트를 상의함','정상으로 설명함'],0,'좁지 않아도 동맥경화가 있다는 뜻입니다. 금연, 혈압, 혈당, LDL 콜레스테롤을 봅니다. 1년 안의 재검은 적절하지 않습니다.'],
+['플라크','저에코 플라크를 놓치지 않으려면?',['색도플러에서 색이 비는 곳을 찾음','흑백 밝기를 낮춤','종단면 한 장만 자세히 봄','각도를 90도로 맞춤'],0,'저에코 플라크는 내강처럼 검게 보입니다. 색이 채워지지 않는 곳을 찾습니다.'],
+['플라크','결과지에 플라크를 적을 때 꼭 필요한 내용은?',['위치, 두께, 표면, 에코, 석회화','플라크가 있다는 말만','내중막두께만','PSV만'],0,'뇌졸중 위험은 크기만으로 정해지지 않습니다. 저에코와 궤양을 꼭 적습니다.'],
+['협착','2021년 IAC 권고에서 50% 이상 협착의 PSV 기준은?',['180 cm/s','125 cm/s','100 cm/s','230 cm/s'],0,'2003년 기준의 125에서 180으로 올렸습니다. 125는 협착을 심하게 보는 일이 많았습니다.'],
+['협착','플라크는 내강의 50% 이상을 막는데 PSV가 110입니다. 어떻게 적습니까?',['소견 불일치로 적고 다시 평가함','PSV만 보고 50% 미만','플라크만 보고 70% 이상','정상'],0,'거의 막힌 협착, 낮은 심박출량, 가장 좁은 곳을 재지 못했을 가능성이 있습니다.'],
+['협착','ICA/CCA 비율을 믿기 어려운 경우는?',['총경동맥에도 협착이 있을 때','환자가 70세를 넘을 때','당뇨병이 있을 때','플라크가 석회화되었을 때만'],0,'비율은 총경동맥 속도가 정상일 때 쓸 수 있습니다. 심부전에서도 주의합니다.'],
+['협착','경동맥 스텐트가 있는 환자에게 일반 PSV 기준을 쓰면?',['재협착을 실제보다 심하게 판정함','재협착을 늘 놓침','차이가 없음','비율만 틀림'],0,'스텐트가 들어간 혈관은 뻣뻣해져 속도가 원래 높습니다. 스텐트용 기준을 쓰고 이전 검사와 비교합니다.'],
+['협착','석회화 그림자가 1 cm 넘게 내강을 가립니다. 결과지에는?',['가려진 부분을 평가하지 못했다고 적음','협착 없음이라고 적음','70% 이상이라고 적음','아무것도 적지 않음'],0,'보이지 않는 것을 정상이라고 적지 않습니다. 뒤 바깥쪽에서 다시 보고, 안 되면 CT나 MR 혈관조영술을 합니다.'],
+['거의 막힘','거의 막혀 협착 뒤 혈관이 가늘어진 환자의 기본 치료는?',['약물치료','즉시 내막절제술','즉시 스텐트','치료하지 않음'],0,'증상이 있어도 시술을 권하지 않습니다. 충분한 약물치료에도 증상이 되풀이될 때만 다학제 논의 후 고려합니다(ESVS 2023).'],
+['척추동맥','도혈 현상과 도혈 증후군의 차이는?',['팔을 쓸 때 어지럼 등 증상이 있는지','왼쪽인지 오른쪽인지','PSV가 100을 넘는지','경동맥 플라크가 있는지'],0,'증상 없이 흐름만 거꾸로이면 현상, 팔을 쓸 때 어지럽거나 시야가 흐리면 증후군입니다.'],
+['척추동맥','척추동맥이 거꾸로 흐를 때 좁아진 혈관은?',['같은 쪽 쇄골하동맥의 시작 부위','같은 쪽 내경동맥','반대쪽 외경동맥','뇌바닥동맥'],0,'팔로 가는 피가 모자라 척추동맥에서 끌어다 씁니다. 왼쪽에 더 흔합니다.'],
+['그 밖의 병','경동맥소체종양이 의심됩니다. 하지 말아야 할 일은?',['생검','메타네프린 검사','CT나 MR','유전자 상담'],0,'혈류가 많은 부신경절종입니다. 생검은 출혈과 혈압 급상승의 위험이 있습니다.'],
+['임상','증상도 위험인자도 없는 50세가 경동맥 초음파를 원합니다. 권고는?',['선별검사로 권하지 않음','매년 시행','3년마다 시행','내중막두께만 매년 측정'],0,'의미 있는 협착이 드물고 위양성이 불필요한 검사와 시술로 이어질 수 있습니다.'],
+['임상','국내 지침에서 경동맥질환 환자의 LDL 콜레스테롤 목표는?',['70 mg/dL 미만','100 mg/dL 미만','130 mg/dL 미만','목표 없음'],0,'고위험군으로 70 mg/dL 미만이면서 기저치보다 50% 이상 낮추는 것이 목표입니다. 관상동맥질환이 함께 있으면 55 미만입니다.'],
+['임상','어제 10분 동안 말이 안 나온 환자입니다. 초음파에 협착이 없습니다. 다음은?',['뇌 MRI, 혈관 영상, 심전도로 응급 평가','안심하고 귀가','1년 뒤 초음파','내중막두께 측정'],0,'일과성 허혈발작은 협착이 없어도 응급입니다. 심장 색전과 머릿속 혈관은 경동맥 초음파에 보이지 않습니다.'],
+['임상','단순 실신 환자에게 경동맥 초음파는?',['기본 검사로 권하지 않음','모두에게 시행','실신이 두 번 이상이면 시행','70세 이상이면 시행'],0,'신경학적 이상이 없는 실신에는 진단 가치가 낮습니다. 양팔 혈압이 다르거나 팔을 쓸 때 생기면 도혈을 확인합니다.'],
+['임상','증상이 있는 같은 쪽 70–99% 협착에서 내막절제술은 언제가 가장 좋습니까?',['마지막 증상 뒤 2주 안','3개월 뒤','6개월 뒤','재발한 뒤'],0,'재발은 초기에 많으므로 이상적으로 2주 안에 합니다.']);
+/* 한 바퀴를 다 돌 때까지 같은 문제가 나오지 않게 섞은 묶음에서 꺼낸다 */
+const DK={},deck=(k,A)=>{if(!DK[k]?.length){const p=DK[k+'l'];DK[k]=shuf(A.map((_,i)=>i));if(DK[k][DK[k].length-1]===p&&A.length>1)DK[k].unshift(DK[k].pop())}return DK[k+'l']=DK[k].pop()};
+const mkP=q=>({k:'p'+q[0]+q[2],id:'p'+q[0]+q[2],area:q[1],f:()=>pic(q[0]),q:q[2],o:q[3],a:q[4],x:q[5],src:()=>srcOf(q[0])}),mkT=q=>({k:q[1],id:'t'+q[1],area:q[0],f:null,q:q[1],o:q[2],a:q[3],x:q[4]});
+const wrongL=()=>(REC.w||[]).filter(k=>QP.some(q=>'p'+q[0]+q[2]===k)||QT.some(q=>'t'+q[1]===k));
+const keepW=()=>{if(!Q.id)return;const s=new Set(REC.w||[]);Q.pick===Q.a?s.delete(Q.id):s.add(Q.id);REC.w=[...s];save()};
+/* 숫자 문제: 협착률, 비율, 플라크 */
+function genX(){const t=ri(0,2);if(t===0){const d=rnd([4,5,6]),n=rnd([.8,1,1.2,1.5,2,2.4,3]),p=Math.round((1-n/d)*100),w=[Math.round(n/d*100),Math.round((1-(n/d)**2)*100),p-15].filter((x,i,z)=>x!==p&&x>0&&z.indexOf(x)===i);return{k:'x'+d+n,area:'협착',q:`가장 좁은 내강 ${n} mm, 협착 뒤 정상 내경동맥 ${d} mm입니다. NASCET 협착률은?`,o:[p,...w].map(x=>x+'%'),a:0,x:`(1 − ${n} ÷ ${d}) × 100 = ${p}%입니다. 협착 자리의 원래 굵기가 아니라 협착 뒤 정상 내경동맥과 비교합니다.`}}
+ if(t===1){const c=rnd([40,50,60,70,80]),r=rnd([1.2,1.5,2.5,3,3.5,4.5,5]),p=Math.round(c*r);const g=r<2?0:r<=4?1:2,o=['50% 미만','50–69%','70% 이상'];return{k:'y'+c+r,area:'협착',q:`내경동맥 PSV ${p}, 총경동맥 PSV ${c} cm/s입니다. 비율만 보면 어느 구간입니까?`,o,a:g,fix:1,x:`비율은 ${p} ÷ ${c} = ${fr(p/c)}입니다. 2 미만은 50% 미만, 2–4는 50–69%, 4 초과는 70% 이상에 해당합니다. 실제 판정은 PSV와 플라크를 함께 봅니다.`}}
+ const s=rnd([.6,.7,.8,.9,1]),h=rnd([.9,1.1,1.3,1.4,1.7,2,2.3,2.7,3.2]);const y=plaque(h,s),is=y.by.length>0,o=['플라크 아님','플라크, I등급','플라크, II등급','플라크, III등급'],a=!is?0:h<1.5?1:h<2.5?2:3;return{k:'z'+s+h,area:'플라크',q:`주변 벽 두께 ${s} mm, 튀어나온 곳의 두께 ${h} mm입니다. 판정은?`,o,a,fix:1,x:is?`${y.by.join(', ')}이므로 플라크입니다(만하임 정의). 두께 ${h} mm는 ${o[a].slice(5)}입니다(미국심장초음파학회).`:'0.5 mm 이상 튀어나오지도, 주변의 1.5배가 되지도, 1.5 mm를 넘지도 않아 플라크로 보지 않습니다.'}}
+/* 파형 문제: 모양으로 원인 찾기 */
+const WX=[['tardus','파형','천천히 올라 둥글고 낮습니다. 문제가 있는 곳은?',['재는 곳보다 심장 쪽','재는 곳보다 머리 쪽','재는 바로 그 자리','척추정맥'],0,'느리게 오르는 낮은 파형은 앞쪽(심장 쪽)에 심한 협착이 있다는 뜻입니다.'],['stump','파형','짧게 솟았다가 바로 되돌아오고 확장기 흐름이 없습니다. 바로 뒤쪽의 상태는?',['막혀 있음','정상','가벼운 협착','정맥으로 이어짐'],0,'막힌 곳 바로 앞에서 피가 부딪쳐 되돌아 나오는 파형입니다.'],['alias','기기','파형의 꼭대기가 잘려 아래쪽에 나타납니다. 이름과 대처는?',['둘러겹침: 눈금을 올리거나 기준선을 내림','역류: 판막을 확인함','난류: 증폭을 올림','도혈: 양팔 혈압을 잼'],0,'속도가 눈금의 한계를 넘은 둘러겹침입니다. 눈금을 올리거나 기준선을 내리면 바로잡힙니다.'],['tap','혈관 구별','귀 앞을 두드리자 확장기에 톱니 모양이 생겼습니다. 이 혈관은?',['외경동맥','내경동맥','척추동맥','속목정맥'],0,'관자동맥을 두드린 진동이 전해지는 외경동맥입니다. 내경동맥에는 거의 전해지지 않습니다.'],['broad','파형','파형 아래의 빈 공간이 모두 메워졌습니다. 뜻하는 것은?',['협착 뒤의 난류 등으로 속도가 여러 가지로 섞임','정상 내경동맥','각도가 0도임','흐름이 없음'],0,'스펙트럼 퍼짐입니다. 협착과 바로 뒤에서 보입니다. 표본 용적이 너무 크거나 증폭이 높아도 생길 수 있습니다.']];
+/* 정답만 길어 보이지 않게 틀린 보기를 채운다: [질문의 일부, 바꿀 보기, 새 보기] */
+for(const[k,a,b]of[
+['반대쪽 내경동맥이 막혔습니다','실제보다 낮게 나옴','실제 협착보다 낮게 나옴'],['반대쪽 내경동맥이 막혔습니다','변화 없음','반대쪽과 관계없이 그대로임'],
+['폐색이라고 적기 전에','눈금을 올림','눈금을 올리고 벽 필터도 높여서 확인'],['폐색이라고 적기 전에','바로 폐색으로 기록','색이 없으므로 바로 폐색으로 기록'],
+['호너증후군이 있는 40세','안심하고 귀가','초음파가 정상이므로 귀가'],['호너증후군이 있는 40세','6개월 뒤 초음파','6개월 뒤 초음파로 다시 확인'],
+['증폭이 너무 높으면','흐름이 모두 사라짐','느린 흐름이 지워져 폐색처럼 보임'],['증폭이 너무 높으면','각도가 커짐','도플러 각도가 60도를 넘음'],
+['먼저 횡단면으로','속도를 더 정확히 재려고','협착 부위의 속도를 더 정확히 재려고'],
+['양쪽 경동맥을 모두 보는','보험 기준 때문','한쪽만 재면 각도 보정이 틀어짐'],['양쪽 경동맥을 모두 보는','양쪽의 내중막두께가 늘 같아서','양쪽 내중막두께가 늘 같은지 확인함'],['양쪽 경동맥을 모두 보는','한쪽만 보면 눈금이 틀려서','증상은 늘 양쪽 협착에서 생김'],
+['확장기 흐름이 거의 없습니다','반대쪽 척추동맥 도혈','반대쪽 척추동맥의 도혈이나 저형성'],['확장기 흐름이 거의 없습니다','빈혈','빈혈로 심박출량이 늘어난 상태'],
+['저에코 플라크를 놓치지','종단면 한 장만 자세히 봄','종단면 한 장만 확대해서 자세히 봄'],
+['꼭 필요한 내용은','플라크가 있다는 말만','플라크가 있는지 없는지만'],['꼭 필요한 내용은','내중막두께만','좌우의 평균 내중막두께와 나이'],['꼭 필요한 내용은','PSV만','PSV, EDV와 도플러 각도만'],
+['PSV가 110입니다','PSV만 보고 50% 미만','PSV만 보고 50% 미만으로 적음'],['PSV가 110입니다','플라크만 보고 70% 이상','플라크만 보고 70% 이상으로 적음'],['PSV가 110입니다','정상','속도가 정상이므로 정상으로 적음'],
+['일반 PSV 기준을 쓰면','재협착을 늘 놓침','재협착을 실제보다 가볍게 판정함'],['일반 PSV 기준을 쓰면','차이가 없음','스텐트가 없을 때와 차이가 없음'],
+['1 cm 넘게 내강을 가립니다','협착 없음이라고 적음','보이는 곳이 정상이므로 협착 없음이라고 적음'],['1 cm 넘게 내강을 가립니다','70% 이상이라고 적음','석회화가 크므로 70% 이상이라고 적음'],
+['도혈 증후군의 차이','경동맥 플라크가 있는지','같은 쪽 경동맥에 플라크가 있는지'],['도혈 증후군의 차이','왼쪽인지 오른쪽인지','왼쪽에서 생겼는지 오른쪽인지'],
+['거꾸로 흐를 때 좁아진','같은 쪽 내경동맥','같은 쪽 내경동맥의 시작 부위'],['거꾸로 흐를 때 좁아진','반대쪽 외경동맥','반대쪽 외경동맥의 시작 부위'],
+['어제 10분 동안','안심하고 귀가','협착이 없으므로 안심시키고 귀가'],['어제 10분 동안','1년 뒤 초음파','아스피린만 처방하고 1년 뒤 초음파'],
+['내막절제술은 언제가','3개월 뒤','뇌졸중이 안정되는 3개월 뒤'],['내막절제술은 언제가','재발한 뒤','증상이 한 번 더 재발한 뒤'],
+['내강으로 뻗은 덩이(화살표)','6개월 뒤 추적','스타틴을 늘리고 6개월 뒤 초음파 추적'],['내강으로 뻗은 덩이(화살표)','내중막두께 측정','탐촉자로 눌러 움직이는지 다시 확인'],
+['58세 남자라면','플라크 II등급','두꺼워진 플라크 II등급'],['58세 남자라면','즉시 시술 대상','바로 시술을 상의할 대상'],
+['화살표가 가리키는 검은 줄은','석회화 플라크','석회화 플라크 뒤의 그림자'],['화살표가 가리키는 검은 줄은','정맥 혈전','속목정맥 안의 혈전'],
+['화살표 부위 때문에','심박수 측정','척추동맥의 방향 확인'],['플라크 안의 검은 부분은','정상 내강','혈류가 있는 정상 내강'],
+['플라크가 있는 혈관의 모습은','벽 전체가 고르게 두꺼움','벽 전체가 빙 둘러 고르게 두꺼움'],['심하게 좁은데 속도가 낮습니다','정상 혈관','50% 미만의 협착'],
+['혈관이 끊어져 보입니다','척추동맥 폐색','척추동맥이 여러 곳에서 막힘'],['벽이 길게 두껍고 내강이','갑상선 자가항체','갑상선 자가항체와 기능검사'],
+['내중막두께는 어디에서 어디까지','가까운 벽에서 먼 벽까지','가까운 벽의 외막에서 먼 벽의 외막까지'],['비스듬히 두었습니다','내중막두께를 더 두껍게 보려고','먼 벽의 내중막두께를 더 또렷하게 보려고'],
+['7.1 m/s입니다','PSV가 높으므로 구별할 필요 없음','PSV가 이미 높으므로 더 구별할 필요가 없음'],['고리처럼 보입니다','정상 경동맥','정상 경동맥에서 흔한 모습'],['고리처럼 보입니다','벽 전체의 석회화','벽 전체가 빙 둘러 석회화됨'],
+['속목정맥을 확인하는','푸른색이면 정맥으로 봄','색도플러에서 푸른색이면 정맥으로 봄'],['가는 줄이 박동마다','스타틴 시작 후 재검','스타틴을 시작하고 3개월 뒤 초음파'],['혈관벽과 따로 흔들립니다','뇌졸중팀 연락','뇌졸중팀에 바로 연락'],['혈관벽과 따로 흔들립니다','CT 혈관조영술','CT 혈관조영술로 범위를 확인']]){
+ const q=[...QT,...QP.map(x=>x)].find(q=>q.some(x=>typeof x==='string'&&x.includes(k))),o=q?.find(Array.isArray),i=o?o.indexOf(a):-1;if(i<0||o.includes(b))console.error('보기 바꾸기 실패',k,a);else o[i]=b}
 const labN=v=>judge(v).t;
 const vt=v=>`<table class="vt">${[['내경동맥 PSV',v.psv,'cm/s'],['내경동맥 EDV',v.edv,'cm/s'],['총경동맥 PSV',v.cca,'cm/s'],['비율',fr(rat(v)),''],['플라크',{none:'없음',lt:'50% 미만',ge:'50% 이상'}[v.pl],''],...(v.flow&&v.flow!=='ok'?[['흐름 모양','실처럼 가늚','']]:[]),...(v.contra?[['반대쪽 내경동맥','폐색','']]:[]),...(v.stent?[['스텐트','있음','']]:[])].filter(x=>x[1]!=null).map(x=>`<tr><th>${x[0]}</th><td>${x[1]} <span class="hint">${x[2]}</span></td></tr>`).join('')}</table>`;
 function genN(){const t=ri(0,4),cca=ri(55,95,5);let v;if(t===0)v={psv:ri(60,115,5),edv:ri(20,34,2),cca,pl:'none'};else if(t===1)v={psv:ri(80,120,5),edv:ri(22,36,2),cca:ri(70,95,5),pl:'lt'};else if(t===2){const c=ri(60,85,5);v={cca:c,psv:ri(185,Math.min(229,Math.floor(c*3.8/5)*5),4),edv:ri(45,90,5),pl:'ge'}}else if(t===3){const c=ri(45,60,5);v={cca:c,psv:ri(265,380,5),edv:ri(105,160,5),pl:'ge'}}else{const c=ri(50,62,2);v={cca:c,psv:ri(130,175,5),edv:ri(40,60,5),pl:'ge'}}return v}
-function newQ(){let m=qm==='mix'?rnd(['p','p','w','n','n','t']):qm,g=0;do{
- if(m==='p'){const q=rnd(QP);Q={k:'p'+q[0]+q[2],area:q[1],f:()=>pic(q[0]),q:q[2],o:q[3],a:q[4],x:q[5],src:()=>srcOf(q[0])}}
- else if(m==='t'){const q=rnd(QT);Q={k:q[1],area:q[0],f:null,q:q[1],o:q[2],a:q[3],x:q[4]}}
+function newQ(){let m=qm==='mix'?rnd(['p','p','p','w','n','n','c','t','t']):qm,g=0;do{
+ if(m==='p'){Q=mkP(QP[deck('p',QP)])}
+ else if(m==='t'){Q=mkT(QT[deck('t',QT)])}
+ else if(m==='r'){const l=wrongL();if(!l.length){Q={none:1,o:[],area:'틀린 문제',q:'다시 풀 문제가 없습니다.'}}else{const k=rnd(l),p=QP.find(q=>'p'+q[0]+q[2]===k);Q=p?mkP(p):mkT(QT.find(q=>'t'+q[1]===k));if(l.length===1)last=''}}
+ else if(m==='n'&&Math.random()<.5)Q=genX();
  else if(m==='n'){const v=genN(),a=labN(v),o=[CAT[0],CAT[1],a===TT.alt?a:CAT[2],CAT[3],TT.mis];Q={k:JSON.stringify(v),area:'협착',f:()=>vt(v),q:'IAC 수정 기준으로 판정은?',o:o,a:o.indexOf(a),fix:1,x:{[CAT[0]]:'PSV 180 미만이고 플라크가 없습니다.',[CAT[1]]:'PSV 180 미만이고 플라크가 50% 미만입니다.',[CAT[2]]:`PSV ${v.psv}는 180–230 구간입니다. 비율 ${fr(rat(v))}도 맞습니다.`,[CAT[3]]:`PSV ${v.psv}는 230을 넘고, EDV ${v.edv}, 비율 ${fr(rat(v))}도 70% 이상에 맞습니다.`,[TT.alt]:`PSV ${v.psv}는 180 미만이지만 125 이상이면서 비율이 ${fr(rat(v))}이고 플라크도 50% 이상입니다. IAC 권고에서 50–69%로 볼 수 있는 경우입니다.`,[TT.mis]:judge(v).W.map(x=>x[0]).join(' ')}[a]}}
- else{const t=ri(0,2);if(t===0){const ty=rnd(['ica','eca']),s={ica:{psv:ri(60,95,5),edv:ri(22,34,2)},eca:{psv:ri(65,100,5),edv:ri(8,14,2)}}[ty];const svg=wave({type:ty,...s,seed:ri(3,999)});Q={k:svg.length+ty+s.psv,area:'혈관 구별',f:()=>`<div class="dg">${svg}</div>`,q:'이 파형은 어느 혈관입니까?',o:['내경동맥','외경동맥'],a:ty==='ica'?0:1,x:ty==='ica'?'확장기에도 흐름이 충분해 저항이 낮은 내경동맥입니다.':'뾰족하고 확장기 흐름이 적어 저항이 높은 외경동맥입니다.'}}
+ else if(m==='c'){const{b,c,a,o}=newW();Q={k:c.k+JSON.stringify(c.v),area:'조건이 바뀌면',f:()=>chg(b,c),q:CHQ[c.k]+' 판정은?',o,a:o.indexOf(a),fix:1,x:wx(b,c)}}
+ else{const t=ri(0,3);if(t===3){const q=WX[deck('w',WX)];Q={k:'w'+q[0],area:q[1],f:()=>`<div class="dg">${D[q[0]]()}</div>`,q:q[2],o:q[3],a:q[4],x:q[5]}}
+  else if(t===0){const ty=rnd(['ica','eca']),s={ica:{psv:ri(60,95,5),edv:ri(22,34,2)},eca:{psv:ri(65,100,5),edv:ri(8,14,2)}}[ty];const svg=wave({type:ty,...s,seed:ri(3,999)});Q={k:svg.length+ty+s.psv,area:'혈관 구별',f:()=>`<div class="dg">${svg}</div>`,q:'이 파형은 어느 혈관입니까?',o:['내경동맥','외경동맥'],a:ty==='ica'?0:1,x:ty==='ica'?'확장기에도 흐름이 충분해 저항이 낮은 내경동맥입니다.':'뾰족하고 확장기 흐름이 적어 저항이 높은 외경동맥입니다.'}}
   else if(t===1){const psv=ri(90,340,10),edv=Math.round(psv*(psv>230?.38:.32)/5)*5,w=Math.random()<.6?'PSV':'EDV',v=w==='PSV'?psv:edv,d=w==='PSV'?[.6,1.45]:[.45,1.9],svg=wave({type:'ica',psv,edv,broad:psv>150,seed:ri(3,999)});Q={k:'r'+psv+w,area:'파형 읽기',f:()=>`<div class="dg">${svg}</div>`,q:`${w}는 약 얼마입니까? (cm/s)`,o:[v,...d.map(z=>Math.round(v*z/5)*5)].map(String),a:0,x:`${w==='PSV'?'가장 높은 점':'다음 박동 바로 앞의 점'}을 오른쪽 눈금에 맞추면 ${v} cm/s입니다.`,x2:()=>`<div class="dg">${wave({type:'ica',psv,edv,broad:psv>150,marks:1})}</div>`}}
   else{const ty=rnd(['va','bunny','partial','complete']),o=['정상','초기 도혈','부분 도혈','완전 도혈'];const svg=ty==='va'?D.va():D[ty]();Q={k:'s'+ty,area:'척추동맥',f:()=>`<div class="dg">${svg}</div>`,q:'척추동맥 파형입니다. 판정은?',o,fix:1,a:['va','bunny','partial','complete'].indexOf(ty),x:{va:'머리 쪽으로 계속 흐릅니다.',bunny:'방향은 정상이지만 수축기 중간이 움푹 패였습니다.',partial:'수축기에만 기준선 아래로 내려갑니다.',complete:'내내 기준선 아래, 즉 거꾸로 흐릅니다.'}[ty]}}}
  }while(Q.k===last&&g++<20);last=Q.k;const id=Q.o.map((_,i)=>i);Q.ord=Q.fix?id:shuf(id);Q.pick=null}
 const choice=(o,ord,pick,a,at)=>`<div class="ch">${ord.map(i=>`<button type="button" ${at}="${i}" ${pick!=null?'disabled':''} class="${pick!=null?(i===a?'good':i===pick?'bad':''):''}">${o[i]}</button>`).join('')}</div>`;
 let sc0={n:0,ok:0};
-function drawQ(){if(!Q)newQ();const d=Q.pick!=null;L.innerHTML=`<div class="pn lv">${QM.map(([k,n])=>`<button type="button" class="sb ${k===qm?'on':''}" data-qm="${k}">${n}</button>`).join('')}<span>이번에 ${sc0.ok} / ${sc0.n}</span></div><div class="${Q.f?'qz':''}">${Q.f?`<div class="pn">${Q.f()}${Q.src?`<p class="hint">${d?Q.src():'사진 설명은 답한 뒤에 나옵니다.'}</p>`:''}</div>`:''}<div class="pn"><span class="tag">${Q.area} <small lang="en">${teK(Q.area)||""}</small></span><h2 style="margin:4px 0 8px">${Q.q}</h2>${choice(Q.o,Q.ord,Q.pick,Q.a,'data-qa')}${d?`<div class="fb ${Q.pick===Q.a?'y':'n'}"><b>${Q.pick===Q.a?'맞았습니다.':'다시 보십시오.'}</b> ${Q.x}</div>${Q.x2?Q.x2():''}<button type="button" class="sb go" data-a="qn">다음 문제</button>`:''}</div></div>`}
-/* ===== 하나만 바꾸면? ===== */
-let W=null;const stOf=v=>v.flow==='string'?85:v.pl==='none'?0:v.pl==='lt'?30:v.psv>230?78:60;
+function drawQ(){if(!Q)newQ();const d=Q.pick!=null;L.innerHTML=`<div class="pn lv">${QM.map(([k,n])=>`<button type="button" class="sb ${k===qm?'on':''}" data-qm="${k}">${n}${k==='r'?` ${wrongL().length}`:''}${tn({mix:"Mixed",p:"Images",w:"Waveforms",n:"Grading by numbers",c:"Discordant findings",t:"Concepts",r:"Review missed"}[k])}</button>`).join('')}<span>이번에 ${sc0.ok} / ${sc0.n}</span></div><div class="${Q.f?'qz':''}">${Q.f?`<div class="pn">${Q.f()}${Q.src?`<p class="hint">${d?Q.src():'사진 설명은 답한 뒤에 나옵니다.'}</p>`:''}</div>`:''}<div class="pn"><span class="tag">${Q.area} <small lang="en">${teK(Q.area)||""}</small></span><h2 style="margin:4px 0 8px">${Q.q}</h2>${choice(Q.o,Q.ord,Q.pick,Q.a,'data-qa')}${Q.none?'<p class="hint">사진과 개념 문제를 틀리면 여기에 모입니다. 다시 풀어 맞히면 빠집니다.</p>':''}${d?`<div class="fb ${Q.pick===Q.a?'y':'n'}"><b>${Q.pick===Q.a?'맞았습니다.':'다시 보십시오.'}</b> ${Q.x}</div>${Q.x2?Q.x2():''}<button type="button" class="sb go" data-a="qn">다음 문제</button>`:''}</div></div>`}
+/* ===== 퀴즈: 조건이 바뀌면 ===== */
+const stOf=v=>v.flow==='string'?85:v.pl==='none'?0:v.pl==='lt'?30:v.psv>230?78:60;
 const lw=v=>v.stent?'스텐트용 기준으로 다시 봄':v.contra?'숫자가 실제보다 높을 수 있음':labN(v);
 /* 바꾸는 값은 늘 하나. 다른 값과 모순되면 그 조합을 버리고 다시 뽑는다 */
-function newW(){let b,c;do{b=WB();c=rnd(WC)(b)}while(!c||c.v.edv>=c.v.psv||judge(c.v).err||judge(b).k==='mis');const a=lw(c.v),n=labN(c.v),near=[[TT.sp,CAT[3]],[TT.mp,CAT[2],CAT[3]],[TT.alt,CAT[2],TT.chk],[TT.chk,CAT[1],CAT[2]]].flatMap(g=>a===g[0]?g.slice(1):g.includes(a)?[g[0]]:[]),pool=shuf([labN(b),CAT[1],CAT[2],CAT[3],TT.mis,TT.chk,...(c.v.contra?['스텐트용 기준으로 다시 봄']:[]),CAT[4],CAT[0]].filter((x,i,z)=>z.indexOf(x)===i&&x!==a&&!near.includes(x)&&!(x===CAT[0]&&c.v.pl!=='none')&&!(c.v.stent||c.v.contra?x===n||x===TT.mis||x===TT.chk:0))).slice(0,3);W={b,c,a,o:shuf([a,...pool]),pick:null}}
-const wx=(b,c)=>{const v=c.v,j=judge(v),r=fr(rat(v)),x=j.W.map(x=>x[0]).join(' ');return v.flow==='string'?'실처럼 가는 흐름이면 속도와 관계없이 거의 막힌 협착을 의심합니다. CT 혈관조영술로 확인합니다.':v.stent?'스텐트를 넣으면 속도가 원래 높습니다. 50% 이상 재협착은 PSV 220 이상이면서 비율 2.7 이상일 때 의심합니다.':v.contra?`반대쪽이 막히면 이쪽으로 피가 몰려 속도가 올라갑니다. 비율(${r})과 플라크를 함께 봅니다.`:`PSV ${v.psv}, 비율 ${r}입니다. ${labN(b)===labN(v)?`판정은 그대로입니다.${rat(v)>=2&&v.psv<125?' 비율 기준은 PSV가 125 이상일 때만 씁니다. 총경동맥 속도가 왜 낮은지 확인합니다.':''}`:`판정이 "${labN(b)}"에서 "${labN(v)}"로 바뀝니다.`} ${x}`};
-function drawW(){if(!W)newW();const{b,c,a,o,pick}=W,d=pick!=null,fig=v=>duplex({st:stOf(v),psv:v.psv,edv:v.edv,flow:v.flow,marks:0});L.innerHTML=`<div class="pn"><h2>하나만 바꾸면?</h2><p>왼쪽 환자에서 <b>${c.k}</b> 하나만 바뀌었습니다. IAC 수정 기준으로 어떻게 됩니까?</p></div><div class="two"><div class="pn"><h3>바꾸기 전: ${labN(b)}</h3>${fig(b)}${vt(b)}</div><div class="pn"><h3>바꾼 뒤: ${c.k}</h3>${fig(c.v)}${vt(c.v)}</div></div><div class="pn">${choice(o,o.map((_,i)=>i),pick,o.indexOf(a),'data-wa')}${d?`<div class="fb ${o[pick]===a?'y':'n'}"><b>${o[pick]===a?'맞았습니다.':'다시 보십시오.'}</b> ${wx(b,c)}</div><button type="button" class="sb go" data-a="wn">다음 문제</button>`:''}</div>`}
+function newW(){let b,c;do{b=WB();c=rnd(WC)(b)}while(!c||c.v.edv>=c.v.psv||judge(c.v).err||judge(b).k==='mis'||!c.v.stent&&!c.v.contra&&labN(b)===labN(c.v));const a=lw(c.v),n=labN(c.v),near=[[TT.sp,CAT[3]],[TT.mp,CAT[2],CAT[3]],[TT.alt,CAT[2],TT.chk],[TT.chk,CAT[1],CAT[2]]].flatMap(g=>a===g[0]?g.slice(1):g.includes(a)?[g[0]]:[]),pool=shuf([labN(b),CAT[1],CAT[2],CAT[3],TT.mis,TT.chk,...(c.v.contra?['스텐트용 기준으로 다시 봄']:[]),CAT[4],CAT[0]].filter((x,i,z)=>z.indexOf(x)===i&&x!==a&&!near.includes(x)&&!(x===CAT[0]&&c.v.pl!=='none')&&!(c.v.stent||c.v.contra?x===n||x===TT.mis||x===TT.chk:0))).slice(0,3);return{b,c,a,o:shuf([a,...pool])}}
+const wx=(b,c)=>{const v=c.v,j=judge(v),r=fr(rat(v)),x=j.W.map(x=>x[0]).join(' ');return v.flow==='string'?'실처럼 가는 흐름이면 속도와 관계없이 거의 막힌 협착을 의심합니다. CT 혈관조영술로 확인합니다.':v.stent?'스텐트를 넣으면 속도가 원래 높습니다. 50% 이상 재협착은 PSV 220 이상이면서 비율 2.7 이상일 때 의심합니다.':v.contra?`반대쪽이 막히면 이쪽으로 피가 몰려 속도가 올라갑니다. 비율(${r})과 플라크를 함께 봅니다.`:`PSV ${v.psv}, 비율 ${r}입니다. ${labN(b)===labN(v)?`판정은 그대로입니다.${rat(v)>=2&&v.psv<125?' 비율 기준은 PSV가 125 이상일 때만 씁니다. 총경동맥 속도가 왜 낮은지 확인합니다.':''}`:`판정이 바뀝니다: "${labN(b)}" → "${labN(v)}".`} ${x}`};
+const CHQ={'총경동맥 PSV':'총경동맥 속도만 다르게 나왔습니다.','흐름 모양':'색도플러에서 흐름이 실처럼 가늘게 보입니다.','플라크 크기':'다시 보니 플라크 크기가 달랐습니다.','EDV':'확장기 말 속도만 다르게 나왔습니다.','반대쪽':'같은 숫자인데 반대쪽 내경동맥이 막혀 있습니다.','스텐트':'같은 숫자인데 이 혈관에 스텐트가 있습니다.'};
+const chg=(b,c)=>{const p=[['바꾸기 전',b],['바뀐 뒤',c.v]];return`<div class="chg">${p.map(([n,v],i)=>`<div><h3>${n}${tn(i?'After':'Before')}</h3>${duplex({st:stOf(v),psv:v.psv,edv:v.edv,flow:v.flow,marks:0})}</div>`).join('')}</div>${chT(b,c.v)}<p class="hint">바꾸기 전의 판정은 "${labN(b)}"입니다.</p>`};
+const chT=(b,v)=>{const P={none:'없음',lt:'50% 미만',ge:'50% 이상'},R=[['내경동맥 PSV',b.psv,v.psv],['내경동맥 EDV',b.edv,v.edv],['총경동맥 PSV',b.cca,v.cca],['비율',fr(rat(b)),fr(rat(v))],['플라크 크기',P[b.pl],P[v.pl]],['흐름 모양','잘 보임',v.flow==='string'?'실처럼 가늚':'잘 보임'],['반대쪽 내경동맥','정상',v.contra?'폐색':'정상'],['스텐트','없음',v.stent?'있음':'없음']];return`<table class="vt cht"><tr><th></th><th>전</th><th>후</th></tr>${R.map(([n,x,y])=>`<tr class="${x!==y?'df':''}"><th>${et(n)}</th><td>${x}</td><td>${x!==y?`<b>${y}</b>`:y}</td></tr>`).join('')}</table>`};
 /* ===== 증례 ===== */
 let vi=0,V=null;function newV(){V={s:0,p:[],ord:CS[vi].st.map(s=>shuf(s.o.map((_,i)=>i)))}}
 function drawV(){if(!V)newV();const c=CS[vi],end=V.p.length===c.st.length,sh=c.st.slice(0,Math.min(c.st.length,V.s+1));
@@ -643,7 +744,7 @@ $('dlg').addEventListener('close',()=>$('dI').innerHTML='');
 document.addEventListener('click',e=>{const q=e.target.closest('.im[data-z]');if(q&&VID[q.dataset.z]&&!document.body.dataset.novid)setTimeout(()=>{const b=$('dI').querySelector('.vbar');if(b&&!vBox(b).querySelector('video'))vSet(b,true)},0)});
 
 /* ===== 이동과 누르기 ===== */
-/* ===== 모의 검사: 움직이는 이중초음파 (계산으로 그린 화면) ===== */
+/* ===== 도플러 연습: 움직이는 이중초음파 (계산으로 그린 화면) ===== */
 const SIM=(()=>{
 const IW=480,IH=300,MM=12,SW=760,SH2=210,X0=52,SY=488,CW=850,CH=SY+SH2+2,SWEEP=4;
 const cl=(x,a,b)=>x<a?a:x>b?b:x,ip=(T,x)=>{for(let i=1;i<T.length;i++)if(x<=T[i][0]){const[a,b]=[T[i-1],T[i]];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return T[T.length-1][1]},hump=(x,c,w)=>{const u=Math.abs(x-c)/w;return u>=1?0:(1+Math.cos(Math.PI*u))/2};
@@ -815,7 +916,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset?.ss;if(!k)return;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.sv){const q=LV[d.sv];EXM=null;P.go=1;load(q[0],q[1]);go('s')}
  else if(d.sk){load(d.sk);draw();if(innerWidth<761)scrollTo(0,0)}
- else if(d.sq!=null){const m=meas();EXM.m=m.psv==null?'신호 없음':m.al?'둘러겹침으로 잴 수 없는 상태':`PSV ${Math.round(Math.abs(m.psv))}`;EXM.pick=+d.sq;hit('모의 검사',EXM.pick===EXM.a);ui()}
+ else if(d.sq!=null){const m=meas();EXM.m=m.psv==null?'신호 없음':m.al?'둘러겹침으로 잴 수 없는 상태':`PSV ${Math.round(Math.abs(m.psv))}`;EXM.pick=+d.sq;hit('도플러 연습',EXM.pick===EXM.a);ui()}
  else if(d.sm){const[k,v]=d.sm.split(':');if(k==='mode')P.mode=v;else if(k==='steer'){P.steer=+v;cal=[]}else if(k==='run'){run=!run;if(run)cal=[]}else if(k==='snd')sound(!snd);else if(k==='inv'){P.inv=P.inv?0:1;cal=[]}else if(k==='ang'){P.th=Math.round(Math.min(80,angT(gi())));cal=[]}else if(k==='auto')auto();else if(k==='tap')P.tap=P.tap?0:1;else if(k==='cal')cal=[];if(k!=='run'&&k!=='cal')redo();ui();if(run)start();else paint()}});
 let drg=false;const at=e=>{const c=$('smC'),r=c.getBoundingClientRect();return[(e.clientX-r.left)*CW/r.width,(e.clientY-r.top)*CH/r.height]};
 const gate=(x,y)=>{P.gx=cl((x-X0)/K,2,38);P.gy=cl(y/K,3,23.5);cal=[];redo();if(!run)paint();clearTimeout(q0);q0=setTimeout(ui,60)};
@@ -824,7 +925,7 @@ document.addEventListener('pointermove',e=>{if(drg&&e.target.id==='smC'){const[x
 document.addEventListener('keydown',e=>{if(e.target.id!=='smC')return;const m={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,-.25],ArrowDown:[0,.25]}[e.key];if(!m)return;e.preventDefault();gate(X0+(P.gx+m[0])*K,(P.gy+m[1])*K)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&snd)snd.g.gain.value=0});
 return{draw,LV,SC,_:{get P(){return P},get S(){return S},get G(){return G},get EXM(){return EXM},meas,check,load,auto,set:o=>{Object.assign(P,o);build();redo()}}}})();
-const DR={c:drawC,s:()=>SIM.draw(),q:drawQ,w:drawW,v:drawV,x:drawX,r:drawR};
+const DR={c:drawC,s:()=>SIM.draw(),q:drawQ,v:drawV,x:drawX,r:drawR};
 const actV=()=>{const n=$('cl'),b=n?.querySelector('.on');if(b&&n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-n.offsetLeft-12};
 function go(t){tab=t;mode('learn');document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));DR[t]();scrollTo(0,0)}
 function mode(m){document.body.dataset.mode=m;document.querySelectorAll('[data-md]').forEach(b=>b.classList.toggle('on',b.dataset.md===m));$('learn').hidden=m!=='learn';$('read').hidden=m!=='read'}
@@ -837,10 +938,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.ci!=null){ci=+d.ci;cq=null;tab==='c'?drawC():go('c');if(b.classList.contains('lk'))scrollTo(0,0)}
  else if(d.pk!=null){cq.pick=+d.pk;const q=cq.q,a=cq.sw?1-q[4]:q[4];hit(CC[ci].n,cq.pick===a);$('cmp').innerHTML=cmpH()}
  else if(d.pl){const[i,k]=d.pl.split('-').map(Number);REC.pl[i]=REC.pl[i]===k?undefined:k;save();drawC()}
- else if(d.qm){qm=d.qm;Q=null;drawQ()}else if(d.qa!=null){Q.pick=+d.qa;const ok=Q.pick===Q.a;sc0.n++;ok&&sc0.ok++;hit(Q.area,ok);drawQ()}
- else if(d.wa!=null){W.pick=+d.wa;hit('하나만 바꾸면?',W.o[W.pick]===W.a);drawW()}
+ else if(d.qm){qm=d.qm;Q=null;drawQ()}else if(d.qa!=null){Q.pick=+d.qa;const ok=Q.pick===Q.a;sc0.n++;ok&&sc0.ok++;hit(Q.area,ok);keepW();drawQ()}
  else if(d.vi!=null){vi=+d.vi;V=null;drawV();scrollTo(0,0)}else if(d.va!=null){const i=+d.vs;if(V.p[i]!=null)return;V.p[i]=+d.va;hit('증례',V.p[i]===CS[vi].st[i].a);if(V.p.length===CS[vi].st.length){REC.cs[vi]=V.p.filter((p,k)=>p===CS[vi].st[k].a).length;save()}drawV()}
- else if(d.a)({cshow:()=>{cq.show=true;$('cmp').innerHTML=cmpH()},cnext:()=>{newCmp(cq.k+1);$('cmp').innerHTML=cmpH()},qn:()=>{newQ();drawQ()},wn:()=>{newW();drawW()},vx:()=>{V.s++;drawV()},vn:()=>{vi++;V=null;drawV();scrollTo(0,0)},vr:()=>{V=null;drawV()},rz:()=>{if(confirm('기록을 모두 지웁니까?')){REC={q:{},cs:{},pl:{}};save();drawR()}}})[d.a]?.()});
+ else if(d.a)({cshow:()=>{cq.show=true;$('cmp').innerHTML=cmpH()},cnext:()=>{newCmp(cq.k+1);$('cmp').innerHTML=cmpH()},qn:()=>{newQ();drawQ()},vx:()=>{V.s++;drawV()},vn:()=>{vi++;V=null;drawV();scrollTo(0,0)},vr:()=>{V=null;drawV()},rz:()=>{if(confirm('기록을 모두 지웁니까?')){REC={q:{},cs:{},pl:{}};save();drawR()}}})[d.a]?.()});
 $('usO').onclick=()=>{$('usO').textContent=$('usD').classList.toggle('nolb')?'이름 보기':'이름 숨기기'};
 for(const[x,y]of[['usX','usD'],['dX','dlg'],['howX','how']])$(x).onclick=()=>$(y).close();for(const y of['usD','dlg','how'])$(y).addEventListener('click',e=>{if(e.target===$(y))$(y).close()});$('howB').onclick=()=>{$('how').showModal();$('how').scrollTop=0};
 $('refs').innerHTML=REFS.map(([a,b,c])=>`<li>${a}. ${b?`<a href="${b.startsWith('http')?b:b.startsWith('PMID')?'https://pubmed.ncbi.nlm.nih.gov/'+b.slice(5):'https://doi.org/'+b}" target="_blank" rel="noopener">${b.startsWith('http')?'intersocietal.org':b.startsWith('PMID')?b:'doi:'+b}</a> · `:''}${c}</li>`).join('')+'<li>이상지질혈증 진료지침 제5판. 한국지질·동맥경화학회 2022. <a href="https://www.lipid.or.kr/" target="_blank" rel="noopener">lipid.or.kr</a> · LDL 콜레스테롤 목표</li>';
