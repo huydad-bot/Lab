@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>갑상선 초음파 K-TIRADS 학습</title>
-<meta name="claude:search" content="처음 갑상선 초음파를 배우는 내과 전공의를 위한 학습 도구. 도식과 실제 사진으로 소견을 익히고, 답을 가린 퀴즈와 소견을 하나씩 바꾸는 연습을 한다. 판정 화면에서는 갑상선 초음파 사진을 불러와 결절의 구성·에코·변연·방향·석회화와 크기를 입력하면 2021 K-TIRADS 등급, 조직검사 크기 기준, 추적 간격을 보여 주는 도구. Thyroid nodule ultrasound K-TIRADS calculator.">
+<meta name="claude:search" content="처음 갑상선 초음파를 배우는 내과 전공의를 위한 학습 도구. 도식과 실제 사진으로 소견을 익히고, 답을 가린 퀴즈와 증례를 푼다. 등급 계산에서는 결절의 구성·에코·변연·방향·석회화와 크기를 고르면 2021 K-TIRADS 등급, 조직검사 크기 기준, 추적 간격을 보여 준다. Thyroid nodule ultrasound K-TIRADS calculator.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 골밀도 자동 판정(Lab/bmd)과 같은 색·카드 형식 */
@@ -22,7 +22,7 @@ button,input,select,textarea{font:inherit;color:inherit}a{color:var(--ac)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-mode="learn">
+<body>
 <style>
 header{max-width:1640px;margin:0 auto;background:var(--ac);color:var(--on);padding:7px 16px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;border-radius:0 0 12px 12px}
 header h1{font-size:1.2rem;margin:0;line-height:1.25}
@@ -30,43 +30,24 @@ header .t{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
 header .t button{font-size:.84rem;font-weight:700;background:transparent;border:1.5px solid currentColor;border-radius:7px;padding:4px 12px;min-height:34px;cursor:pointer}
 header .t button:hover{background:rgba(255,255,255,.18)}
 header p a{color:inherit}header p{flex:0 0 100%;margin:0;font-size:.8rem;opacity:.9}
-main{max-width:1640px;margin:0 auto;padding:10px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,.95fr);gap:10px;align-items:start}
 .wrap{padding:0 max(2vw,12px)}
-@media(max-width:1099px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}main>.c1{grid-column:1/-1}}@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px;margin-bottom:10px}
 .card h2{font-size:1.04rem;margin:0}
 .hr{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.hr h2{margin-right:auto}
 .sb{font-size:.84rem;font-weight:700;padding:4px 11px;min-height:36px;border-radius:7px;border:1.5px solid var(--ac);background:var(--sf);color:var(--ac);cursor:pointer}
 .sb:hover{background:var(--acs)}.sb.on{background:var(--ac);color:var(--on)}.sb:disabled{opacity:.45;cursor:default}
-select.sb{max-width:9.5em}@media(min-width:1100px){.sb,.op button{min-height:31px!important;padding:2px 9px!important;font-size:.83rem!important}input[type=number]{min-height:31px!important;width:4.3em!important;font-size:.9rem!important}}
-#ph .sl{margin:0 0 9px}.dz{border:2px dashed var(--ln);border-radius:10px;padding:26px 14px;text-align:center;color:var(--mu);cursor:pointer;width:100%;background:var(--bg)}.dz:hover{border-color:var(--ac);background:var(--acs)}.dz b{color:var(--ac)}#drop{border:2px dashed var(--ln);border-radius:10px;padding:26px 14px;text-align:center;color:var(--mu);cursor:pointer;width:100%;background:var(--bg)}
-#drop:hover,#drop.on{border-color:var(--ac);background:var(--acs)}#drop b{color:var(--ac)}
-#cv{display:block;margin:0 auto;max-width:100%;border-radius:8px;background:#000;touch-action:none;cursor:crosshair}
+select.sb{max-width:9.5em}@media(min-width:1100px){.sb{min-height:31px!important;padding:2px 9px!important;font-size:.83rem!important}}
 .tools{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
-.tools label{font-size:.84rem}
-input[type=number]{width:5em;min-height:36px;padding:4px 8px;border:1.5px solid var(--ln);border-radius:8px;background:var(--sf);text-align:right;font-size:16px}
-textarea{width:100%;min-height:70px;border:1.5px solid var(--ln);border-radius:8px;background:var(--sf);padding:8px;font-size:16px}
 details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--ac);font-size:.9rem;min-height:30px}
-.fr{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 8px;padding:5px 0;border-top:1px solid var(--ln);align-items:start}
-.fr>b{font-size:.88rem;padding-top:4px}.fr>b button{display:block;font-size:.76rem;font-weight:600;color:var(--ac);background:none;border:0;border-bottom:1px dashed;padding:0;cursor:pointer}@media(min-width:761px){.fr>b button{display:inline;margin-left:5px;font-size:.72rem}.fr{grid-template-columns:7.4em minmax(0,1fr)!important}}
-.op{display:flex;flex-wrap:wrap;gap:5px}
-.op button{border:1.5px solid var(--ln);border-radius:8px;background:var(--sf);padding:4px 11px;min-height:36px;font-size:.9rem;cursor:pointer}
-.op button:hover{border-color:var(--ac);background:var(--acs)}
-.op button.on{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
-
-.op .sus i{font-style:normal;font-weight:400;font-size:.68rem;margin-left:5px;padding:0 4px;border-radius:4px;background:var(--bdb);color:var(--bd)}
-.oriM{grid-column:2;margin:1px 0 2px;font-size:.8rem;color:var(--mu)}.oriM.w{color:var(--bd);font-weight:700}.cx{grid-column:2;font-size:.85rem;margin-top:2px}.cx p{margin:2px 0 0;font-size:.79rem;color:var(--mu)}.cx summary{cursor:pointer;color:var(--ac);font-weight:600}.cx>div{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:5px}.cx select.sb{max-width:15em}.fr .hint{grid-column:2;margin:1px 0 2px}#feat:not(.help) .fr p.hint,#feat:not(.help) #susH{display:none}#susH{margin:0 0 6px}.stag{font-size:.72rem;padding:0 5px;border-radius:4px;background:var(--bdb);color:var(--bd)}#feat.help{--h:inline}#ckg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.sz{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.9rem}
-.ck[hidden]{display:none!important}.ck{display:flex;gap:6px;font-size:.83rem;line-height:1.35;padding:3px 0;cursor:pointer}.ck input{width:16px;height:16px;margin-top:1px;flex:none;accent-color:var(--ac)}
 </style>
 <div class="wrap">
 <header>
-  <div class="t"><h1>갑상선 초음파 K-TIRADS</h1><div class="seg2" role="group" aria-label="화면"><button type="button" data-md="learn">학습</button><button type="button" data-md="read">판정</button></div><button type="button" class="ln" data-tab="c">개념</button><button type="button" class="ln" data-tab="q">퀴즈</button><button type="button" class="ln" data-tab="w">하나만 바꾸면?</button><button type="button" class="ln" data-tab="v">증례</button><button type="button" class="ln" data-tab="x">임상 적용</button><button type="button" class="ln" data-tab="r">내 기록</button><button type="button" class="rd" id="camTop">사진 촬영</button><button type="button" class="rd" id="exJump">예시 사진</button><button type="button" class="rd" id="critJump">판정 기준</button><button type="button" id="howB" aria-haspopup="dialog">사용법</button></div>
+  <div class="t"><h1>갑상선 초음파 K-TIRADS</h1><button type="button" data-tab="c">개념</button><button type="button" data-tab="q">퀴즈</button><button type="button" data-tab="v">증례</button><button type="button" data-tab="w">등급 계산</button><button type="button" data-tab="g">예시 사진</button><button type="button" data-tab="x">임상 적용</button><button type="button" data-tab="r">내 기록</button><button type="button" id="howB" aria-haspopup="dialog">사용법</button></div>
   <p id="foot">교육·진료 보조용 참고 자료이며 의학적 판단을 대신하지 않습니다. 관련 문의: <a href="mailto:jugkim@knu.ac.kr">jugkim@knu.ac.kr</a></p>
   <p>2021 K-TIRADS (대한갑상선영상의학회) 기준. 학회 공식 승인 프로그램은 아닙니다.</p>
 </header>
 <style>
-body[data-mode=learn] .rd,body[data-mode=read] .ln{display:none!important}
-.seg2{display:inline-flex;border:1.5px solid currentColor;border-radius:8px;overflow:hidden}header .t .seg2 button{border:0;border-radius:0;padding:4px 14px}header .seg2 button.on,header .t button.on{background:var(--on);color:var(--ac)}
+header .t button.on{background:var(--on);color:var(--ac)}
 #learn{max-width:1640px;margin:0 auto;padding:10px 0 0}
 #learn h2{font-size:1.08rem;margin:0}#learn h3{font-size:.92rem;margin:0 0 4px;color:var(--ac)}#learn p{margin:0 0 6px;font-size:.92rem}
 .pn{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 14px;margin-bottom:10px}
@@ -91,7 +72,7 @@ body[data-mode=learn] .rd,body[data-mode=read] .ln{display:none!important}
 #cq details{margin:0;border-top:1px solid var(--ln);padding:6px 0}#cq summary{color:var(--ink);font-size:.93rem}#cq details p{margin:4px 0 4px;font-size:.89rem;line-height:1.55}#cq details[open] summary{color:var(--ac)}
 .br{display:grid;grid-template-columns:7em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:.9rem;margin:7px 0}.br i{display:block;height:13px;border-radius:7px;background:var(--bg);overflow:hidden}.br i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ac)}
 #sl{width:100%;accent-color:var(--ac)}
-.v2 .pf img{max-height:42vh;min-height:0}.ch button.on:hover:enabled,.op button.on:hover{background:var(--ac)}.fr>b .eb+button{display:inline-block;margin-left:0!important}.eb{display:block;color:var(--ac);font-size:.72rem;font-weight:500;line-height:1.15;margin-top:1px;overflow-wrap:normal}button.on>.eb,button.good>.eb,button.bad>.eb{color:inherit}.ch button:has(.eb),.op button:has(.eb){line-height:1.2;text-align:center}.en{color:var(--ac);font-size:.86em;font-weight:600;overflow-wrap:normal}.dv2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}.dv2.w{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.dvs,.simv{display:block;width:100%;max-height:64vh;border-radius:10px}.simv{background:#000}
+.v2 .pf img{max-height:42vh;min-height:0}.ch button.on:hover:enabled{background:var(--ac)}.eb{display:block;color:var(--ac);font-size:.72rem;font-weight:500;line-height:1.15;margin-top:1px;overflow-wrap:normal}button.on>.eb,button.good>.eb,button.bad>.eb{color:inherit}.ch button:has(.eb){line-height:1.2;text-align:center}.en{color:var(--ac);font-size:.86em;font-weight:600;overflow-wrap:normal}.dv2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}.dv2.w{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.dvs,.simv{display:block;width:100%;max-height:64vh;border-radius:10px}.simv{background:#000}
 .dpp,.dpn,.dbb{cursor:pointer;outline:none}.dpp.on,.dpp:focus-visible{stroke:var(--ac);stroke-width:3}.dpn circle{fill:var(--sf);stroke:var(--ac);stroke-width:1.6}.dpn text{font-size:11px;font-weight:700;fill:var(--ac);text-anchor:middle}.dpn.on circle{fill:var(--ac)}.dpn.on text{fill:var(--on)}
 .dbb rect,.dbb circle{fill:var(--sf);stroke:var(--mu);stroke-width:1.5}.dbb path{stroke:var(--mu);stroke-width:2;fill:none}.dbb .k{fill:var(--mu);stroke:none}.dbb text{font-size:12px;font-weight:600;fill:var(--ink);text-anchor:middle}.dvs .cap{font-size:11px;fill:var(--mu);text-anchor:middle}.dbb:hover rect,.dbb:hover circle{fill:var(--acs)}.dbb.on>rect:first-of-type,.dbb.on>circle{fill:var(--ac);stroke:var(--ac)}.dbb.on text{fill:var(--on)}.dbb.on path{stroke:var(--on)}.dbb.on .k{fill:var(--on)}.dbb:focus-visible rect,.dbb:focus-visible circle{stroke:var(--ac);stroke-width:3}
 .dvd{min-height:6.2em}.dvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px;margin-top:9px}.dvl button{text-align:left;border:1.5px solid var(--ln);border-radius:8px;background:var(--sf);padding:4px 10px;font-size:.88rem;line-height:1.25;cursor:pointer}.dvl button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
@@ -99,79 +80,37 @@ body[data-mode=learn] .rd,body[data-mode=read] .ln{display:none!important}
 .dvo{columns:2;column-gap:26px;margin:6px 0;padding-left:1.5em;font-size:.92rem;line-height:1.5}.dvo li{break-inside:avoid;margin-bottom:8px}@media(max-width:760px){.dv2,.dv2.w{grid-template-columns:minmax(0,1fr)}.dvo{columns:1}.dvs{max-height:none}}
 .pk{display:block;width:100%;padding:0;border:0;border-radius:8px;background:#000;cursor:pointer;overflow:hidden}.pk:hover,.pk:focus-visible{outline:3px solid var(--ac);outline-offset:1px}.pk img{display:block;width:100%;height:118px;object-fit:contain}.pk svg{pointer-events:none}
 .pkd{position:relative;border-radius:8px}.pkd.good{outline:3px solid var(--ok);outline-offset:1px}.pkd.bad{outline:3px solid var(--bd);outline-offset:1px}.pkd>span{position:absolute;left:6px;top:6px;border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:700;color:#fff;background:#2c6a43}.pkd.bad>span{background:#a13d33}#rv{margin-bottom:5px}
-#cl button{white-space:nowrap}@media(min-width:761px){.cg{grid-template-columns:max-content minmax(0,1fr)}}.vg{font-size:.76rem;font-weight:700;color:var(--mu);padding:6px 10px 0;flex:none;align-self:center}@media(min-width:761px){.vg{align-self:auto}#cl .vg+button,#cl [data-vi]{padding:5px 10px}}.vs{border-top:1px solid var(--ln);padding-top:9px;margin-top:4px}.vs:first-child{border:0;padding:0;margin:0}.pc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--ln);padding:7px 0;font-size:.93rem}.pc .ch{margin:0;flex-wrap:nowrap}.pc .ch button{padding:4px 10px;white-space:nowrap}.lks{display:inline-flex;flex-wrap:wrap;gap:2px 12px;margin-left:6px}.lk{background:none;border:0;border-bottom:1px dashed;padding:0;color:var(--ac);font-size:.8rem;cursor:pointer;white-space:nowrap}@media(max-width:760px){.pc{grid-template-columns:minmax(0,1fr)}}.vf{background:var(--acs);border-radius:8px;padding:6px 10px}.vs .ch button{text-align:left}
+#cl button{white-space:nowrap;line-height:1.3}#cl [data-ci]{padding:5px 10px}#cl .eb{color:var(--mu);font-size:.76rem;margin-top:2px}#cl button.on .eb{color:inherit}@media(min-width:761px){.cg{grid-template-columns:max-content minmax(0,1fr)}}.vg{font-size:.76rem;font-weight:700;color:var(--mu);padding:6px 10px 0;flex:none;align-self:center}@media(min-width:761px){.vg{align-self:auto}#cl .vg+button,#cl [data-vi]{padding:5px 10px}}.vs{border-top:1px solid var(--ln);padding-top:9px;margin-top:4px}.vs:first-child{border:0;padding:0;margin:0}.pc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--ln);padding:7px 0;font-size:.93rem}.pc .ch{margin:0;flex-wrap:nowrap}.pc .ch button{padding:4px 10px;white-space:nowrap}.lks{display:inline-flex;flex-wrap:wrap;gap:2px 12px;margin-left:6px}.lk{background:none;border:0;border-bottom:1px dashed;padding:0;color:var(--ac);font-size:.8rem;cursor:pointer;white-space:nowrap}@media(max-width:760px){.pc{grid-template-columns:minmax(0,1fr)}}.vf{background:var(--acs);border-radius:8px;padding:6px 10px}.vs .ch button{text-align:left}
 .os.stp{grid-template-columns:repeat(3,minmax(0,1fr))}.stp .o svg{height:160px;background:var(--bg)}.stp ul{margin:2px 0 0;padding-left:1.15em}.stp li{margin:0 0 2px}.stp .o b b,.stp li b{display:inline;font-size:inherit}.sv{margin:4px 0}.sv>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 12px;margin-top:4px}
 @media(max-width:760px){.cg,.qz,.two{grid-template-columns:minmax(0,1fr)}#cl{flex-direction:row;overflow-x:auto}#cl button{flex:none}.os{grid-template-columns:repeat(2,minmax(0,1fr))}.pf img,.qs svg.sc1{max-height:40vh}.os.stp{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div id="learn" class="ln"></div>
-<main class="rd">
+<div id="learn"></div>
 <style>
-#nb{grid-column:1/-1;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}main>#nb+.c1{grid-column:auto}@media(max-width:1099px){main>#nb+.c1{grid-column:1/-1}}
-#nb .nt{border:1.5px solid var(--ln);border-radius:8px;background:var(--sf);padding:4px 12px;min-height:36px;font-size:.88rem;cursor:pointer;text-align:left}#nb .nt:hover{border-color:var(--ac)}#nb .nt.on{background:var(--ac);border-color:var(--ac);color:var(--on)}#nb .nt b{margin-right:5px}#nb .hint{margin:0}#nb .r{margin-left:auto}
-#all table{margin:4px 0 6px;font-size:.84rem}#all th,#all td{padding:4px 7px}#all tr[data-ni]{cursor:pointer}#all tr[data-ni]:hover td{background:var(--acs)}#all tr.on td{background:var(--acs)}#all td button{border:0;background:none;padding:0;font-weight:700;color:var(--ac);cursor:pointer;text-align:left}#all .p1{display:inline-block;background:var(--bd);color:var(--sf);border-radius:5px;padding:0 6px;font-size:.76rem;font-weight:700;white-space:nowrap}#all .p1.z{background:var(--mu)}#all p{margin:4px 0 0;font-size:.88rem;line-height:1.45}#all{border:2px solid var(--ac)}
-</style>
-<section class="card" id="nb" aria-label="결절 고르기"></section>
-<div class="c1">
-  <section class="card">
-    <div class="hr"><h2>초음파 사진</h2><button class="sb" id="reset" type="button">새로입력</button><select class="sb" id="exSel" aria-label="예시 선택"><option value="">예시 선택</option></select></div>
-    <div id="emp"><button type="button" id="drop"><b>사진 선택</b> 또는 끌어다 놓기<br><small>화면 캡처는 Ctrl+V (Mac ⌘V)로 바로 붙여넣기</small></button>
-    <button type="button" class="sb" id="camB" style="width:100%;margin-top:8px">카메라로 촬영</button><input type="file" id="cam" accept="image/*" capture="environment" hidden><p class="hint" id="camM" aria-live="polite">화면 정면에서 결절과 깊이 눈금이 함께 나오게 찍으십시오.</p></div>
-    <input type="file" id="file" accept="image/*" hidden>
-    <div id="ph" hidden>
-      <div class="tools sl" role="group" aria-label="사진 종류"><button class="sb" type="button" data-sl="0">횡단면 (가로·앞뒤)</button><button class="sb" type="button" data-sl="1">종단면 (세로)</button></div>
-      <button type="button" class="dz" id="dropL" hidden><b>같은 결절의 종단면 사진 선택</b> 또는 끌어다 놓기<br><small>Ctrl+V (Mac ⌘V)로 붙여넣기. 횡단면에서 잰 값은 그대로 남습니다.</small></button>
-      <canvas id="cv" aria-label="불러온 초음파 사진. 끌어서 선을 그리면 측정됩니다."></canvas>
-      <div class="tools" id="tools"><button class="sb" data-m="cal" type="button">눈금 보정</button><button class="sb" data-m="T" type="button">가로 재기</button><button class="sb" data-m="AP" type="button">앞뒤 재기</button><button class="sb" data-m="L" type="button">세로 재기</button><button class="sb" id="clr" type="button">선 지우기</button><button class="sb" id="chg" type="button">다른 사진</button><button class="sb" id="cam2" type="button">다시 촬영</button><label id="calL" hidden>그은 길이 <input type="number" id="calmm" value="10" min="1" step="1"> mm</label></div>
-      <p class="hint" id="tip"></p>
-    </div>
-  </section>
-</div>
-<div>
-  <section class="card" id="feat">
-    <div class="hr"><h2>초음파 소견</h2><button class="sb" id="helpB" type="button" aria-pressed="false">용어 설명</button></div>
-    <p id="susH" class="hint"><b class="stag">의심</b> 암을 의심하게 하는 초음파 소견 3가지(불규칙 변연, 비평행 방향, 점상 고에코)입니다. 하나라도 있으면 고형 저에코 결절은 4등급에서 5등급으로, 부분 낭성 또는 등·고에코 결절은 3등급에서 4등급으로 올라갑니다. 개수가 늘어도 등급이 더 오르지는 않습니다. 단, 2등급 유형(순수 낭종, 등·고에코 스폰지형, 낭성부 내 혜성꼬리)은 의심 소견이 있어도 2등급입니다. 암으로 진단되었다는 뜻은 아닙니다.</p><div id="rows"></div>
-  </section>
-</div>
-<style>
-#res{border:2px solid var(--ac)}@media(min-width:901px){.stk{position:static}}
 #big{border-radius:10px;padding:7px 13px;margin:4px 0 6px;background:var(--bg)}
 #big strong{display:block;font-size:1.5rem;line-height:1.2}#big span{font-size:.92rem}
 #big.k5{background:var(--bdb);color:var(--bd)}#big.k4{background:var(--wnb);color:var(--wn)}#big.k3{background:var(--acs);color:var(--ac)}#big.k2,#big.k1{background:var(--okb);color:var(--ok)}
-#out h3{font-size:.86rem;margin:7px 0 0;color:var(--ac)}#out p{margin:0 0 2px;font-size:.89rem;line-height:1.45}#out ul{margin:0;padding-left:1.2em;font-size:.84rem;line-height:1.45}
-#bx{font-weight:700}.warn{background:var(--wb);border-left:0;border-radius:8px;padding:5px 10px;font-size:.83rem;line-height:1.4;margin:4px 0}
-#sim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .im{padding:0;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#000;cursor:zoom-in;display:block;width:100%}
 .im img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
-#sim .im{aspect-ratio:4/3}
 </style>
-<div class="stk">
-  <section class="card" id="all" hidden></section>
-  <section class="card" id="res"><h2 id="resH">K-TIRADS 판정</h2><div id="big" aria-live="polite"><strong>소견을 입력하십시오</strong></div><div id="out"></div><div class="tools"><button class="sb" id="cp" type="button" disabled>판정문 복사</button><span class="hint" id="cpM" aria-live="polite"></span></div></section>
-  <section class="card" id="simC" hidden><details class="fold"><summary>같은 등급 예시와 비교</summary><div id="sim" style="margin-top:8px"></div></details></section>
-  <section class="card"><p class="hint" style="margin:0">진료 보조용입니다. 최종 판정은 판독의가 내립니다.</p><details class="fold" style="margin-top:2px"><summary style="font-size:.84rem">주의사항 전체</summary><ul class="hint" style="padding-left:1.2em"><li>진료 보조·교육용 참고 도구입니다. 최종 판정은 실시간 초음파 소견과 임상 판단에 따라 판독의가 내려야 합니다.</li><li>모니터를 비스듬히 찍은 사진은 비율이 왜곡되어 방향과 크기가 틀릴 수 있습니다.</li></ul></details></section>
-</div>
-</main>
 <style>
-#gal,#crit{max-width:1640px;margin:0 auto 8px;scroll-margin-top:8px}.fold{margin:0}.fold>summary{min-height:0;font-size:.95rem;font-weight:800}.fold .hint{font-weight:500}
-#camV{display:block;width:100%;max-height:66vh;background:#000;border-radius:8px}
+#gal{padding:11px 14px}#gal h2{font-size:1.08rem}.bxl{font-weight:700}#gal,#crit,#refC{max-width:1640px;margin:0 auto 8px;scroll-margin-top:8px}.fold{margin:0}.fold>summary{min-height:0;font-size:.95rem;font-weight:800}.fold .hint{font-weight:500}
 #fil{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 12px}
 #grid article{font-size:.86rem;line-height:1.45}#grid .k{font-weight:800;margin:5px 0 0}#grid p{margin:0}
-#grid .src{font-size:.78rem;color:var(--mu)}#grid .use{margin-top:5px}
+#grid .src{font-size:.78rem;color:var(--mu)}
 .k5t{color:var(--bd)}.k4t{color:var(--wn)}.k3t{color:var(--ac)}.k2t{color:var(--ok)}
 .sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}th,td{border:1px solid var(--ln);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--acs)}
 #crit li,#refs li{font-size:.9rem}#crit ul,#refs{padding-left:1.2em;margin:6px 0}
 dialog{border:0;border-radius:12px;background:var(--sf);color:var(--ink);padding:14px;width:min(860px,94vw)}dialog::backdrop{background:rgba(5,12,18,.75)}
-#mb{display:none}@media(max-width:760px){#mb:not([hidden]){display:block;position:fixed;inset:auto 0 0;z-index:5;border:0;border-top:1px solid var(--ln);background:var(--ac);color:var(--on);font-weight:800;padding:12px;font-size:1rem}body{padding-bottom:56px}}
 #usD .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}#usD h2{margin:0}#usD{width:min(1320px,96vw)}#usG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}#usG figure{margin:0;min-width:0}#usG figcaption{margin-bottom:4px}#usG p{margin:6px 0 0;font-size:.92rem}.uph{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.uph{position:relative}.uph .ulb{position:absolute;transform:translate(-50%,-50%);color:#fff;font-weight:700;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 0 4px #000}@media(max-width:760px){.uph .ulb{font-size:.8rem}}#usG.wd{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}#usD .uph img{max-height:none;height:auto}.swh{display:none}.usw{overflow-x:auto}@media(max-width:760px){#usG,#usG.wd{grid-template-columns:minmax(0,1fr)}.usw>div{min-width:520px}.swh{display:inline}}.usw svg{display:block;width:100%;border-radius:6px;background:#000}.or{display:flex;justify-content:space-between;font-weight:700;margin-top:4px}.nolb .ulb{display:none}.stp .o button.im{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;overflow:visible;padding:0;border:0;background:none;cursor:zoom-in}.stp .o button.im>svg{display:block;width:100%;height:160px}dialog img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#000;border-radius:8px}
 </style>
-<section class="card rd" id="gal">
-  <details class="fold" id="galD"><summary>예시 초음파 사진 <span class="hint" id="gN"></span></summary>
+<section class="card" id="gal" hidden>
+  <h2>예시 초음파 사진 <span class="hint" id="gN"></span></h2>
   <p class="hint">K-TIRADS 2021 논문 사진의 등급은 저자 판정입니다. 2016년 권고안의 등급도 저자 판정이며 2021 기준으로도 같은 등급임을 확인했습니다. * 표시는 다른 논문의 캡션에 적힌 소견을 K-TIRADS에 대입한 값으로, 저자의 판정이 아닙니다. 캡션에 없는 소견이 있으면 범위로 적었습니다. "제작자 판단"은 논문에 없고 사진을 보고 적은 소견입니다.</p>
-  <div id="fil"></div><div id="grid"></div></details>
+  <div id="fil"></div><div id="grid"></div>
 </section>
 <section class="card" id="crit">
-  <details class="fold" id="critD"><summary>판정 기준과 출처 (2021 K-TIRADS)</summary>
+  <details class="fold" id="critD"><summary>판정 기준 (2021 K-TIRADS)</summary>
   <div class="sc"><table><thead><tr><th>등급</th><th>초음파 유형</th><th>암 위험도</th><th>조직검사 크기</th></tr></thead><tbody>
   <tr><td><b>5</b> 높은 의심</td><td>고형 저에코 + 의심 소견 1개 이상</td><td>&gt; 60%</td><td>&gt; 1.0 cm</td></tr>
   <tr><td><b>4</b> 중간 의심</td><td>① 고형 저에코, 의심 소견 없음<br>② 부분 낭성 또는 등·고에코 + 의심 소견 1개 이상<br>③ 완전 석회화 결절</td><td>10–40%</td><td>&gt; 1.0–1.5 cm</td></tr>
@@ -179,11 +118,13 @@ dialog{border:0;border-radius:12px;background:var(--sf);color:var(--ink);padding
   <tr><td><b>2</b> 양성</td><td>① 등·고에코 스폰지형<br>② 낭성부 내 혜성꼬리 허상을 보이는 부분 낭성<br>③ 순수 낭종</td><td>&lt; 3%</td><td>적응증 아님</td></tr>
   <tr><td><b>1</b></td><td>결절 없음</td><td>–</td><td>–</td></tr></tbody></table></div>
   <ul><li>의심 소견 3가지: 점상 고에코(미세석회화), 비평행 방향(앞뒤 &gt; 가로), 불규칙 변연(침상·미세분엽).</li><li>2등급 유형에 해당하면 의심 소견이 함께 있어도 2등급.</li><li>결절 없이 퍼진 점상 고에코, 미만성 침윤 병변은 4등급. 크기만으로 조직검사 여부를 정하지 않도록 안내합니다(제작자 해석).</li><li>낭성부 가장자리나 고형부 안의 혜성꼬리 허상은 양성 소견으로 보지 않음.</li><li>거대석회화, 테두리석회화, 저에코 달무리, 혈류는 등급을 바꾸지 않음.</li></ul>
-  <h2 style="margin-top:14px">출처</h2>
+  </details>
+</section>
+<section class="card" id="refC">
+  <details class="fold" id="refD"><summary>출처</summary>
   <ul id="refs"><li>Ha EJ, et al. 2021 K-TIRADS. Korean J Radiol 2021;22:2094–2123. <a href="https://doi.org/10.3348/kjr.2021.0713">doi:10.3348/kjr.2021.0713</a> · 사진 CC BY-NC 4.0 (패널별로 잘라 사용, 비상업적 이용만 가능)</li><li>Ultrasonography of thyroid nodules: a pictorial review. Insights Imaging 2016. <a href="https://doi.org/10.1007/s13244-015-0446-5">doi:10.1007/s13244-015-0446-5</a> · 사진 CC BY 4.0 (패널별로 잘라 확대)</li><li>Moon WJ, et al. 2011 권고안. Korean J Radiol 2011;12:1–14. <a href="https://doi.org/10.3348/kjr.2011.12.1.1">doi:10.3348/kjr.2011.12.1.1</a> · 사진 CC BY-NC (패널별로 잘라 사용)</li><li>Shin JH, et al. 2016 K-TIRADS 권고안. Korean J Radiol 2016;17:370–395. <a href="https://doi.org/10.3348/kjr.2016.17.3.370">doi:10.3348/kjr.2016.17.3.370</a> · 사진 CC BY-NC (패널별로 잘라 사용)</li><li>박영주 등. 대한갑상선학회 갑상선결절 진료권고안 2024. Int J Thyroidol 2024;17:208–244. <a href="https://doi.org/10.11106/ijt.2024.17.1.208">doi:10.11106/ijt.2024.17.1.208</a> · 추적 간격, 검사 결과에 따른 대처</li><li>Lee EK, et al. 2025 대한갑상선학회 저위험 갑상선유두암 적극적 감시 권고안. Endocrinol Metab 2025;40:307–341. <a href="https://doi.org/10.3803/EnM.2025.2461">doi:10.3803/EnM.2025.2461</a> · 감시 대상, 위치 기준, 추적</li><li>Stoian D, et al. Overt hyperthyroid diffuse thyroid disease. Front Endocrinol 2023;14:1300447. <a href="https://doi.org/10.3389/fendo.2023.1300447">doi:10.3389/fendo.2023.1300447</a> · 사진 CC BY (패널별로 잘라 축소)</li><li>Stasiak M, et al. Sonographic pattern of subacute thyroiditis. Front Endocrinol 2019;10:3. <a href="https://doi.org/10.3389/fendo.2019.00003">doi:10.3389/fendo.2019.00003</a> · 사진 CC BY (패널별로 잘라 축소)</li><li>Chaudhary V, Bano S. Thyroid ultrasound. Indian J Endocr Metab 2013;17:219–227. <a href="https://doi.org/10.4103/2230-8210.109667">doi:10.4103/2230-8210.109667</a> · 사진 CC BY-NC-SA 3.0 (패널별로 자름. 이 사진을 고쳐 배포할 때는 비상업, 같은 조건)</li><li>Almahari SA, et al. Hashimoto thyroiditis beyond cytology. J Thyroid Res 2023;5707120. <a href="https://doi.org/10.1155/2023/5707120">doi:10.1155/2023/5707120</a> · 사진 CC BY (패널별로 잘라 축소)</li><li>Ross DS, et al. 2016 미국갑상선학회 갑상선중독증 권고안. Thyroid 2016;26:1343–1421. <a href="https://doi.org/10.1089/thy.2016.0229">doi:10.1089/thy.2016.0229</a> · 갑상선염 치료</li><li>2026 미국갑상선학회 임신 전·임신·산후 갑상선질환 권고안. <a href="https://doi.org/10.1177/10507256261445624">doi:10.1177/10507256261445624</a> · 산후 갑상선염</li><li>Choi SH, et al. Thyroid ultrasonography: pitfalls and techniques. Korean J Radiol 2014;15:267–276. <a href="https://doi.org/10.3348/kjr.2014.15.2.267">doi:10.3348/kjr.2014.15.2.267</a> · 정상 횡단면 사진 CC BY-NC 3.0 (축소)</li><li>Ha EJ, Baek JH, Lee JH. Ultrasonography-based thyroidal and perithyroidal anatomy. Korean J Radiol 2015;16:749–766. <a href="https://doi.org/10.3348/kjr.2015.16.4.749">doi:10.3348/kjr.2015.16.4.749</a> · 옆 목 사진 CC BY-NC 3.0 (우리말 이름을 덧붙임)</li><li>Jin M, Kim TY. Anaplastic thyroid carcinoma mimicking subacute thyroiditis. Endocrinol Metab 2021;36:201–202. <a href="https://doi.org/10.3803/EnM.2020.884">doi:10.3803/EnM.2020.884</a> · 사진 CC BY-NC 4.0</li><li>Yang GCH, Fried KO. Thyroid cancer and NIFTP. Ultrasonography 2018;37:157–163. <a href="https://doi.org/10.14366/usg.17045">doi:10.14366/usg.17045</a> · 사진 CC BY-NC 3.0</li><li>Xia Y, et al. Primary thyroid lymphoma. PLoS One 2014;9:e114080. <a href="https://doi.org/10.1371/journal.pone.0114080">doi:10.1371/journal.pone.0114080</a> · 사진 CC BY (축소)</li><li>Trimboli P, et al. Medullary thyroid carcinoma. J Exp Clin Cancer Res 2014;33:87. <a href="https://doi.org/10.1186/s13046-014-0087-4">doi:10.1186/s13046-014-0087-4</a> · 사진 CC BY 4.0 (패널별로 자름)</li><li>Kim H, et al. Tall cell variant. Ultrasonography 2022;41:493–501. <a href="https://doi.org/10.14366/usg.21200">doi:10.14366/usg.21200</a> · 사진 CC BY-NC (축소)</li><li>Yoon JH, et al. Follicular variant of papillary carcinoma. Ultrasonography 2016;35:47–54. <a href="https://doi.org/10.14366/usg.15037">doi:10.14366/usg.15037</a> · 사진 CC BY-NC (축소)</li><li>Bible KC, et al. 2021 미국갑상선학회 역형성암 권고안. Thyroid 2021;31:337–386. <a href="https://doi.org/10.1089/thy.2020.0944">doi:10.1089/thy.2020.0944</a> · 역형성암의 검사와 치료</li><li>Ringel MD, et al. 2025 미국갑상선학회 분화갑상선암 권고안. Thyroid 2025. <a href="https://doi.org/10.1177/10507256251363120">doi:10.1177/10507256251363120</a> · 여포암과 키큰세포 변이의 치료</li><li>Lee MK, et al. 갑상선 초음파 표준 검사와 판독 권고안. Korean J Radiol 2023;24:22–30. <a href="https://doi.org/10.3348/kjr.2022.0894">doi:10.3348/kjr.2022.0894</a> · 검사 순서, 측정법</li><li>Na DG. 2021 K-TIRADS의 임상적용. J Korean Soc Radiol 2023;84:92–109. <a href="https://doi.org/10.3348/jksr.2022.0158">doi:10.3348/jksr.2022.0158</a> · 사진 CC BY-NC (패널별로 잘라 사용)</li><li>Partially cystic thyroid nodules. Korean J Radiol 2012;13:530–535. <a href="https://doi.org/10.3348/kjr.2012.13.5.530">doi:10.3348/kjr.2012.13.5.530</a> · 사진 CC BY-NC (패널별로 잘라 사용)</li><li>Echogenicity and histopathologic correlation. Korean J Radiol 2018;19:673–681. <a href="https://doi.org/10.3348/kjr.2018.19.4.673">doi:10.3348/kjr.2018.19.4.673</a> · 사진 CC BY-NC (패널별로 잘라 사용)</li><li>Isolated macrocalcification. Ultrasonography 2016;35:212–219. <a href="https://doi.org/10.14366/usg.15074">doi:10.14366/usg.15074</a> · 사진 CC BY-NC (패널별로 잘라 사용)</li><li>Cystic nodules after ethanol ablation. Ultrasonography 2021. <a href="https://doi.org/10.14366/usg.20039">doi:10.14366/usg.20039</a> · 사진 CC BY-NC (패널별로 잘라 사용)</li><li>Chung SR, et al. Extrathyroidal extension of thyroid cancer. Korean J Radiol 2020;21:1187–1195. <a href="https://doi.org/10.3348/kjr.2019.0983">doi:10.3348/kjr.2019.0983</a> · 피막 침범 사진(2021 K-TIRADS 논문 Fig. 5A·B)의 원출처</li><li>Wells SA Jr, et al. ATA 갑상선 수질암 지침. Thyroid 2015;25:567–610. <a href="https://doi.org/10.1089/thy.2014.0335">doi:10.1089/thy.2014.0335</a> · 수질암 증례</li><li>Vander Poorten V, et al. 갑상선 림프종·역형성암의 중심바늘생검. Front Endocrinol 2022;13:971249. <a href="https://doi.org/10.3389/fendo.2022.971249">doi:10.3389/fendo.2022.971249</a> · 증례 18</li><li>Nyhsen CM, et al. ESR 초음파 감염관리 권고. Insights Imaging 2017;8:523–535. <a href="https://doi.org/10.1007/s13244-017-0580-3">doi:10.1007/s13244-017-0580-3</a> · 탐촉자 소독</li><li>Zander D, et al. Ultrasound Image Optimization ("Knobology"): B-Mode. Ultrasound Int Open 2020. <a href="https://doi.org/10.1055/a-1223-1134">doi:10.1055/a-1223-1134</a> · 게인, 깊이, 초점, 주파수</li><li>관련 도구: <a href="https://huydad-bot.github.io/thyroid-nodule/">갑상선 결절 진료 알고리즘</a></li></ul></details>
 </section>
 </div>
-<button type="button" class="rd" id="mb" hidden></button>
 <style>
 #how{padding:0;width:min(820px,94vw)}#how .hd{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--sf);border-bottom:1px solid var(--ln);padding:10px 16px}#how h2{font-size:1.08rem;margin:0}#how .bd{padding:4px 16px 16px}
 #how h3{font-size:.98rem;color:var(--ac);margin:16px 0 4px}#how p,#how li{font-size:.9rem;margin:0 0 4px}#how ul,#how ol{margin:0;padding-left:1.25em}
@@ -192,12 +133,10 @@ dialog{border:0;border-radius:12px;background:var(--sf);color:var(--ink);padding
 @media(max-width:560px){#how dl{grid-template-columns:minmax(0,1fr)}#how dd{border:0;padding-top:0}#how dt{padding-bottom:0}}
 </style>
 <dialog id="how" aria-labelledby="howT"><div class="hd"><h2 id="howT">사용법</h2><button class="sb" id="howX" type="button">닫기</button></div><div class="bd">
-<h3>처음이라면</h3><ol><li>"학습"의 개념 1–15를 차례로 봅니다.</li><li>퀴즈를 "소견 하나씩", "사진 전체 판독" 순서로 풉니다.</li><li>"증례"에서 진료 순서대로 적용해 봅니다.</li><li>"내 기록"에서 약한 항목을 골라 다시 풉니다.</li></ol>
-<p style="margin-top:6px">위쪽의 <b>학습</b>은 공부하는 화면, <b>판정</b>은 사진이나 소견을 넣어 K-TIRADS 등급을 확인하는 화면입니다.</p>
-<h3>학습 화면의 버튼</h3><dl><dt>개념</dt><dd>초음파 기기 사용법과 검사 순서부터 결절 밖 소견, 결절 없는 갑상선, 갑상선암의 종류까지 14단계와 실습 체크리스트. 도식과 실제 사진을 비교하고, 사진을 누르면 크게 봅니다. "답 보기"는 먼저 생각한 뒤 누르십시오.</dd><dt>퀴즈</dt><dd><b>소견 하나씩</b>: 사진에서 한 가지 소견만 맞힙니다. <b>사진 전체 판독</b>: 소견, 등급, 조직검사까지 정합니다. <b>도식으로 등급 연습</b>: 새로 그려지는 도식으로 등급 규칙을 익힙니다.</dd><dt>하나만 바꾸면?</dt><dd>소견이나 크기 하나를 바꿨을 때 등급과 조직검사가 어떻게 달라지는지 예측합니다. "직접 바꿔 보기"에서는 자유롭게 바꿀 수 있습니다.</dd><dt>증례</dt><dd>병력부터 혈액검사, 초음파, 조직검사, 결과 뒤 처치까지 한 단계씩 풉니다. 병력과 검사값은 교육용 가상입니다.</dd><dt>임상 적용</dt><dd>판독지 읽기, 조직검사 결정, 세침흡인 결과가 나온 뒤의 대처를 문답으로 봅니다.</dd><dt>내 기록</dt><dd>항목별 정답률을 봅니다. 많이 틀린 항목이 "소견 하나씩"에 더 자주 나옵니다.</dd></dl><h3>판정 화면의 버튼</h3><dl><dt>사진 촬영</dt><dd>휴대폰은 카메라, PC는 웹캠으로 초음파 화면을 찍습니다. 정면에서 찍고, 이름과 번호는 빼십시오.</dd><dt>예시 사진</dt><dd>논문 사진을 등급과 소견별로 모아 봅니다. "판정에 적용"을 누르면 그 소견이 입력됩니다.</dd><dt>판정 기준</dt><dd>K-TIRADS 등급표와 사진 출처를 봅니다.</dd><dt>눈금 보정 · 가로 재기 · 앞뒤 재기</dt><dd>깊이 눈금에 선을 긋고 길이(mm)를 넣은 뒤 결절을 재면 크기가 입력됩니다. 깊이 눈금이 없는 사진에서는 실제 크기를 알 수 없습니다.</dd><dt>종단면 (세로)</dt><dd>같은 결절의 종단면 사진을 따로 넣고 눈금을 보정한 뒤 "세로 재기"로 잽니다. 횡단면에서 잰 값은 그대로 남습니다. 새 환자를 볼 때는 "새로입력"을 누르십시오.</dd><dt>재지 않은 방향은 이보다 짧음</dt><dd>한두 방향만 쟀을 때, 그 값이 가장 긴 길이임을 확인했으면 표시합니다. 표시가 없으면 조직검사 판단을 보류합니다. 크기를 바꾸면 표시가 풀립니다.</dd><dt>잰 단면</dt><dd>횡단면을 골라야 가로와 앞뒤 값으로 방향을 자동 판정합니다.</dd><dt>TSH·이전 세침흡인 결과</dt><dd>TSH가 낮으면 스캔을 먼저 안내하고, 이전 결과가 있으면 결과별 대처를 안내합니다.</dd><dt>+ 결절 추가</dt><dd>결절이 여러 개이면 결절마다 따로 입력합니다. 위쪽 단추나 비교표의 줄을 눌러 결절을 오갑니다. 사진, 크기, 소견, 이전 세침흡인 결과는 결절마다 따로 남고, 환자 정보(림프절, 침범, 전이, 소아, TSH)는 한 번만 넣으면 모든 결절에 적용됩니다. 비슷한 모양의 작은 2·3등급 결절은 대표 하나만 넣어도 됩니다.</dd><dt>용어 설명</dt><dd>각 소견의 정의와 "의심" 표시의 뜻을 펼칩니다.</dd><dt>판정문 복사 · 새로입력</dt><dd>결과를 글로 복사하거나, 사진과 입력을 모두 지웁니다. 결절이 여러 개이면 판정문 하나로 묶어 복사합니다.</dd></dl>
-<h3>면책 조항</h3><ul><li>교육과 진료 보조를 위한 참고 자료이며, 의학적 진단이나 치료 결정을 대신하지 않습니다. 최종 판단은 담당 의사가 내려야 합니다.</li><li>학회 공식 승인 프로그램이 아니며, 지침은 바뀔 수 있으므로 최신 권고안을 확인하십시오.</li><li>환자를 알아볼 수 있는 정보가 보이는 사진은 넣지 마십시오.</li><li>이 프로그램을 사용해 생긴 결과에 대해 제작자는 법적 책임을 지지 않습니다.</li></ul>
+<h3>처음이라면</h3><ol><li>"개념" 1–15를 차례로 봅니다.</li><li>퀴즈를 "소견 하나씩", "사진 전체 판독" 순서로 풉니다.</li><li>"증례"에서 진료 순서대로 적용해 봅니다.</li><li>"내 기록"에서 약한 항목을 골라 다시 풉니다.</li></ol>
+<h3>버튼 설명</h3><dl><dt>개념</dt><dd>초음파 기기 사용법과 검사 순서부터 결절 밖 소견, 결절 없는 갑상선, 갑상선암의 종류까지 14단계와 실습 체크리스트. 도식과 실제 사진을 비교하고, 사진을 누르면 크게 봅니다. "답 보기"는 먼저 생각한 뒤 누르십시오.</dd><dt>퀴즈</dt><dd><b>소견 하나씩</b>: 사진에서 한 가지 소견만 맞힙니다. <b>사진 전체 판독</b>: 소견, 등급, 조직검사까지 정합니다. <b>도식으로 등급 연습</b>: 새로 그려지는 도식으로 등급 규칙을 익힙니다. <b>소견 바꿔 비교</b>: 소견이나 크기 하나를 바꿨을 때 등급과 조직검사가 어떻게 달라지는지 예측합니다.</dd><dt>증례</dt><dd>병력부터 혈액검사, 초음파, 조직검사, 결과 뒤 처치까지 한 단계씩 풉니다. 병력과 검사값은 교육용 가상입니다.</dd><dt>등급 계산</dt><dd>소견과 크기를 고르면 도식, 등급, 근거, 조직검사 여부와 추적 간격이 바로 바뀝니다. 소견 이름 옆의 "예시"를 누르면 해당 사진을 모아 봅니다.</dd><dt>예시 사진</dt><dd>논문 사진을 등급과 소견별로 모아 봅니다.</dd><dt>임상 적용</dt><dd>판독지 읽기, 조직검사 결정, 세침흡인 결과가 나온 뒤의 대처를 문답으로 봅니다.</dd><dt>내 기록</dt><dd>항목별 정답률을 봅니다. 많이 틀린 항목이 "소견 하나씩"에 더 자주 나옵니다.</dd><dt>판정 기준 · 출처</dt><dd>화면 맨 아래의 두 박스입니다. K-TIRADS 등급표와, 논문·사진의 출처를 봅니다.</dd></dl>
+<h3>면책 조항</h3><ul><li>교육과 진료 보조를 위한 참고 자료이며, 의학적 진단이나 치료 결정을 대신하지 않습니다. 최종 판단은 담당 의사가 내려야 합니다.</li><li>학회 공식 승인 프로그램이 아니며, 지침은 바뀔 수 있으므로 최신 권고안을 확인하십시오.</li><li>이 프로그램을 사용해 생긴 결과에 대해 제작자는 법적 책임을 지지 않습니다.</li></ul>
 <h3>관련 문의</h3><p><a href="mailto:jugkim@knu.ac.kr">jugkim@knu.ac.kr</a></p></div></dialog>
-<dialog id="camD" aria-label="사진 촬영"><video id="camV" autoplay playsinline muted></video><div class="tools" style="justify-content:center"><button class="sb on" id="shot" type="button">촬영</button><button class="sb" id="camX" type="button">취소</button></div></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="usB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62686d"/><stop offset=".6" stop-color="#4b5055"/><stop offset="1" stop-color="#1d2023"/></linearGradient><pattern id="usT" width="22" height="9" patternUnits="userSpaceOnUse"><path d="M2 2h8M13 6.5h6" stroke="#8d9499" stroke-width="1.3"/></pattern><pattern id="usL" width="90" height="9" patternUnits="userSpaceOnUse"><path d="M0 2h70M30 6.5h60" stroke="#858c91" stroke-width="1.2"/></pattern><filter id="usN" x="0" y="0" width="1" height="1"><feGaussianBlur in="SourceGraphic" stdDeviation=".7" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".16 .3" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.62" result="a"/><feFlood flood-color="#fff"/><feComposite in2="a" operator="in" result="n"/><feComposite in="s" in2="n" operator="arithmetic" k1=".85" k2=".62" k3="0" k4="0" result="m"/><feComposite in="m" in2="s" operator="in"/></filter></defs></svg>
 <dialog id="usD" aria-labelledby="usH"><div class="hd"><h2 id="usH"></h2><button class="sb" id="usX" type="button">닫기</button></div><div id="usG"></div><p id="usP" style="margin:8px 0"></p><div class="tools"><button class="sb" id="usO" type="button">이름 숨기기</button></div><p class="hint" style="margin:6px 0 0">사진을 누르면 더 크게 보입니다. 그림은 위치 관계를 보여 주는 약도입니다. 실제 사진은 환자와 탐촉자 위치에 따라 모양이 다릅니다. 사진 위의 우리말 이름은 제작자가 붙였습니다.</p></dialog>
 <dialog id="dlg" aria-label="사진 크게 보기"><img id="dI" alt=""><p id="dT" style="font-size:.92rem"></p><button class="sb" id="dX" type="button">닫기</button></dialog>
@@ -519,28 +458,12 @@ echo:['에코',[['marked','현저한 저에코'],['mild','경도 저에코'],['i
 margin:['변연',[['smooth','매끈'],['ill','불분명'],['irr','불규칙','s']],'불규칙: 경계는 뚜렷하나 침상 또는 미세분엽','변연'],
 orient:['방향',[['par','평행'],['non','비평행','s']],'횡단면에서 앞뒤 > 가로이면 비평행. 횡단면을 고르고 두 값을 넣으면 자동 선택','방향'],
 foci:['고에코 초점',[['no','없음'],['pef','점상 고에코','s'],['macro','거대석회화'],['rim','테두리석회화'],['comet','낭성부 내 혜성꼬리']],'여러 개 선택 가능. 점상 고에코: 고형부 안의 1 mm 이하. 혜성꼬리: 낭성부 안에 떠 있는 것만 해당','석회화']};
-const RISK=[['ln','경부 림프절 전이 의심'],['ete','주변 구조물 침범이 뚜렷함','기관, 후두, 인두, 되돌이후두신경, 갑상선 주위 혈관'],['dm','원격전이 확인'],['mtc','수질암 의심']];
-const LOC=[['adh','기관 또는 후내측 피막에 붙음','되돌이후두신경 주행 부위의 후내측 피막'],['child','소아']];
-const FN={1:'비진단적 (Bethesda I)',2:'양성 (Bethesda II)',3:'비정형 AUS (Bethesda III)',4:'여포종양 의심 (Bethesda IV)',5:'악성 의심 (Bethesda V)',6:'악성 (Bethesda VI)'};
-const blank=()=>({side:null,lev:null,pat:'nod',comp:null,echo:null,margin:null,orient:null,foci:[],T:null,AP:null,L:null,view:null,lnmm:null,tsh:'',fna:'',c:{}});
-let S=blank(), note='', cur='';
-/* 결절 여러 개: N에 결절마다 {S,note,cur,SL,slot}. 지금 보는 결절은 전역 S 등에 풀어 놓고 ni가 번호를 가리킴 */
-let N=[{S}],ni=0,EC=null;const PT=['ln','ete','dm','mtc','child'];
-const POS={side:['위치',[['r','우엽'],['i','협부'],['l','좌엽']]],lev:['높이',[['u','상부'],['m','중부'],['d','하부']]]};
-const loc=q=>q.side||q.lev?[q.side&&POS.side[1].find(x=>x[0]===q.side)[1],q.lev&&POS.lev[1].find(x=>x[0]===q.lev)[1]].filter(Boolean).join(' '):'';
-/* 환자 정보(림프절, 침범, 전이, 수질암, 소아, TSH)는 모든 결절이 같은 값을 씀 */
-const share=(a,b)=>{for(const k of PT)if(a.c[k])b.c[k]=true;else delete b.c[k];b.lnmm=a.lnmm;b.tsh=a.tsh};
 
 /* 버튼의 한글 아래 작은 영어 / 항목 이름의 영어 */
 const EB={'일반 결절':'Discrete nodule','결절 없음':'No nodule','완전 석회화 결절':'Entirely calcified','결절 없이 퍼진 점상 고에코':'Diffuse punctate foci','미만성 침윤 병변':'Diffusely infiltrative','고형':'Solid','고형 우세':'Predom. solid','낭성 우세':'Predom. cystic','순수 낭종':'Pure cyst','스폰지형':'Spongiform','현저한 저에코':'Marked hypoechoic','경도 저에코':'Mild hypoechoic','등에코':'Isoechoic','고에코':'Hyperechoic','매끈':'Smooth','불분명':'Ill-defined','불규칙':'Irregular','불규칙 변연':'Irregular margin','평행':'Parallel','비평행':'Nonparallel','없음':'None','해당 없음':'None','점상 고에코':'Punctate foci','거대석회화':'Macrocalcification','테두리석회화':'Rim calcification','낭성부 내 혜성꼬리':'Intracystic comet-tail','권고':'Biopsy','개별 판단':'Individualize','하지 않음':'No biopsy'},EH={'유형':'Pattern','구성':'Composition','에코':'Echogenicity','고형부 에코':'Echogenicity','변연':'Margin','방향':'Orientation','고에코 초점':'Echogenic foci','특징 소견':'US features','조직검사':'Biopsy'};
 const eb=t=>EB[t]?`<small class="eb" lang="en">${EB[t]}</small>`:'',eh=t=>EH[t]?` <span class="en" lang="en">${EH[t]}</span>`:'';
-$('rows').innerHTML=`<div class="fr" data-r="loc"><b>위치<small class="eb" lang="en">Location</small></b><div class="op" role="group" aria-label="위치">${POS.side[1].map(([v,l])=>`<button type="button" data-k="side" data-v="${v}">${l}</button>`).join('')}<span style="width:8px"></span>${POS.lev[1].map(([v,l])=>`<button type="button" data-k="lev" data-v="${v}">${l}</button>`).join('')}</div></div>`+Object.entries(F).map(([k,[n,o,h,g]])=>`<div class="fr" data-r="${k}"><b>${n}${EH[n]?`<small class="eb" lang="en">${EH[n]}</small>`:''}${g?`<button type="button" data-g="${g}">예시</button>`:''}</b><div class="op" role="group" aria-label="${n}">${o.map(([v,l,s])=>`<button type="button" data-k="${k}" data-v="${v}" class="${s?'sus':''}"${s?' title="의심 소견: 있으면 등급이 한 단계 올라갑니다 (2등급 유형은 제외)"':''}>${l}${s?'<i>의심</i>':''}${eb(l)}</button>`).join('')}</div><p class="hint">${h}</p></div>`).join('')+
-`<div class="fr" data-r="size"><b>크기 (mm)<small class="eb" lang="en">Size</small></b><div class="sz">${[['T','가로'],['AP','앞뒤'],['L','세로']].map(([k,l])=>`<label>${l} <input type="number" id="i${k}" min="0" max="150" step="0.1" inputmode="decimal"></label>`).join('')}</div><label class="ck" id="mxL" style="grid-column:2" hidden><input type="checkbox" data-c="mx"><span>재지 않은 방향은 이보다 짧음 (입력한 값이 가장 긴 길이)</span></label><p class="hint">가로와 앞뒤는 횡단면에서, 세로는 종단면에서 잽니다. 가장 긴 값으로 판단하므로, 한두 방향만 쟀으면 그 값이 최대인지 확인하고 표시하십시오. 크기를 바꾸면 표시가 풀립니다.</p><p class="oriM" id="szM" hidden></p></div>
-<div class="fr" data-r="view"><b>잰 단면<small class="eb" lang="en">Scan plane</small></b><div class="op" role="group" aria-label="가로와 앞뒤를 잰 단면">${[['ax','횡단면','Transverse'],['sag','종단면','Longitudinal'],['unk','확인 불가','Unknown']].map(([v,l,e])=>`<button type="button" data-k="view" data-v="${v}">${l}<small class="eb" lang="en">${e}</small></button>`).join('')}</div><p class="oriM" id="oriM" aria-live="polite"></p></div>
-<div class="fr"><b>이 결절<small class="eb" lang="en">This nodule</small></b><div>${LOC.filter(x=>x[0]==='adh').map(([k,l,h])=>`<label class="ck" title="${h||''}"><input type="checkbox" id="c_${k}" data-c="${k}"><span>${l}${h?`<span class="hint" style="display:var(--h,none)"> (${h})</span>`:''}</span></label>`).join('')}<label class="ck" style="align-items:center;flex-wrap:wrap">이전 세침흡인 결과 <select class="sb" id="fna"><option value="">없음 또는 모름</option>${Object.entries(FN).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label></div></div>
-<div class="fr"><b>환자 정보<small class="eb" lang="en">Patient</small></b><div><p class="hint" id="ptH" style="margin:3px 0 0"></p><div id="ckg">${[...RISK,...LOC.filter(x=>x[0]!=='adh')].map(([k,l,h])=>`<label class="ck" title="${h||''}"><input type="checkbox" id="c_${k}" data-c="${k}"><span>${l}${h?`<span class="hint" style="display:var(--h,none)"> (${h})</span>`:''}</span></label>`).join('')}</div><label class="ck" style="align-items:center">TSH <select class="sb" id="tsh"><option value="">모름</option><option value="n">정상 또는 높음</option><option value="l">낮음</option></select></label></div><div class="cx" id="lnB" hidden><label>림프절 짧은지름 <input type="number" id="lnmm" min="0" max="60" step="0.1" inputmode="decimal"> mm</label><p>낭성 변화, 석회화, 피질 고에코, 비정상 혈류 중 하나라도 있을 때만 "전이 의심"으로 표시합니다. 고에코 문이 안 보이기만 하면 "불확정"입니다.</p></div></div>`;
 
-/* ===== 판정 ===== */
+/* ===== 등급과 조직검사 규칙 ===== */
 const HY=['marked','mild'];
 function cat(v){
   if(v.pat==='none')return 1; if(v.pat!=='nod')return 4;
@@ -552,241 +475,38 @@ function cat(v){
   return v.comp==='solid'&&hypo?(sus?5:4):(sus?4:3);
 }
 const NM={pat:'유형',comp:'구성',echo:'에코',margin:'변연',orient:'방향',foci:'고에코 초점'};
-function range(s){ // 미입력 항목의 모든 가능성을 대입해 가능한 등급을 구함
-  if(s.pat!=='nod')return{ks:[cat(s)],need:[]};
-  const all={comp:['solid','ps','pc','cyst','sp'],echo:['mild','iso'],margin:['smooth','irr'],orient:['par','non'],foci:[['no'],['pef'],['comet']]};
-  const un=Object.keys(all).filter(k=>k==='foci'?!s.foci.length:!s[k]);
-  let L=[s]; for(const k of un)L=L.flatMap(x=>all[k].map(v=>({...x,[k]:v})));
-  const ks=[...new Set(L.map(cat))].sort();
-  return{ks,need:ks.length>1?un:[],un};
-}
 const RISKP={5:'> 60%',4:'10–40%',3:'3–10%',2:'< 3%'},KN={5:'높은 의심',4:'중간 의심',3:'낮은 의심',2:'양성',1:'결절 없음'};
 const FU={5:'6개월 간격으로 1–2년, 이후 크기 변화가 없으면 1년 간격',4:'1, 3, 5년째. 5년간 변화가 없으면 이후 3–5년 간격',3:'1, 3, 5년째. 5년간 변화가 없으면 이후 5년 간격',2:'결절 크기에 따라 2–5년째 첫 추적'},
 FK={5:'첫 1–2년은 6–12개월 간격, 이후 커지지 않으면 1년 간격',4:'1–2년 이상 간격',3:'1–2년 이상 간격. 1 cm 이하는 2–5년 이후도 가능',2:'암 위험 때문에 추적할 필요는 없음. 크기와 임상 소견에 따라 2–5년 이후 고려'};
-const RT={ln:'갑상선에 결절이 없거나 작은 2·3등급뿐이면 림프절부터 평가하고, 그 결과에 따라 결절 검사를 정할 수 있습니다.',ete:'주변 구조물 침범이 뚜렷함: 크기와 관계없이 가장 의심되는 결절을 조직검사합니다.',dm:'원격전이 확인: 크기와 관계없이 가장 의심되는 결절을 조직검사합니다.',mtc:'수질암 의심: 크기와 관계없이 가장 의심되는 결절을 조직검사합니다.'};
-const LNW=' 측경부는 세척액 티로글로불린도 함께 재고, 중심경부는 필요할 때 잽니다.',lnT=()=>{const m=S.lnmm;return!m?['짧은지름을 재십시오. 3–5 mm를 넘으면 세침흡인을 권합니다.'+LNW,'짧은지름 측정 필요']:m>5?[`짧은지름 ${m} mm: 세침흡인을 권합니다.`+LNW,`짧은지름 ${m} mm, 세침흡인 권고`]:m>3?[`짧은지름 ${m} mm: 권고 기준(3–5 mm 초과)의 경계입니다. 위치와 안전하게 찌를 수 있는지, 결과가 수술 범위를 바꾸는지 보고 세침흡인을 정하십시오.`+LNW,`짧은지름 ${m} mm, 세침흡인 개별 결정`]:[`짧은지름 ${m} mm: 세침흡인 크기 기준(3–5 mm 초과)에 미치지 않습니다. 위치와 크기를 기록하고 추적하거나 전문의와 상의하십시오.`,`짧은지름 ${m} mm, 세침흡인 크기 기준 미달`]};
-const risks=()=>RISK.filter(([k])=>(EC||S.c)[k]),riskH=k=>{const L=RISK.filter(([q])=>S.c[q]).filter(([q])=>q==='ln'||k===1||S.fna<5);return L.length?`<div class="warn" id="rk"><b>고위험 소견</b> (등급과 관계없이 먼저 확인)<ul>${L.map(([q])=>`<li>${esc((q==='ln'?'경부 림프절 전이 의심. '+lnT()[0]+' ':'')+RT[q])}</li>`).join('')}${k===1&&L.some(([q])=>q!=='ln')?'<li>결절이 보이지 않으면 원발 병변이 있는지 다시 확인하십시오.</li>':''}</ul></div>`:''};
 const INF=['inf','pefd'];
-function biopsy(k,mm,c,x){ // x: 판정 화면에서만 넘김 {pat, ok: 최대 직경 확인됨}
+function biopsy(k,mm,pat){ // 다른 위험인자가 없는 성인 기준. pat: 일반 결절이 아닌 유형
   if(k===1)return['해당 없음','n'];
-  if(x&&c.ln&&k<4&&!(k===3&&mm>20)&&!['ete','dm','mtc'].some(r=>c[r]))return['의심 림프절 평가가 먼저. 이 결절의 검사는 그 결과를 보고 정할 수 있음','y'];
-  if(RISK.some(([r])=>c[r]))return['가장 의심되는 결절은 크기와 관계없이 조직검사 (불량한 예후 인자 있음)','y'];
   if(k===2)return['통상적으로 적응증 아님. 지속적으로 뚜렷하게 자라거나 절제술·수술 전이면 시행할 수 있음','n'];
-  if(x&&INF.includes(x.pat))return['크기만으로 판단하지 말고 임상 소견과 경부 림프절을 함께 보고 병리검사를 검토하십시오. (권고안에 별도의 크기 기준이 없어 제작자가 해석한 안내입니다)','m'];
-  if(!mm)return['크기를 입력하면 판단합니다. 기준: '+{5:'> 1.0 cm',4:'> 1.0–1.5 cm',3:'> 2.0 cm'}[k],'q'];
-  if(x&&!x.ok&&mm<={5:10,4:15,3:20}[k]&&!(k===5&&mm>5&&c.adh))return[`보류. 입력한 값이 최대 직경인지 확인되지 않았습니다. 나머지 방향을 재거나, 다른 방향이 더 짧으면 크기 아래 칸에 표시하십시오. 기준: ${{5:'> 1.0 cm',4:'> 1.0–1.5 cm',3:'> 2.0 cm'}[k]}`,'q'];
+  if(INF.includes(pat))return['크기만으로 판단하지 말고 임상 소견과 경부 림프절을 함께 보고 병리검사를 검토하십시오. (권고안에 별도의 크기 기준이 없어 제작자가 해석한 안내입니다)','m'];
   if(k===5){ if(mm>10)return['권고 (> 1.0 cm)','y'];
-    if(mm>5){ if(c.adh)return['권고 (0.5 cm 초과 1.0 cm 이하이면서 고위험 위치)','y']; if(c.child)return['임상 상황을 보고 시행을 고려해야 함 (소아, 0.5 cm 초과 1.0 cm 이하)','m']; return['치료 방침 결정을 위해 고려할 수 있음 (성인, 0.5 cm 초과 1.0 cm 이하)','m'];}
+    if(mm>5){ return['치료 방침 결정을 위해 고려할 수 있음 (성인, 0.5 cm 초과 1.0 cm 이하)','m'];}
     return['크기 기준 미달 (≤ 0.5 cm)','n'];}
   if(k===4){ if(mm>15)return['권고 (> 1.5 cm)','y']; if(mm>10)return['개별 결정 구간 (1.0 cm 초과 1.5 cm 이하). 초음파 소견, 위치, 임상 위험인자(PET 섭취, 가족성 암, 발성장애 등), 나이·동반질환·선호를 고려','m']; return['크기 기준 미달 (≤ 1.0 cm)','n'];}
   return mm>20?['권고 (> 2.0 cm)','y']:['크기 기준 미달 (≤ 2.0 cm)','n'];
 }
-/* 이전 세침흡인 결과가 있으면 처음 검사용 크기 기준 대신 결과별 대처를 안내 */
-function prior(k,mm){const hi=k===5,lo=k<4,rx=risks().length;return{
-  1:'비진단적은 양성이 아닙니다. '+(k===2?'초음파 소견과 함께 재검이 필요한지 정하십시오.':`초음파 유도로 재검합니다. ${hi?'5등급은 6개월':'3–4등급은 12개월'} 안에 합니다(2021 영상의학회).`),
-  2:hi?`초음파와 결과가 맞지 않습니다. 6–12개월 안에 초음파를 하고 크기가 줄지 않았으면 조직검사를 반복합니다(2024 갑상선학회).${mm&&mm<=10?' 1 cm 이하는 재검 없이 추적을 고려할 수 있습니다.':''}`:k===2?'초음파와 결과가 모두 양성입니다. 통상 재검이 필요하지 않습니다.':'12–24개월(2024 갑상선학회) 또는 24개월(2021 영상의학회) 시점에 초음파를 합니다. 커졌거나 새 의심 소견이 있으면 재검을 고려합니다.',
-  3:`재검, 분자표지자검사, 초음파 추적 가운데 위험인자와 초음파 소견, 환자의 뜻에 맞게 고릅니다(2024 갑상선학회).${k>2?` 재검한다면 ${hi?'6개월':'12개월'} 안에 합니다(2021 영상의학회).`:''}`,
-  4:'수술을 우선 고려합니다(2024 갑상선학회). 초음파만으로 여포선종과 여포암을 구별하기 어렵습니다.',
-  5:'악성에 준해 수술을 고려합니다(2024 갑상선학회).'+(lo?' 초음파가 2–3등급이면 수술 전에 재검할 수 있습니다(2021 영상의학회).':''),
-  6:rx?'수술 전 평가로 범위를 정합니다.':'일반적으로 수술을 권고합니다.'+(mm&&mm<=10?' 성인의 1 cm 이하 저위험 유두암이면 적극적 감시도 고려할 수 있습니다(2025 갑상선학회).':'')}[S.fna]}
-function plan(k,mm,ok){const b=biopsy(k,mm,EC||S.c,{pat:S.pat,ok}),f=S.fna,r=risks().length;
-  if(k===1)return b;
-  if(f)return[(r&&f<5?b[0]+'. ':'')+`이전 결과 ${FN[f]}: `+prior(k,mm),'p'];
-  if(S.tsh==='l'&&!r&&!INF.includes(S.pat))return[`TSH가 낮으므로 갑상선 스캔이 먼저입니다(임신 중에는 스캔 금지). 열결절이면 대개 바로 세침흡인하지 않습니다. 열결절이 아니면: ${b[0]}`,'t'];
-  return b}
 const lab=(k,v)=>F[k][1].find(o=>o[0]===v)?.[1];
-let report='';
-/* 전역 S에 든 결절 하나를 계산. 화면은 건드리지 않음 */
-function one1(){
-  const o={big:'',cls:'',out:'',ks:[],st:'e'};
-  const {ks,need}=range(S), touched=S.pat!=='nod'||S.comp||S.echo||S.margin||S.orient||S.foci.length, one=ks.length===1, k=ks[0];
-  const sizes=S.pat==='none'?[]:[S.T,S.AP,S.L].filter(x=>x>0), bad=sizes.some(x=>x>150), mm=sizes.length?Math.max(...sizes):0;
-  Object.assign(o,{cls:touched&&one?'k'+k:'',mm,bad});
-  if(!touched){o.big='<strong>소견을 입력하십시오</strong><span>사진을 보고 소견을 직접 고르십시오.</span>';o.out=riskH();return o}
-  let h=note?`<div class="warn">${esc(note)}</div>`:'';
-  h=riskH(one?k:0)+h;
-  o.ks=ks;if(!one){o.st='u';o.need=need.map(x=>NM[x]).join(', ');o.big=`<strong>K-TIRADS ${ks.join(' 또는 ')}</strong><span>아직 확정할 수 없음. 더 필요한 항목: ${need.map(x=>NM[x]).join(', ')}</span>`;o.out=h;return o}
-  o.big=`<strong>K-TIRADS ${k}</strong><span>${KN[k]}${RISKP[k]?` · 암 위험도 ${RISKP[k].replace('<','&lt;').replace('>','&gt;')}`:''}</span>`;
-  const sus=[S.foci.includes('pef')&&'점상 고에코',S.orient==='non'&&'비평행 방향',S.margin==='irr'&&'불규칙 변연'].filter(Boolean);
-  let why,W=[]; const n=S.pat==='nod';
-  if(!n)why=k===1?'결절 없음':lab('pat',S.pat)+'은(는) 4등급으로 분류';
-  else if(S.comp==='cyst')why='순수 낭종';
-  else if(k===2)why=S.comp==='sp'&&!HY.includes(S.echo)?'등·고에코 스폰지형':'부분 낭성 결절의 낭성부 내 혜성꼬리 허상';
-  else why=[lab('comp',S.comp),lab('echo',S.echo)].filter(Boolean).join(' ')+(sus.length?` + 의심 소견 ${sus.length}개 (${sus.join(', ')})`:' + 의심 소견 없음');
-  if(n){
-    if(k===2&&sus.length)W.push('의심 소견('+sus.join(', ')+')이 함께 있어도 2021 기준에서는 2등급입니다. 2등급 유형이 확실한지 다시 확인하십시오.');
-    if(S.comp==='sp'&&HY.includes(S.echo))W.push('저에코 스폰지형은 2등급이 아니며, 부분 낭성 결절로 판정했습니다.');
-    if(S.comp==='solid'&&S.foci.includes('comet'))W.push('고형 결절의 혜성꼬리 허상은 양성 소견이 아니므로 반영하지 않았습니다. 점상 고에코인지 확인하십시오.');
-    if(S.om&&S.orient&&S.om!==S.orient)W.push(`잰 값으로는 ${lab('orient',S.om)}인데 ${lab('orient',S.orient)}을 골랐습니다. 확인하십시오.`);
-    if(S.foci.includes('macro')||S.foci.includes('rim'))W.push('거대·테두리석회화만으로는 등급이 바뀌지 않습니다.');
-  }
-  const inf=INF.includes(S.pat),ok=sizes.length===3||!!S.c.mx,[bt,bc]=bad?['크기 값을 확인하십시오. 150 mm를 넘는 값은 판정에 쓰지 않습니다.','q']:plan(k,mm,ok),fu=!risks().length&&!inf&&(bc==='n'||bc==='m'),na=n&&S.comp!=='cyst'?range(S).un:[], sz=sizes.length?`${[S.T&&'가로 '+S.T,S.AP&&'앞뒤 '+S.AP,S.L&&'세로 '+S.L].filter(Boolean).join(' × ')} mm`:'';
-  if(n&&mm&&mm<2)W.push(`가장 긴 값이 ${mm} mm입니다. cm로 넣지 않았는지 확인하십시오.`);
-  h+=`<h3>근거</h3><p>${esc(why)}</p>${W.length?`<ul>${W.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
-  if(k>1){h+=`<h3>${S.fna?'이전 결과에 따른 대처':'조직검사'}</h3><p id="bx">${esc(bt)}</p>${mm&&!bad&&!inf&&!risks().length&&!S.fna?`<p class="hint">${ok?'최대 직경':'지금까지 입력한 가장 긴 값'} ${mm} mm 기준</p>`:''}`;
-    if(fu)h+=`<h3>조직검사를 하지 않을 때 초음파 추적</h3><p><b>2021 영상의학회</b> ${FU[k]}</p><p><b>2024 갑상선학회</b> ${FK[k]}</p>`;
-    else if(bc==='q')h+='<p class="hint">추적 간격은 조직검사 여부가 정해진 뒤 표시합니다.</p>';
-    else if(inf&&!risks().length&&!S.fna)h+='<p>일반 결절의 추적 간격을 적용하지 말고 병리검사 여부를 먼저 정하십시오.</p>'}
-  if(na.length)h+=`<p class="hint">평가하지 않은 항목: ${na.map(x=>NM[x]).join(', ')}. 등급은 바뀌지 않지만 판독문에는 필요합니다.</p>`;
-  o.out=h;
-  const parts=n?[S.comp&&'구성 '+lab('comp',S.comp),S.echo&&S.comp!=='cyst'&&'에코 '+lab('echo',S.echo),S.margin&&S.comp!=='cyst'&&'변연 '+lab('margin',S.margin),S.orient&&S.comp!=='cyst'&&'방향 '+lab('orient',S.orient),S.foci.length&&S.comp!=='cyst'&&'고에코 초점 '+S.foci.map(x=>lab('foci',x)).join('·')].filter(Boolean).join(', '):lab('pat',S.pat);
-  const ptI=[...[...RISK,...LOC].filter(([q])=>PT.includes(q)&&S.c[q]).map(([,l])=>l),S.tsh&&'TSH '+(S.tsh==='l'?'낮음':'정상 또는 높음')].filter(Boolean),nI=[S.c.adh&&k>1&&LOC[0][1],S.fna&&k>1&&'이전 세침흡인 '+FN[S.fna]].filter(Boolean),ci=[...ptI,...nI],szT=sz&&`크기: ${sz}${ok?'':' (최대 직경 미확인)'}${cur==='ex'&&['T','AP','L'].some(k=>S.ms?.[k]&&S.ms[k]===S[k])?' (연습용 값, 실제 크기 아님)':''}`,naT=na.length&&`평가하지 않은 항목: ${na.map(x=>NM[x]).join(', ')}`,bxT2=k>1&&(S.fna?`대처: ${bt}`:`조직검사: ${bt}`),fuT=k>1&&fu&&`추적(조직검사 미시행 시): ${FU[k]} (2021 영상의학회) / ${FK[k]} (2024 갑상선학회)`,gr=`K-TIRADS ${k} (${KN[k]}${RISKP[k]?', 암 위험도 '+RISKP[k]:''})`;
-  o.report=[cur==='ex'&&'[교육용 예시 — 실제 환자 판독 아님]',`[갑상선 초음파] 2021 ${gr}`,k>1&&loc(S)&&`위치: ${loc(S)}`,`소견: ${parts}`,naT,szT,ci.length&&`임상 정보: ${ci.join(', ')}`,S.c.ln&&`림프절: 전이 의심, ${lnT()[1]}`,bxT2,fuT].filter(Boolean).join('\n');
-  o.part=[gr,`소견: ${parts}`,naT,szT,nI.length&&`이 결절: ${nI.join(', ')}`,bxT2,fuT].filter(Boolean);
-  const lnf=bt.startsWith('의심 림프절');
-  return Object.assign(o,{st:'k',k,sus:sus.length,ok,bt,bc,lnf,fna:+S.fna||0,inf,ptI,short:k===1?'–':S.fna?(S.fna==1?'재검':S.fna==2?(k===5?'재검 검토':'추적'):S.fna==3?'재검·추적 결정':'수술 상의'):lnf?'림프절 먼저':{y:'권고',m:inf?'병리검사 검토':k===5?'고려 가능':'개별 결정',n:k===2?'대상 아님':'크기 미달',q:'크기 확인',t:'스캔 먼저'}[bc]})
-}
-const nn=i=>`결절 ${i+1}`,nl=i=>loc(N[i].S)?`${nn(i)}(${loc(N[i].S)})`:nn(i);
-/* i번째 결절로 잠시 바꿔 계산 */
-function at(i,ec){const k=[S,cur,note];if(i!==ni){S=N[i].S;cur=N[i].cur||'';note=''}EC=ec||null;try{return one1()}finally{EC=null;[S,cur,note]=k}}
-/* 가장 의심되는 결절: 등급, 의심 소견 수, 크기 순. 이미 양성·악성 결과가 있는 결절은 뒤로 */
-function worst(Q){const D=Q.map((q,i)=>({...q,i})).filter(q=>q.st==='k'&&q.k>1),A=D.filter(q=>q.fna<2);return(A.length?A:D).sort((a,b)=>b.k-a.k||b.sus-a.sus||b.mm-a.mm)[0]?.i??-1}
-function calc(){
-  N[ni].S=S;N[ni].cur=cur;N[ni].note=note;N.forEach((n,i)=>i!==ni&&share(S,n.S));
-  const multi=N.length>1;let Q=N.map((_,i)=>at(i));const rk=multi&&RISK.some(([q])=>S.c[q]),top=rk?worst(Q):-1;
-  /* 침범·전이 등은 가장 의심되는 결절에만 크기와 무관하게 적용하고, 나머지는 원래 크기 기준으로 판단 */
-  if(rk)Q=Q.map((q,i)=>i===top||q.st!=='k'?q:at(i,{...N[i].S.c,ete:false,dm:false,mtc:false,ln:q.k<4&&!(q.k===3&&q.mm>20)&&S.c.ln}));
-  const o=Q[ni],big=$('big');big.className=o.cls;big.innerHTML=o.big;$('out').innerHTML=(rk&&top>=0?`<p class="hint">가장 의심되는 결절: <b>${nl(top)}</b>${top===ni?' (이 결절)':'. 이 결절은 보통의 크기 기준으로 판단했습니다.'}</p>`:'')+o.out;sim(o.ks);
-  $('resH').textContent=multi?`${nl(ni)} 판정`:'K-TIRADS 판정';
-  report=multi?all(Q,top):o.report||'';const K=Q.filter(q=>q.st==='k'),bad=Q.some(q=>q.bad);
-  $('cp').disabled=!K.length||bad||!multi&&o.st!=='k';$('cp').textContent=multi?`전체 판정문 복사 (결절 ${Q.filter(q=>q.st!=='e').length}개)`:'판정문 복사';
-  bar(Q);$('all').hidden=!multi;
-}
-/* 결절 비교표와 하나로 묶은 판정문 */
-function all(Q,top){
-  const D=Q.map((q,i)=>({...q,i})),K=D.filter(q=>q.st==='k'&&q.k>1),w={y:0,m:1};
-  const C=K.filter(q=>!q.fna&&!q.lnf&&q.bc in w).sort((a,b)=>(b.i===top)-(a.i===top)||b.k-a.k||w[a.bc]-w[b.bc]||b.sus-a.sus||b.mm-a.mm),f=C[0],M=[];
-  const d=q=>`${nl(q.i)}, ${q.k}등급${q.mm?` ${q.mm} mm`:''}`,js=L=>L.map(q=>nn(q.i)).join(', ');
-  const sg=K.filter(q=>q.fna>3);if(sg.length)M.push(`${js(sg)}: 이전 세침흡인 결과에 따라 수술 상의가 먼저입니다. 다른 결절의 검사는 수술 범위를 정하는 데 필요한지 보고 정합니다.`);
-  if(K.some(q=>q.lnf))M.push('전이가 의심되는 림프절을 먼저 평가합니다. 2·3등급 결절의 검사는 그 결과를 보고 정할 수 있습니다.');
-  const T=K.filter(q=>q.bc==='t');if(T.length)M.push('TSH가 낮으므로 갑상선 스캔이 먼저입니다. 열결절이 아닌 결절 가운데 등급과 크기를 보고 검사할 결절을 정합니다.');
-  if(f){const rest=C.slice(1),sm=f.bc==='m'?(f.k===5&&!f.inf?'1 cm 이하이므로 조직검사는 권고가 아니라 고려 사항입니다. 위치, 림프절, 환자의 뜻을 보고 정합니다.':'조직검사는 개별로 정합니다.'):'';
-    M.push(`먼저 볼 결절: ${d(f)}.${sm?' '+sm:' 조직검사를 권고합니다.'}`);if(rest.length)M.push(`그다음: ${rest.map(q=>`${d(q)} (${q.short})`).join(' → ')}.`)}
-  const hi=f&&K.filter(q=>q.i!==f.i&&q.k>f.k&&!q.fna&&q.bc!=='t');if(hi?.length)M.push(`${js(hi)}은(는) 등급이 더 높지만 ${hi.some(q=>q.bc==='q')?'크기가 확인되지 않았습니다':'크기가 조직검사 기준에 못 미칩니다'}. 추적에서 빠뜨리지 마십시오.`);
-  const q0=K.filter(q=>q.bc==='q');if(q0.length)M.push(`${js(q0)}: 크기를 확인해야 비교가 끝납니다.`);
-  const u=D.filter(q=>q.st==='u');if(u.length)M.push(`${js(u)}: 등급이 정해지지 않아 비교에서 뺐습니다.`);
-  const e=D.filter(q=>q.st==='e');if(!M.length&&K.length)M.push('조직검사 크기 기준에 드는 결절이 없습니다. 결절마다 추적 간격을 확인하십시오.');
-  $('all').innerHTML=`<h2>전체 결절 비교</h2><div class="sc"><table><tr><th>결절</th><th>등급</th><th>최대 직경</th><th>조직검사</th></tr>${D.map(q=>{const r=C.findIndex(x=>x.i===q.i);return`<tr data-ni="${q.i}" class="${q.i===ni?'on':''}"><td><button type="button">${nn(q.i)}</button>${loc(N[q.i].S)?`<br>${loc(N[q.i].S)}`:''}</td><td>${q.st==='e'?'미입력':q.st==='u'?q.ks.join(' 또는 '):`<b class="k${q.k}t">${q.k}</b>`}</td><td>${q.bad?'확인 필요':q.mm?q.mm+' mm':'–'}</td><td>${q.st==='k'?q.bad?'크기 확인':q.short:'–'}${r>=0?` <span class="p1${r?' z':''}">${r+1}순위</span>`:''}</td></tr>`}).join('')}</table></div>${M.map(x=>`<p>${esc(x)}</p>`).join('')}${e.length?`<p class="hint">${js(e)}: 입력이 없어 판정문에서 빠집니다.</p>`:''}<p class="hint">순위는 조직검사 대상이 되는 크기의 결절을 등급, 권고 정도, 의심 소견 수, 크기 순으로 정한 참고 순서입니다. 1순위라도 꼭 검사한다는 뜻은 아닙니다. 몇 개를 검사할지는 판독의와 진료의가 정합니다.</p>`;
-  const mx=K.length?Math.max(...K.map(q=>q.k)):0,A=D.filter(q=>q.st!=='e');if(!A.length)return'';const pt=D.find(q=>q.ptI)?.ptI||[];
-  return[N.some(n=>n.cur==='ex')&&'[교육용 예시 포함 — 실제 환자 판독 아님]',`[갑상선 초음파] 2021 K-TIRADS, 결절 ${A.length}개${mx?`. 가장 높은 등급 ${mx} (${js(K.filter(q=>q.k===mx))})`:''}`,...A.map(q=>q.st==='u'?`\n${nl(q.i)}: 등급 미확정 (K-TIRADS ${q.ks.join(' 또는 ')}). 더 필요한 항목: ${q.need}`:`\n${nl(q.i)}: ${q.part[0]}\n${q.part.slice(1).map(x=>'- '+x).join('\n')}`),pt.length&&`\n환자 정보: ${pt.join(', ')}`,S.c.ln&&`림프절: 전이 의심, ${lnT()[1]}`,M.length&&`\n종합: ${M.join(' ')}`].filter(Boolean).join('\n')}
-/* 결절 고르기 줄 */
-function bar(Q){$('nb').innerHTML=Q.map((q,i)=>`<button type="button" class="nt ${i===ni?'on':''}" data-ni="${i}" aria-pressed="${i===ni}"><b>${nn(i)}</b>${[loc(N[i].S),q.st==='k'?(q.k===1?'결절 없음':q.k+'등급'):q.st==='u'?'미확정':N.length>1?'미입력':''].filter(Boolean).join(' · ')}</button>`).join('')+`<button type="button" class="sb" id="nA" ${N.length>=10||S.pat==='none'?'disabled':''}>+ 결절 추가</button>${N.length>1?'<button type="button" class="sb r" id="nD">이 결절 삭제</button>':'<span class="hint">결절이 여러 개이면 추가해 따로 입력합니다.</span>'}`}
-const keepN=()=>{if(SL[slot]){SL[slot].ln=ln;SL[slot].mm=$('calmm').value}Object.assign(N[ni],{S,cur,note,SL,slot})};
-function openN(i){ldN++;ni=i;const n=N[i];S=n.S;cur=n.cur||'';note=n.note||'';SL=n.SL||[null,null];slot=n.slot||0;im=null;drag=null;$('exSel').value='';$('drop').innerHTML=DROP;
-  if(SL[0]){const q=slot;$('ph').hidden=false;$('emp').hidden=true;ln=SL[q]?.ln||{};$('calmm').value=SL[q]?.mm??10;showSlot(q)}else{ln={};slot=0;$('calmm').value=10;$('ph').hidden=true;$('emp').hidden=false}paint()}
-const goN=i=>{if(i===ni)return;document.activeElement?.blur?.();keepN();share(S,N[i].S);openN(i)};
-const wipeOK=()=>N.length<2||confirm(`입력한 결절 ${N.length}개와 사진을 모두 지웁니다. 계속할까요?`);
-$('nb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ni!=null)goN(+b.dataset.ni);
-  else if(b.id==='nA'){document.activeElement?.blur?.();keepN();const n=blank();share(S,n);N.push({S:n});openN(N.length-1)}
-  else if(b.id==='nD'){if(at(ni).st!=='e'&&!confirm(`${nn(ni)}의 입력과 사진을 지웁니다. 뒤의 결절 번호가 하나씩 당겨집니다. 계속할까요?`))return;const o=S;N.splice(ni,1);const i=Math.min(ni,N.length-1);share(o,N[i].S);openN(i)}});
-$('all').addEventListener('click',e=>{const r=e.target.closest('tr[data-ni]');if(r)goN(+r.dataset.ni)});
-$('mb').onclick=()=>$(N.length>1?'all':'res').scrollIntoView({behavior:'smooth'});
-function paint(){
-  document.querySelectorAll('#rows .op button').forEach(b=>{const{k,v}=b.dataset,on=k==='foci'?S.foci.includes(v):S[k]===v;b.className=(b.classList.contains('sus')?'sus ':'')+(on?'on ':'');b.setAttribute('aria-pressed',on)});
-  document.querySelector('[data-r=loc]').hidden=S.pat==='none';document.querySelectorAll('[data-k=lev]').forEach(b=>b.hidden=S.side==='i');document.querySelector('[data-k=pat][data-v=none]').hidden=N.length>1;
-  for(const k of ['comp','echo','margin','orient','foci'])document.querySelector(`[data-r=${k}]`).hidden=S.pat!=='nod'||(S.comp==='cyst'&&k!=='comp');
-  document.querySelector('[data-r=size]').hidden=S.pat==='none';document.querySelector('[data-r=view]').hidden=S.pat!=='nod'||S.comp==='cyst';
-  for(const k of ['T','AP','L']){const e=$('i'+k);if(document.activeElement!==e)e.value=S[k]??''}
-  document.querySelectorAll('[data-c]').forEach(e=>e.checked=!!S.c[e.dataset.c]);{const n=[S.T,S.AP,S.L].filter(x=>x>0).length;$('mxL').hidden=!n||n===3}
-  $('lnB').hidden=!S.c.ln;if(document.activeElement!==$('lnmm'))$('lnmm').value=S.lnmm??'';$('tsh').value=S.tsh;$('fna').value=S.fna;$('ptH').textContent=N.length>1?'모든 결절에 함께 적용됩니다.':'';
-  const ml=['T','AP','L'].some(k=>S.ms?.[k]&&S.ms[k]===S[k]),sm=$('szM');sm.hidden=!ml||S.pat==='none';sm.className='oriM'+(cur==='ex'?' w':'');sm.textContent=cur==='ex'?'예시 사진에서 잰 연습용 값입니다. 실제 크기가 아닙니다.':'그은 눈금 길이가 맞아야 크기도 맞습니다. 깊이 눈금이 보이지 않는 사진으로는 실제 크기를 알 수 없습니다.';
-  const two=oriV(),m=$('oriM'),cf=S.om&&S.orient&&S.om!==S.orient;m.className='oriM'+(cf?' w':'');m.textContent=!two?'횡단면을 고르고 가로와 앞뒤를 재면 방향이 자동으로 정해집니다.':S.view==='ax'?(cf?`잰 값으로는 ${lab('orient',S.om)}입니다. 위에서 고른 방향과 다릅니다.`:`앞뒤가 가로보다 ${two[0]>two[1]?'길어 비평행':'길지 않아 평행'}으로 정했습니다.`):S.view?'횡단면이 아니면 방향을 자동으로 정하지 않습니다. 횡단면에서 다시 확인하십시오.':'두 값을 횡단면에서 쟀으면 "횡단면"을 누르십시오. 그때 방향이 정해집니다.';
-  calc();const t=$('big').querySelector('strong').textContent;$('mb').hidden=!t.startsWith('K');$('mb').textContent=t+' · 판정 보기';
-}
-const ln0=()=>slot?SL[0]?.ln||{}:ln;
-const oriV=()=>S.T>0&&S.AP>0?[S.AP,S.T]:len('T',ln0())&&len('AP',ln0())?[len('AP',ln0()),len('T',ln0())]:null;
-/* 방향은 횡단면에서 잰 두 값으로만 자동 판정. 직접 고른 값은 덮어쓰지 않고 다르면 알림 */
-function autoOri(){const a=oriV(),v=a&&S.view==='ax'&&S.pat==='nod'&&S.comp!=='cyst'?(a[0]>a[1]?'non':'par'):null;S.om=v;
-  if(v){if(!S.orient||S.oa)S.orient=S.oa=v}else{if(S.oa&&S.orient===S.oa)S.orient=null;S.oa=null}}
-/* 유형에 해당하지 않는 이전 값 지우기 */
-function tidy(){if(S.pat==='none'||S.side==='i')S.lev=null;if(S.pat==='none')S.side=null;
-  if(S.pat!=='nod')Object.assign(S,{comp:null,view:null});
-  if(S.pat!=='nod'||S.comp==='cyst')Object.assign(S,{echo:null,margin:null,orient:null,oa:null,om:null,foci:[]});
-  if(S.pat==='none'){Object.assign(S,{T:null,AP:null,L:null,ms:{},fna:''});delete S.c.mx;delete S.c.adh;for(const o of[ln,SL[0]?.ln,SL[1]?.ln])if(o)for(const k of['T','AP','L'])delete o[k];draw()}}
-$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.g){filter(b.dataset.g);$('galD').open=true;$('gal').scrollIntoView({behavior:'smooth'});return}
-  const{k,v}=b.dataset; note='';
-  if(k==='foci')S.foci=v==='no'?(S.foci.includes('no')?[]:['no']):S.foci.includes(v)?S.foci.filter(x=>x!==v):[...S.foci.filter(x=>x!=='no'),v];
-  else{S[k]=S[k]===v&&k!=='pat'?null:v;if(k==='orient')S.oa=null}
-  tidy();autoOri();paint()});
-$('rows').addEventListener('input',e=>{const i=e.target.id;if(e.target.dataset.c)S.c[e.target.dataset.c]=e.target.checked;else if(/^i(T|AP|L)$/.test(i)){const n=parseFloat(e.target.value);const o=S[i.slice(1)];S[i.slice(1)]=n>0?n:null;if(o!==S[i.slice(1)])delete S.c.mx;if(i!=='iL')autoOri()}else if(i==='lnmm'){const n=parseFloat(e.target.value);S.lnmm=n>0&&n<=60?n:null}else if(i==='tsh'||i==='fna')S[i]=e.target.value;if(!S.c.ln)S.lnmm=null;paint()});
-$('cp').onclick=()=>copy(report,$('cpM'));
 function copy(t,m){navigator.clipboard.writeText(t).then(()=>m.textContent='복사했습니다',()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();m.textContent=document.execCommand('copy')?'복사했습니다':'복사하지 못했습니다';a.remove()});setTimeout(()=>m.textContent='',2500)}
-
-/* ===== 사진과 측정 ===== */
-const cv=$('cv'),cx=cv.getContext('2d');let im=null,sc=1,mode='',ln={},drag=null;
-const TIP={'':'횡단면 사진이면 가로와 앞뒤 선을 긋고 "잰 단면"에서 횡단면을 고르십시오. 크기는 눈금 보정 뒤 계산됩니다.',cal:'사진 옆 깊이 눈금에서 아는 길이만큼 선을 긋고, 그 길이를 mm로 넣으십시오.',T:'횡단면에서 결절의 가로 길이를 따라 끌어 주십시오.',AP:'횡단면에서 결절의 앞뒤 길이를 따라 끌어 주십시오.',L:'종단면에서 결절의 가장 긴 머리–발 방향 길이를 따라 끌어 주십시오.'};
-const COL={cal:'#ffd54a',T:'#4fd8ff',AP:'#ff9a6b',L:'#e79bff'},LN={cal:'눈금',T:'가로',AP:'앞뒤',L:'세로'};
-function setMode(m){mode=m;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('tip').textContent=slot&&!im?'':slot&&!m?'종단면의 깊이 눈금으로 눈금 보정을 다시 한 뒤 세로를 재십시오. 횡단면과 배율이 다를 수 있습니다.':TIP[m];$('calL').hidden=!im||!(m==='cal'||ln.cal);
-  document.querySelectorAll('[data-m]').forEach(b=>b.hidden=!im||(slot?!['cal','L'].includes(b.dataset.m):b.dataset.m==='L'));$('clr').hidden=$('chg').hidden=$('cam2').hidden=!im}
-/* 사진 두 칸: 0 횡단면, 1 종단면. 사진·선·눈금을 따로 기억 */
-let slot=0,SL=[null,null];
-function showSlot(n){if(slot===n&&im===(SL[n]?.im||null)&&im){}else if(SL[slot]){SL[slot].ln=ln;SL[slot].mm=$('calmm').value}
-  slot=n;const s=SL[n];im=s?.im||null;ln=s?.ln||{};$('calmm').value=s?.mm??10;drag=null;cv.hidden=!im;$('dropL').hidden=!!im;
-  document.querySelectorAll('[data-sl]').forEach(b=>{const o=+b.dataset.sl===n;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
-  if(im)fit(im);setMode('');draw()}
-function fit(i){const m=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight));cv.width=Math.round(i.naturalWidth*m);cv.height=Math.round(i.naturalHeight*m);cv.style.width=`min(100%,${Math.min(620,Math.max(cv.width,480))}px,max(220px,calc((100vh - 400px)*${(cv.width/cv.height).toFixed(4)})))`}
-/* 종단면 사진 넣기: 환자와 소견, 횡단면 값은 그대로 두고 세로만 새로 잼 */
-function takeL(f){if(!f||!f.type.startsWith('image/'))return;setM('read');const i=new Image,u=URL.createObjectURL(f),my=++ldN;i.onload=()=>{URL.revokeObjectURL(u);if(my!==ldN||!SL[0])return;if(slot===1){ln={};SL[1]=null}SL[1]={im:i,ln:{},mm:10};if(S.ms?.L){if(S.L===S.ms.L){S.L=null;delete S.c.mx}S.ms.L=null}im=null;showSlot(1);paint()};
-  i.onerror=()=>{URL.revokeObjectURL(u);$('tip').textContent='이 파일은 열 수 없습니다. JPG나 PNG 사진을 선택하십시오.'};i.src=u}
-const put=(f,cam)=>slot===1&&SL[0]?takeL(f):take(f,cam);
-function draw(){if(!im)return;cx.drawImage(im,0,0,cv.width,cv.height);const u=Math.max(cv.width/520,1);cx.lineWidth=2*u;cx.font=`700 ${14*u}px sans-serif`;
-  for(const k in ln){const[a,b,c,d]=ln[k];cx.strokeStyle=cx.fillStyle=COL[k];cx.beginPath();cx.moveTo(a,b);cx.lineTo(c,d);cx.stroke();for(const[x,y]of[[a,b],[c,d]]){cx.beginPath();cx.arc(x,y,3.5*u,0,7);cx.fill()}
-    cx.lineWidth=3*u;cx.strokeStyle='#000';const x=Math.min(Math.max(a,c)+6*u,cv.width-60*u),y=Math.max(Math.min(b,d)-5*u,15*u);cx.strokeText(LN[k],x,y);cx.fillText(LN[k],x,y);cx.lineWidth=2*u}}
-const len=(k,o=ln)=>{const l=o[k];return l?Math.hypot(l[2]-l[0],l[3]-l[1]):0};
-function measure(){const mmv=parseFloat($('calmm').value),r=len('cal')&&mmv>0?mmv/len('cal'):0,o=[S.T,S.AP,S.L].join();S.ms=S.ms||{};if(S.pat==='none'){draw();return}
-  for(const k of slot?['L']:['T','AP']){if(r&&len(k)){S[k]=S.ms[k]=Math.round(len(k)*r*10)/10}else{if(S.ms[k]&&S[k]===S.ms[k])S[k]=null;S.ms[k]=null}}
-  if(o!==[S.T,S.AP,S.L].join())delete S.c.mx;autoOri();
-  paint()}
-const DROP=$('drop').innerHTML;
-function noImg(){im=null;ln={};SL=[null,null];slot=0;$('ph').hidden=true;$('emp').hidden=false;$('drop').innerHTML=DROP}
-/* 새 사진·새 환자: 이전 사진, 눈금, 입력칸을 먼저 정리 */
-let ldN=0;function fresh(){ldN++;document.activeElement?.blur?.();S=blank();newCase('');note='';$('calmm').value=10;$('exSel').value='';noImg();N=[{S}];ni=0;paint()}
-function load(src,then){const i=new Image,my=++ldN;i.onload=()=>{if(src.startsWith('blob:'))URL.revokeObjectURL(src);if(my!==ldN)return;SL=[{im:i,ln:{},mm:10},null];im=null;$('ph').hidden=false;$('emp').hidden=true;slot=0;showSlot(0);then?.()};i.onerror=()=>{if(my!==ldN)return;if(N.length>1){noImg();paint()}else fresh();$('drop').innerHTML='<b>이 파일은 열 수 없습니다.</b> JPG나 PNG 사진을 선택하십시오.'};i.src=src}
-function take(f,cam){if(!f||!f.type.startsWith('image/'))return;setM('read');const mu=N.length>1;if(mu){/* 여러 결절: 이 결절의 소견은 두고 사진과 사진에서 잰 값만 비움 */for(const k of['T','AP','L'])if(S.ms?.[k]&&S[k]===S.ms[k]){S[k]=null;delete S.c.mx}S.ms={};noImg();autoOri();paint()}else fresh();load(URL.createObjectURL(f),mu?()=>{$('tip').textContent=`${nn(ni)}의 사진입니다. 고른 소견은 그대로입니다.${cam?' 화면 정면에서 찍히지 않았으면 크기와 방향이 틀릴 수 있습니다.':''} 새 환자이면 "새로입력"을 누르십시오.`}:cam&&(()=>{$('tip').textContent='촬영한 사진입니다. 화면 정면에서 찍히지 않았으면 비율이 달라 크기와 방향이 틀릴 수 있습니다.'}))}
-/* 촬영: 휴대폰·태블릿은 기본 카메라 앱, PC는 웹캠 */
-let stream=null;const camMsg=t=>{$('camM').textContent=t;if(im)$('tip').textContent=t};
-const camOff=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;$('camV').srcObject=null;if($('camD').open)$('camD').close()};
-async function camera(){if(matchMedia('(pointer:coarse)').matches){$('cam').click();return}
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});$('camV').srcObject=stream;$('camD').showModal()}
-  catch(e){camOff();camMsg(e?.name==='NotAllowedError'?'카메라 사용이 허용되지 않았습니다. 브라우저 권한을 허용하거나 휴대폰에서 여십시오.':'이 기기에서 카메라를 찾지 못했습니다. 휴대폰에서 열거나 사진 파일을 넣으십시오.')}}
-$('camB').onclick=$('camTop').onclick=$('cam2').onclick=camera;$('camX').onclick=camOff;$('camD').addEventListener('close',camOff);
-$('shot').onclick=()=>{const v=$('camV');if(!v.videoWidth)return;const q=document.createElement('canvas');q.width=v.videoWidth;q.height=v.videoHeight;q.getContext('2d').drawImage(v,0,0);q.toBlob(b=>{camOff();put(b,1)},'image/jpeg',.95)};
-$('cam').onchange=e=>{put(e.target.files[0],1);e.target.value=''};
-$('helpB').onclick=()=>{const o=$('feat').classList.toggle('help');$('helpB').classList.toggle('on',o);$('helpB').setAttribute('aria-pressed',o)};
-document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>showSlot(+b.dataset.sl));$('drop').onclick=$('dropL').onclick=$('chg').onclick=()=>$('file').click();$('file').onchange=e=>{put(e.target.files[0]);e.target.value=''};
-addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('on')});addEventListener('dragleave',()=>$('drop').classList.remove('on'));
-addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('on');put(e.dataTransfer.files[0])});
-addEventListener('paste',e=>{const f=[...e.clipboardData.files][0];if(f){e.preventDefault();put(f)}});
-$('tools').addEventListener('click',e=>{const m=e.target.dataset?.m;if(m)setMode(mode===m?'':m)});$('clr').onclick=()=>{ln={};draw();setMode('');measure()};$('calmm').oninput=measure;
-const pt=e=>{const r=cv.getBoundingClientRect(),q=(v,m)=>Math.min(Math.max(v,0),m);return[q((e.clientX-r.left)*cv.width/r.width,cv.width),q((e.clientY-r.top)*cv.height/r.height,cv.height)]};
-cv.onpointerdown=e=>{if(!mode){$('tip').textContent='먼저 아래에서 무엇을 잴지 고르십시오.';return}cv.setPointerCapture(e.pointerId);const p=pt(e);drag=ln[mode]=[...p,...p]};
-cv.onpointermove=e=>{if(!drag)return;[drag[2],drag[3]]=pt(e);draw()};
-cv.onpointerup=cv.onpointercancel=()=>{if(!drag)return;const l=drag,k=mode;drag=null;if(Math.hypot(l[2]-l[0],l[3]-l[1])<8){delete ln[k];draw();measure();return}draw();measure();setMode(k==='cal'?slot?'L':'T':k==='T'?'AP':'')};
-$('reset').onclick=()=>wipeOK()&&fresh();
-
-const newCase=c=>{cur=c};
-
 /* ===== 예시 사진 ===== */
 const kc=k=>k?`k${k[0]}t`:'';
-const card=e=>`<article><button type="button" class="im" data-z="${e.id}"><img loading="lazy" src="${IMG[e.id]}" alt="${esc(e.d)}"></button><p class="k ${kc(e.k)}">${e.k?'K-TIRADS '+e.k:e.t[0]}</p><p>${esc(e.d)}</p><p class="src">${e.s}</p>${e.f?`<button type="button" class="sb use" data-u="${e.id}">판정에 적용</button>`:''}</article>`;
+const card=e=>`<article><button type="button" class="im" data-z="${e.id}"><img loading="lazy" src="${IMG[e.id]}" alt="${esc(e.d)}"></button><p class="k ${kc(e.k)}">${e.k?'K-TIRADS '+e.k:e.t[0]}</p><p>${esc(e.d)}</p><p class="src">${e.s}</p></article>`;
 const tags=['전체','5등급','4등급','3등급','2등급',...new Set(EX.flatMap(e=>e.t))];
 $('fil').innerHTML=tags.map(t=>`<button type="button" class="sb" data-t="${t}">${t}</button>`).join('');
 function filter(t){const L=EX.filter(e=>t==='전체'||(/^\d등급/.test(t)?e.k.includes(t[0]):e.t.includes(t)));document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('gN').textContent=`${L.length}장`;$('grid').innerHTML=L.map(card).join('')}
 $('fil').onclick=e=>{if(e.target.dataset.t)filter(e.target.dataset.t)};
-function sim(ks){const L=ks.length&&ks.length<3?ks.flatMap(k=>EX.filter(e=>e.k&&e.k[0]==k&&(ks.length>1||!e.k.includes('–'))).slice(0,ks.length>1?3:6)):[];$('simC').hidden=!L.length;$('sim').innerHTML=L.map(e=>`<div><button type="button" class="im" data-z="${e.id}"><img src="${IMG[e.id]}" alt="${esc(e.d)}"></button><span class="hint ${kc(e.k)}">${e.k.replace('*','')}등급${e.k.includes('*')?'*':''}</span></div>`).join('')}
-document.addEventListener('click',e=>{const z=e.target.closest('[data-z]')?.dataset.z,u=e.target.dataset?.u;if(z){const x=EX.find(q=>q.id===z);$('dI').src=IMG[z];$('dI').alt=x.d;$('dT').textContent=`${x.k?'K-TIRADS '+x.k+'. ':''}${x.d} (${x.s})`;$('dlg').showModal()}if(u)use(u);const zq=e.target.closest('[data-zq]')?.dataset.zq;if(zq){$('dI').src=IMG[zq];$('dI').alt='비교 사진';$('dT').textContent='설명은 답을 본 뒤 나옵니다.';$('dlg').showModal()}});
+document.addEventListener('click',e=>{const z=e.target.closest('[data-z]')?.dataset.z;if(z){const x=EX.find(q=>q.id===z);$('dI').src=IMG[z];$('dI').alt=x.d;$('dT').textContent=`${x.k?'K-TIRADS '+x.k+'. ':''}${x.d} (${x.s})`;$('dlg').showModal()}const zq=e.target.closest('[data-zq]')?.dataset.zq;if(zq){$('dI').src=IMG[zq];$('dI').alt='비교 사진';$('dT').textContent='설명은 답을 본 뒤 나옵니다.';$('dlg').showModal()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-us]');if(!b)return;const u=US[+b.dataset.us];$('usH').textContent=u.t;const or=`<div class="or"><span>${u.l[0]}</span><span>${u.l[1]}</span></div>`,fg=p=>{const x=EX.find(q=>q.id===p.z);return`<figure><figcaption><b>실제 사진${p.h?': '+p.h:''}</b></figcaption><button type="button" class="uph" data-z="${p.z}" aria-label="사진 크게 보기"><img src="${IMG[p.z]}" alt="${x.d}">${(p.n||[]).map(([s,l,q])=>`<span class="ulb" style="left:${l}%;top:${q}%">${s}</span>`).join('')}</button>${p.z==='s9a'?'':or}<p>${p.c} <span class="hint">(${x.s})</span></p></figure>`};$('usG').innerHTML=`<figure><figcaption><b>그림</b> <span class="hint swh">옆으로 밀면 나머지가 보입니다</span></figcaption><div class="usw"><div>${usS(+b.dataset.us,1)}${or}</div></div></figure>${(u.ph||[{z:u.z,c:u.zc}]).map(fg).join('')}`;$('usP').textContent=u.h;$('usG').className=u.w?'wd':'';$('usD').classList.remove('nolb');$('usO').textContent='이름 숨기기';$('usD').showModal()});
 $('usO').onclick=()=>{$('usO').textContent=$('usD').classList.toggle('nolb')?'이름 보기':'이름 숨기기'};$('usX').onclick=()=>$('usD').close();$('usD').onclick=e=>{if(e.target===$('usD'))$('usD').close()};
 $('dI').onload=()=>$('dlg').style.width=$('dI').naturalWidth>1100?'min(1500px,98vw)':'';
 $('howB').onclick=()=>{$('how').showModal();$('how').scrollTop=0};$('howX').onclick=()=>$('how').close();$('how').onclick=e=>{if(e.target===$('how'))$('how').close()};
 $('dX').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
-function use(id){if(!wipeOK()){$('exSel').value='';return}setM('read');fresh();const x=EX.find(q=>q.id===id);load(IMG[id],()=>{S={...blank(),...x.f,foci:[...(x.f.foci||[])]};if(x.g){S.margin='smooth';S.orient='par';if(!S.foci.length)S.foci=['no']}tidy();N[0].S=S;newCase('ex');note=x.g?'예시: 논문 저자의 등급에 맞춰 캡션에 없는 항목은 의심 소견 없음으로 채웠습니다.':x.p?'예시: 에코는 논문 설명, 구성(고형)은 사진을 보고 제작자가 판단한 값입니다.':'예시: 캡션에 적힌 소견만 채웠습니다.';$('exSel').value=id;paint();scrollTo({top:0,behavior:'smooth'})})}
-$('exSel').insertAdjacentHTML('beforeend',EX.filter(e=>e.f).map(e=>`<option value="${e.id}">${e.k} · ${esc(e.d.replace(/\(.*?\)/g,'').split('.')[0])}</option>`).join(''));$('exSel').onchange=e=>e.target.value&&use(e.target.value);
-$('exJump').onclick=()=>{$('galD').open=true;$('gal').scrollIntoView({behavior:'smooth'})};$('critJump').onclick=()=>{$('critD').open=true;$('crit').scrollIntoView({behavior:'smooth'})};
 filter('전체');
-/* ===== 학습 모드 (내과 전공의 기준) ===== */
-let mode2='learn',tab='c',ci=0,setM,LT;
+/* ===== 학습 ===== */
+let tab='c',ci=0,LT;
 {const L=$('learn'),pickR=a=>a[Math.floor(Math.random()*a.length)];
 /* 도식: 소견 값으로 모식적인 초음파 그림을 그림 */
 let sn=0;
@@ -907,15 +627,15 @@ const FX=EX.filter(e=>e.v),isN=e=>!e.v.pat,PG=[['nod','일반 결절'],['calc','
 /* 등급·유형별로 고르게, 드문 소견(비평행·불규칙 변연)은 더 자주 */
 const grp=e=>isN(e)?e.k[0]:'s',FW=[['5',1],['4',1],['3',1],['2',.8],['s',.8]],fw=e=>e.v.ft.includes('non')||e.v.ft.includes('irr')?2.5:1;
 const wpick=(L,f)=>{const T=L.reduce((a,x)=>a+f(x),0);let t=Math.random()*T,i=0;while((t-=f(L[i]))>0&&i<L.length-1)i++;return L[i]};
-const bx2=q=>isN(q.e)?bxT(q.g,q.mm):biopsy(4,q.mm,{},{pat:q.e.v.pat,ok:true}),bxA=q=>['inf','pefd'].includes(q.e.v.pat)?['y','m']:[bx2(q)[1]];
+const bx2=q=>isN(q.e)?bxT(q.g,q.mm):biopsy(4,q.mm,q.e.v.pat),bxA=q=>['inf','pefd'].includes(q.e.v.pat)?['y','m']:[bx2(q)[1]];
 const okv=(a,s)=>Array.isArray(a)?a.includes(s):a===s;
 function gen(){const comp=pickR(['solid','solid','solid','ps','pc','pc','sp','cyst']),echo=pickR(['marked','mild','mild','iso','hyper']),part=comp==='pc'||comp==='ps';let foci=[];const x=Math.random();if(comp==='pc'&&x<.4)foci=['comet'];else if(comp!=='cyst'&&comp!=='sp'&&x<.35)foci=['pef'];else if(comp==='solid'&&x<.5)foci=[pickR(['macro','rim'])];
   return{pat:'nod',comp,echo:comp==='cyst'?null:echo,margin:comp==='cyst'||comp==='sp'?'smooth':pickR(['smooth','smooth','ill','irr']),orient:comp==='cyst'||comp==='sp'?'par':pickR(['par','par','non']),foci,mm:pickR([7,8,9,12,13,14,17,18,23,26,32]),c:{}}}
 const why=s=>{const k=cat(s),hy=HY.includes(s.echo),so=s.comp==='solid'&&hy,su=[s.margin==='irr'&&'불규칙 변연',s.orient==='non'&&'비평행 방향',s.foci.includes('pef')&&'점상 고에코'].filter(Boolean);
-  if(s.pat==='calc')return['완전 석회화 결절은 안쪽을 볼 수 없어 4등급'];
+  if(s.pat==='calc')return['완전 석회화 결절은 안쪽을 볼 수 없어 4등급'];if(INF.includes(s.pat))return[lab('pat',s.pat)+': 4등급으로 분류하는 유형'];
   if(k===2)return[`① 2등급 유형인가? 예 (${s.comp==='cyst'?'순수 낭종':s.comp==='sp'?'등·고에코 스폰지형':'낭성부 내 혜성꼬리'}). 의심 소견이 있어도 2등급`];
   return['① 2등급 유형인가? 아니요'+(s.comp==='sp'?' (저에코 스폰지형은 해당 안 됨)':''),`② 고형 저에코인가? ${so?'예, 4등급에서 시작':'아니요 ('+(s.comp!=='solid'?lab('comp',s.comp):lab('echo',s.echo))+'), 3등급에서 시작'}`,`③ 의심 소견은? ${su.length?su.join(', ')+'. 한 등급 올려 '+k+'등급':'없음. 그대로 '+k+'등급'}`]};
-const bxT=(k,mm,c={})=>biopsy(k,mm,c),desc=s=>[lab('comp',s.comp),s.echo&&lab('echo',s.echo),s.comp!=='cyst'&&'변연 '+lab('margin',s.margin),s.comp!=='cyst'&&lab('orient',s.orient),...s.foci.map(x=>lab('foci',x))].filter(Boolean).join(', ');
+const bxT=(k,mm)=>biopsy(k,mm),desc=s=>[lab('comp',s.comp),s.echo&&lab('echo',s.echo),s.comp!=='cyst'&&'변연 '+lab('margin',s.margin),s.comp!=='cyst'&&lab('orient',s.orient),...s.foci.map(x=>lab('foci',x))].filter(Boolean).join(', ');
 const chips=(n,o,sel,done,ans)=>`<div class="ch" data-n="${n}">${o.map(([v,l])=>{const on=Array.isArray(sel)?sel.includes(v):sel===v,ok=Array.isArray(ans)?ans.includes(v):ans===v;return`<button type="button" data-v="${v}" ${done?'disabled':''} class="${done&&ans!=null?(ok?'good':on?'bad':''):on?'on':''}">${l}${/^v\d/.test(n)?'':eb(l)}</button>`}).join('')}</div>`;
 let lv=1,only=null,q=null,seen=[],ses=[0,0];
 function weigh(){let P=Q1.filter(x=>(!only||sk(x[0])===only)&&!seen.includes(x[1]+x[0]));if(!P.length){seen=[];P=Q1.filter(x=>!only||sk(x[0])===only)}
@@ -923,9 +643,11 @@ function weigh(){let P=Q1.filter(x=>(!only||sk(x[0])===only)&&!seen.includes(x[1
 function next(){
   if(lv===1){const[k,id,a]=weigh();seen.push(id+k);if(seen.length>12)seen.shift();q={lv,k,id,a,s:null}}
   else if(lv===2){let P=FX.filter(e=>!seen.includes(e.id));if(!P.length){seen=[];P=FX}const gs=FW.filter(x=>P.some(e=>grp(e)===x[0])),gg=wpick(gs,x=>x[1])[0],e=wpick(P.filter(x=>grp(x)===gg),fw);seen.push(e.id);if(seen.length>20)seen.shift();const g=+e.k[0],mm=e.v.mm||pickR(e.v.am||G4.find(x=>x[0]===g)[1]);q={lv,id:e.id,e,g,mm,s:{ft:[]},ft:e.v.ft}}
+  else if(lv===4){wnew();q={lv}}
   else q={lv,c:gen(),s:{}};q.done=false;draw2()}
 function draw2(){
-  const head=`<div class="lv">${[['1','소견 하나씩'],['2','사진 전체 판독'],['3','도식으로 등급 연습']].map(([v,l])=>`<button type="button" class="sb ${lv==v?'on':''}" data-lv="${v}">${l}</button>`).join('')}${lv===1?`<select class="sb" id="oS" aria-label="문제 항목"><option value="">모든 항목</option>${Object.keys(QT).filter(k=>sk(k)===k).map(k=>`<option value="${k}" ${only===k?'selected':''}>${SKN[k]}</option>`).join('')}</select>`:''}<span>이번에 푼 문제 ${ses[1]}개 중 ${ses[0]}개 정답</span></div>`;
+  const head=`<div class="lv">${[['1','소견 하나씩'],['2','사진 전체 판독'],['3','도식으로 등급 연습'],['4','소견 바꿔 비교']].map(([v,l])=>`<button type="button" class="sb ${lv==v?'on':''}" data-lv="${v}">${l}</button>`).join('')}${lv===1?`<select class="sb" id="oS" aria-label="문제 항목"><option value="">모든 항목</option>${Object.keys(QT).filter(k=>sk(k)===k).map(k=>`<option value="${k}" ${only===k?'selected':''}>${SKN[k]}</option>`).join('')}</select>`:''}<span>이번에 푼 문제 ${ses[1]}개 중 ${ses[0]}개 정답</span></div>`;
+  if(q.lv===4){L.innerHTML=head+cmpW();return}
   let l='',r='';const nx='<button type="button" class="sb go" data-a="next">다음 문제</button>';
   if(q.lv===1){const e=EX.find(x=>x.id===q.id);l=pic(q.id,q.done);
     r=`<h2 style="margin-bottom:8px">${QT[q.k]}${QE[q.k]?` <span class="en" lang="en">${QE[q.k]}</span>`:''}</h2>${chips('one',opts(q.k),q.s,q.done,q.a)}`+(q.done?`<div class="fb ${q.s===q.a?'y':'n'}"><b>${q.s===q.a?'맞았습니다.':'다시 보십시오.'}</b> ${QW[q.k]}<br><b>논문 설명:</b> ${esc(e.d)}<br><span class="hint">${e.s}${q.a==='n'?'. 저자의 등급에서 의심 소견이 없다고 본 사진입니다.':''}</span></div>${nx} <button type="button" class="sb" data-a="con">개념 다시 보기</button>`:`<p class="hint">${['pef','irr','mar','com'].includes(q.k)?'화살표가 있는 사진은 저자가 표시한 것입니다.':''}</p>`)}
@@ -944,19 +666,31 @@ function check(){q.done=true;if(q.lv===2&&(!isN(q.e)||q.s.pat!=='nod')){const s=
   else{const k=cat(q.c),g=q.s.g===String(k),x=q.s.bx===bxT(k,q.c.mm)[1];log('grade',g);log('bx',x);q.ok=g&&x}
   ses[1]++;if(q.ok)ses[0]++;draw2()}
 
-/* --- 하나만 바꾸면? --- */
-let w=null,free=false,fs={pat:'nod',comp:'solid',echo:'mild',margin:'smooth',orient:'par',foci:[],mm:13,c:{}};
+/* --- 퀴즈: 소견 바꿔 비교 / 등급 계산 --- */
+let w=null,fs={pat:'nod',comp:'solid',echo:'mild',margin:'smooth',orient:'par',foci:[],mm:13,c:{}};
 function wnew(){for(let i=0;i<60;i++){const a=gen();if(a.comp==='cyst'||a.comp==='sp')continue;const b={...a,foci:[...a.foci]},C=[];
     for(const m of['smooth','ill','irr'])if(m!==a.margin)C.push(['margin',m,`변연이 "${lab('margin',m)}"이면?`]);C.push(['orient',a.orient==='par'?'non':'par',a.orient==='par'?'앞뒤가 가로보다 길면(비평행)?':'가로가 더 길면(평행)?']);
     for(const e of['marked','mild','iso','hyper'])if(e!==a.echo)C.push(['echo',e,`에코가 "${lab('echo',e)}"이면?`]);if(a.comp==='solid')C.push(['comp','ps','작은 낭성 부분이 보이면(고형 우세)?'],['comp','ps','작은 낭성 부분이 보이면(고형 우세)?']);if(a.comp==='ps'&&!a.foci.includes('comet'))C.push(['comp','solid','낭성 부분이 전혀 없으면(고형)?']);
     if(!a.foci.length)C.push(['foci',['pef'],'고형부에 점상 고에코가 있으면?'],['foci',['macro'],'거대석회화가 하나 있으면?']);if(a.comp==='pc'&&!a.foci.includes('comet'))C.push(['foci',['comet'],'낭성부 안에 떠 있는 혜성꼬리가 있으면?']);
-    for(const m of[8,13,18,24])if(Math.abs(m-a.mm)>3)C.push(['mm',m,`크기가 ${m} mm이면?`]);const c=pickR(C);b[c[0]]=c[1];w={a,b,t:c[2],s:{},done:false};if(cat(a)!==cat(b)||bxT(cat(a),a.mm)[1]!==bxT(cat(b),b.mm)[1]||Math.random()<.25)break}drawW()}
+    for(const m of[8,13,18,24])if(Math.abs(m-a.mm)>3)C.push(['mm',m,`크기가 ${m} mm이면?`]);const c=pickR(C);b[c[0]]=c[1];w={a,b,t:c[2],s:{},done:false};if(cat(a)!==cat(b)||bxT(cat(a),a.mm)[1]!==bxT(cat(b),b.mm)[1]||Math.random()<.25)break}}
 const gb=k=>`<b class="k${k}t" style="font-size:1.2rem">${k}등급</b>`;
-function drawW(){const tg=`<div class="lv"><button type="button" class="sb ${free?'':'on'}" data-fr="0">예측 문제</button><button type="button" class="sb ${free?'on':''}" data-fr="1">직접 바꿔 보기</button></div>`;
-  if(free){const k=cat(fs),b=bxT(k,fs.mm);L.innerHTML=tg+`<div class="qz"><div class="pn qs">${sch(fs,{c:'sc1',a:desc(fs)})}</div><div class="pn"><p>${gb(k)} · 조직검사: ${esc(b[0])}</p><div class="ans" style="margin-bottom:8px">${why(fs).join('<br>')}</div>${['comp','echo','margin','orient','foci'].map(x=>fs.comp==='cyst'&&x!=='comp'?'':`<h3>${NM[x]}${eh(NM[x])}</h3>${chips('f_'+x,x==='foci'?F.foci[1].filter(o=>o[0]!=='comet'||['ps','pc','sp'].includes(fs.comp)):F[x][1],x==='foci'?(fs.foci.length?fs.foci:['no']):fs[x],0)}`).join('')}<h3>크기 <span id="slv">${fs.mm}</span> mm</h3><input type="range" id="sl" min="4" max="35" value="${fs.mm}" aria-label="크기"></div></div>`;return}
+/* 등급 계산: 소견을 누르면 도식, 등급, 근거, 조직검사가 함께 바뀜 */
+const FPH={pefd:'j1a',inf:'j2'};
+function drawW(){const n=fs.pat==='nod',sp=INF.includes(fs.pat),k=cat(fs),b=biopsy(k,fs.mm,fs.pat),cal=fs.foci.some(x=>x==='macro'||x==='rim');
+  const h=(x,l)=>`<h3>${l}${eh(l)} <button type="button" class="lk" data-g="${F[x][3]||'특수 유형'}" aria-label="${l} 예시 사진">예시</button></h3>`,e=EX.find(x=>x.id===FPH[fs.pat]);
+  const foci=F.foci[1].filter(o=>o[0]!=='comet'||['ps','pc','sp'].includes(fs.comp));
+  L.innerHTML=`<div class="qz"><div class="pn">${h('pat','유형')}${chips('f_pat',F.pat[1].filter(o=>o[0]!=='none'),fs.pat,0)}${n?['comp','echo','margin','orient','foci'].map(x=>fs.comp==='cyst'&&x!=='comp'?'':h(x,NM[x])+chips('f_'+x,x==='foci'?foci:F[x][1],x==='foci'?(fs.foci.length?fs.foci:['no']):fs[x],0)).join(''):''}${sp?'':`<h3>최대 크기 <span class="en" lang="en">Maximum diameter</span> <span id="slv">${fs.mm}</span> mm</h3><input type="range" id="sl" min="4" max="50" value="${fs.mm}" aria-label="최대 크기 (mm)">`}</div>
+  <div class="pn"><div id="big" class="k${k}" aria-live="polite"><strong>K-TIRADS ${k}</strong><span>${KN[k]} · 암 위험도 ${esc(RISKP[k])}</span></div>
+  <h3>근거</h3><div class="ans" style="margin-bottom:8px">${why(fs).join('<br>')}${n&&cal&&fs.comp!=='cyst'?'<br>거대·테두리석회화만으로는 등급이 바뀌지 않음':''}</div>
+  <h3>조직검사${eh('조직검사')}</h3><p class="bxl">${esc(b[0])}</p>
+  ${!sp&&b[1]!=='y'?`<h3>조직검사를 하지 않을 때 초음파 추적 <span class="en" lang="en">Follow-up</span></h3><p><b>2021 영상의학회</b> ${FU[k]}<br><b>2024 갑상선학회</b> ${FK[k]}</p>`:''}
+  <p class="hint" style="margin-bottom:8px">다른 위험인자가 없는 성인 기준입니다. 경부 림프절 전이 의심, 주변 구조물 침범, 원격전이, 수질암 의심이 있으면 크기 기준을 따르지 않고, TSH가 낮으면 갑상선 스캔이 먼저입니다. 1 cm 이하 5등급이 기관이나 후내측 피막에 붙어 있으면 조직검사를 권합니다. <button type="button" class="lk" data-tab="x">임상 적용 보기</button></p>
+  ${e?`${zi(e.id)}<p class="hint">${esc(e.d)} (${e.s})</p>`:`<div class="qs">${sch(fs,{c:'sc1',a:n?desc(fs):'완전 석회화 결절'}).replace('sc1"','sc1" style="max-height:34vh"')}</div>`}</div></div>`}
+/* 소견 하나를 바꾸기 전과 후 */
+function cmpW(){
   const{a,b,t,s,done}=w,ka=cat(a),kb=cat(b),xa=bxT(ka,a.mm),xb=bxT(kb,b.mm);
-  L.innerHTML=tg+`<div class="two"><div class="pn qs"><h2 style="margin-bottom:6px">지금</h2>${sch(a,{c:'sc1',a:desc(a)}).replace('sc1"','sc1" style="max-height:38vh"')}<p style="margin-top:6px">${desc(a)}, ${a.mm} mm</p><p>${gb(ka)} · 조직검사: ${{y:'권고',m:'개별 판단',n:'하지 않음'}[xa[1]]}</p></div>
-  <div class="pn qs"><h2 style="margin-bottom:6px">${t}</h2>${sch(b,{c:'sc1',a:desc(b)}).replace('sc1"','sc1" style="max-height:38vh"')}<h3 style="margin-top:6px">등급은?</h3>${chips('g',[['2','2'],['3','3'],['4','4'],['5','5']],s.g,done,String(kb))}<h3>조직검사는?</h3>${chips('bx',BX,s.bx,done,xb[1])}${done?`<div class="fb ${w.ok?'y':'n'}"><b>${w.ok?'맞았습니다.':'다시 보십시오.'}</b> ${ka===kb?'등급은 그대로입니다.':ka+'등급에서 '+kb+'등급으로 바뀝니다.'}<br>${why(b).join('<br>')}<br>조직검사: ${esc(xb[0])}</div><button type="button" class="sb go" data-a="wn">다음 문제</button>`:`<button type="button" class="sb go" data-a="wc" ${s.g&&s.bx?'':'disabled'}>채점</button>`}</div></div>`}
+  return`<div class="two"><div class="pn qs"><h2 style="margin-bottom:6px">지금</h2>${sch(a,{c:'sc1',a:desc(a)}).replace('sc1"','sc1" style="max-height:38vh"')}<p style="margin-top:6px">${desc(a)}, ${a.mm} mm</p><p>${gb(ka)} · 조직검사: ${{y:'권고',m:'개별 판단',n:'하지 않음'}[xa[1]]}</p></div>
+  <div class="pn qs"><h2 style="margin-bottom:6px">${t}</h2>${sch(b,{c:'sc1',a:desc(b)}).replace('sc1"','sc1" style="max-height:38vh"')}<h3 style="margin-top:6px">등급은?</h3>${chips('g',[['2','2'],['3','3'],['4','4'],['5','5']],s.g,done,String(kb))}<h3>조직검사는?</h3>${chips('bx',BX,s.bx,done,xb[1])}${done?`<div class="fb ${w.ok?'y':'n'}"><b>${w.ok?'맞았습니다.':'다시 보십시오.'}</b> ${ka===kb?'등급은 그대로입니다.':ka+'등급에서 '+kb+'등급으로 바뀝니다.'}<br>${why(b).join('<br>')}<br>조직검사: ${esc(xb[0])}</div><button type="button" class="sb go" data-a="next">다음 문제</button>`:`<button type="button" class="sb go" data-a="wc" ${s.g&&s.bx?'':'disabled'}>채점</button>`}</div></div>`}
 
 /* --- 증례 (교육용 가상 증례: 사진과 병리는 논문, 병력·검사값·크기·경과는 가상) --- */
 const CS=[
@@ -1117,7 +851,7 @@ const CQ=[['진료·판독지 읽기',[
 ['크기와 관계없이 조직검사를 해야 하는 경우는?','경부 림프절 전이 의심, 기관·되돌이후두신경 등 주변 구조물 침범이 뚜렷한 경우, 확인된 원격전이, 수질암 의심입니다. 이때는 가장 의심되는 결절을 검사합니다.'],
 ['수질암은 언제 의심하고 무엇을 검사합니까?','수질암이나 다발내분비샘종양 2형(MEN2)의 가족력, 세포검사에서 수질암 의심이 단서입니다. 칼시토닌과 CEA를 재고, 수질암이면 RET 생식세포 돌연변이 검사를 하며, 수술 전에 갈색세포종이 있는지 확인합니다(2015 미국갑상선학회). 모든 결절에서 칼시토닌을 일률적으로 재지는 않지만, 수술이나 비수술적 치료 전에는 고려할 수 있습니다(2024 갑상선학회).'],
 ['전이 의심 림프절이 있는데 갑상선에는 결절이 없거나 작은 3등급뿐입니다.','의심 림프절부터 평가합니다. 짧은지름이 3–5 mm를 넘으면 세침흡인하고(불확정 림프절은 5 mm 초과), 측경부는 세척액 티로글로불린도 함께 잽니다. 갑상선 결절 검사는 그 결과를 보고 정할 수 있습니다.'],
-['결절이 여러 개입니다. 가장 큰 것을 검사합니까?','아닙니다. 결절마다 따로 평가하고, 등급과 크기 기준을 함께 보아 악성 가능성이 가장 높은 결절부터 검사합니다. 예를 들어 26 mm 2등급보다 18 mm 4등급이 먼저입니다. "판정" 화면의 "+ 결절 추가"로 결절마다 넣으면 비교표가 나옵니다.'],
+['결절이 여러 개입니다. 가장 큰 것을 검사합니까?','아닙니다. 결절마다 따로 평가하고, 등급과 크기 기준을 함께 보아 악성 가능성이 가장 높은 결절부터 검사합니다. 예를 들어 26 mm 2등급보다 18 mm 4등급이 먼저입니다. "등급 계산"에 결절을 하나씩 넣어 비교해 보십시오.'],
 ['12 mm, 4등급입니다. 무엇을 더 봅니까?','1–1.5 cm는 개별 결정 구간입니다. 초음파 소견, 위치, PET 섭취, 가족력, 쉰 목소리 같은 위험인자와 나이·동반질환·환자의 뜻을 함께 봅니다. 특별한 위험인자가 없으면 1.5 cm 초과를 기준으로 삼습니다.']]],
 ['세침흡인 결과가 나온 뒤',[
 ['세포검사는 양성인데 초음파는 5등급입니다.','결과가 맞지 않으므로 안심하면 안 됩니다. 5등급에서는 위음성이 3.1–18.2%로 비교적 높아, 2024 갑상선학회 권고안은 6–12개월 안에 초음파를 하고, 크기가 줄지 않았으면 조직검사를 반복하도록 합니다. 2021 영상의학회도 크기가 줄지 않았으면 12개월 안에 재검하도록 합니다. 1 cm 이하는 재검 없이 초음파 추적을 고려할 수 있습니다(2024 갑상선학회).'],
@@ -1211,33 +945,33 @@ function devH(){const kn=(k,l,e,a,b,st)=>`<label class="simr"><span>${l} <span c
   return`<div class="lv" style="margin:8px 0">${DT.map((t,i)=>`<button type="button" class="sb ${i===dv?'on':''}" data-dv="${i}">${t}</button>`).join('')}</div>${h}`}
 /* 한글 용어 옆 영어 용어 */
 const EN={'횡단면 전체':'Transverse overview','횡단면: 우엽':'Transverse, right lobe','갑상선암의 종류':'Types of thyroid cancer','유두암':'Papillary (PTC)','여포암: 침습이 뚜렷함':'Overtly invasive FTC','여포암: 순하게 보임':'Minimally invasive FTC','수질암':'Medullary (MTC)','림프종':'Lymphoma','역형성암':'Anaplastic (ATC)','결절 없는 갑상선':'Diffuse thyroid disease','그레이브스병':'Graves disease','그레이브스병: 혈류':'Doppler','하시모토병':'Hashimoto thyroiditis','아급성 갑상선염':'Subacute thyroiditis','아급성 갑상선염: 혈류':'Doppler','급성 갑상선염':'Acute thyroiditis','실습 체크리스트':'Practice checklist','초음파 기기':'Ultrasound machine','초음파 검사 순서':'Scanning protocol','정상 해부':'Normal anatomy','구성':'Composition','에코':'Echogenicity','변연':'Margin','방향':'Orientation','고에코 초점':'Echogenic foci','허상 읽기':'Artifacts','등급 정하기':'K-TIRADS category','특수한 4등급':'Special K-TIRADS 4','결절 밖 보기':'Extranodular findings','횡단면':'Transverse','종단면':'Longitudinal','고형':'Solid','고형 우세':'Predominantly solid','낭성 우세':'Predominantly cystic','순수 낭종':'Pure cyst','스폰지형':'Spongiform','현저한 저에코':'Marked hypoechogenicity','경도 저에코':'Mild hypoechogenicity','등에코':'Isoechogenicity','고에코':'Hyperechogenicity','매끈':'Smooth','불분명':'Ill-defined','불규칙':'Irregular (spiculated/microlobulated)','평행':'Parallel','비평행':'Nonparallel (taller-than-wide)','점상 고에코':'Punctate echogenic foci','거대석회화':'Macrocalcification','테두리석회화':'Rim calcification','낭성부 내 혜성꼬리':'Intracystic comet-tail artifact','후방음영':'Posterior acoustic shadowing','후방음향증강':'Posterior acoustic enhancement','혜성꼬리':'Comet-tail artifact','① 2등급 유형인가?':'Benign pattern','② 고형이면서 저에코인가?':'Solid hypoechoic','③ 의심 소견이 있는가?':'Suspicious US features','완전 석회화 결절':'Entirely calcified nodule','퍼진 점상 고에코':'Diffuse punctate echogenic foci','미만성 침윤: 림프종':'Diffusely infiltrative lesion: lymphoma','미만성 침윤: 전이암':'Diffusely infiltrative lesion: metastasis','정상 림프절':'Normal lymph node','림프절: 낭성 변화':'Cystic change','림프절: 고에코·점상 고에코':'Cortical hyperechogenicity, punctate echogenic foci','림프절: 비정상 혈류':'Abnormal vascularity','피막 소실':'Capsular disruption','띠근육 침범':'Strap muscle invasion'};
+const enS=n=>{const e=EN[n.replace(/^\d+\. /,'')];return e?`<small class="eb" lang="en">${e}</small>`:''};
 const en=t=>EN[t]?` <span class="en" lang="en">${EN[t]}</span>`:'';
-function drawC(){const c=CC[ci];if(c.chk){L.innerHTML=`<div class="cg"><nav class="pn" id="cl" aria-label="개념 목록">${CC.map((q,i)=>`<button type="button" data-ci="${i}" class="${i===ci?'on':''}">${q.n}</button>`).join('')}</nav><div><div class="pn"><h2>실습 체크리스트${en('실습 체크리스트')}</h2><p style="margin:2px 0 0">${c.h}</p></div>${pracH()}</div></div>`;return}
+function drawC(){const c=CC[ci];if(c.chk){L.innerHTML=`<div class="cg"><nav class="pn" id="cl" aria-label="개념 목록">${CC.map((q,i)=>`<button type="button" data-ci="${i}" class="${i===ci?'on':''}">${q.n}${enS(q.n)}</button>`).join('')}</nav><div><div class="pn"><h2>실습 체크리스트${en('실습 체크리스트')}</h2><p style="margin:2px 0 0">${c.h}</p></div>${pracH()}</div></div>`;return}
   const QQ=[c.q,...(c.m||[])],cq=QQ[qi2%QQ.length],x=(v,h)=>typeof v==='string'?zi(v):v.sim?simS(v.sim):sch({...BS,...v},{a:'비교 도식'});
-  L.innerHTML=`<div class="cg"><nav class="pn" id="cl" aria-label="개념 목록">${CC.map((q,i)=>`<button type="button" data-ci="${i}" class="${i===ci?'on':''}">${q.n}</button>`).join('')}</nav><div><div class="pn"><h2>${c.n.replace(/^\d+\. /,'')}${en(c.n.replace(/^\d+\. /,''))}</h2><p style="margin:2px 0 0">${c.h}</p>${c.dev?devH():c.steps?stepsH():`<div class="os">${c.o.map(([id,n,d,s])=>`<div class="o">${s?sch({...BS,...s},{a:n+' 도식'}):''}${id?zi(id).replace('class="im"',`class="im" ${s?'':'style="height:190px"'}`).replace('<img',`<img ${s?'':'style="height:190px"'}`):'<div class="no">확인된 사진이 없어 도식만 있습니다</div>'}<div><b>${n}${en(n)}</b>${d}</div></div>`).join('')}</div>${c.tb||''}`}</div>
+  L.innerHTML=`<div class="cg"><nav class="pn" id="cl" aria-label="개념 목록">${CC.map((q,i)=>`<button type="button" data-ci="${i}" class="${i===ci?'on':''}">${q.n}${enS(q.n)}</button>`).join('')}</nav><div><div class="pn"><h2>${c.n.replace(/^\d+\. /,'')}${en(c.n.replace(/^\d+\. /,''))}</h2><p style="margin:2px 0 0">${c.h}</p>${c.dev?devH():c.steps?stepsH():`<div class="os">${c.o.map(([id,n,d,s])=>`<div class="o">${s?sch({...BS,...s},{a:n+' 도식'}):''}${id?zi(id).replace('class="im"',`class="im" ${s?'':'style="height:190px"'}`).replace('<img',`<img ${s?'':'style="height:190px"'}`):'<div class="no">확인된 사진이 없어 도식만 있습니다</div>'}<div><b>${n}${en(n)}</b>${d}</div></div>`).join('')}</div>${c.tb||''}`}</div>
   <div class="two"><div class="pn"><h3>자주 틀리는 점</h3><ul>${c.t.map(t=>`<li>${t}</li>`).join('')}</ul>${c.f?`<button type="button" class="sb go" data-pr="${c.f}" style="margin-top:8px">이 항목 문제 풀기</button>`:''}</div><div class="pn"><h3>나란히 비교: ${cq[0]}</h3><div id="rv">${cmpH(cq,x)}</div>${QQ.length>1?`<button type="button" class="sb" data-a="q2" style="margin-top:5px">다른 비교 보기 (${qi2%QQ.length+1}/${QQ.length})</button>`:''}</div></div></div></div>`}
 function drawR(){const E=Object.keys(SKN).map(k=>[k,...(R[k]||[0,0])]),n=E.reduce((a,x)=>a+x[2],0),wk=E.filter(x=>x[2]>=3).sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0];
   L.innerHTML=`<div class="pn" style="max-width:760px"><h2>내 기록</h2>${n?E.map(([k,a,b])=>`<div class="br"><span>${SKN[k]}</span><i style="--w:${b?a/b*100:0}%"></i><span>${b?`${a}/${b} (${Math.round(a/b*100)}%)`:'아직 없음'}</span></div>`).join('')+(wk&&wk[1]<wk[2]?`<p style="margin-top:12px">가장 약한 항목은 <b>${SKN[wk[0]]}</b>입니다. 많이 틀린 항목이 문제로 더 자주 나옵니다.</p><button type="button" class="sb go" data-pr="${wk[0]}">이 항목 풀기</button> `:'')+'<button type="button" class="sb" data-a="rz">기록 지우기</button>':'<p>아직 푼 문제가 없습니다.</p><button type="button" class="sb go" data-tab="q">퀴즈 시작</button>'}<p class="hint" style="margin-top:10px">이 브라우저에만 저장됩니다. 사진을 외운 것인지 확인하려면 도식 문제도 함께 푸십시오.</p></div>`}
 const drawQ=()=>L.innerHTML=`<div id="cq" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px;align-items:start">${CQ.map(([h,l])=>`<section class="pn"><h2 style="margin-bottom:6px">${h}</h2>${l.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</section>`).join('')}</div><p class="hint">먼저 답을 말해 본 뒤 펼치십시오. 기준은 2021 K-TIRADS 권고안과 <a href="https://doi.org/10.11106/ijt.2024.17.1.208">2024 대한갑상선학회 갑상선결절 진료권고안</a>, <a href="https://doi.org/10.3803/EnM.2025.2461">2025 적극적 감시 권고안</a>이며, TSH 부분은 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10600596">갑상선 결절 평가 종설(2023)</a>입니다. 실제 진료에서는 최신 대한갑상선학회 권고안과 지도전문의의 판단을 따르십시오.</p>`;
-function go(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(t==='c')drawC();if(t==='q'){if(!q||q.done)next();else draw2()}if(t==='w')w||free?drawW():wnew();if(t==='v')drawV();if(t==='x')drawQ();if(t==='r')drawR()}
-setM=m=>{mode2=m;document.body.dataset.mode=m;document.querySelectorAll('[data-md]').forEach(b=>{b.classList.toggle('on',b.dataset.md===m);b.setAttribute('aria-pressed',b.dataset.md===m)});if(m==='learn')go(tab);else if(im)draw()};
+function go(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(t==='c')drawC();if(t==='q'){if(!q||q.done)next();else draw2()}$('gal').hidden=t!=='g';if(t==='g')L.innerHTML='';if(t==='w')drawW();if(t==='v')drawV();if(t==='x')drawQ();if(t==='r')drawR()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.md){setM(d.md);scrollTo(0,0)}else if(d.tab)go(d.tab)
+  if(d.tab){go(d.tab);scrollTo(0,0);return}
   if(!L.contains(b))return;
   if(d.dv!=null){dv=+d.dv;drawC()}else if(d.dj){dv=1;db=d.dj;drawC();L.scrollIntoView({block:'start'})}else if(d.dp!=null){dp=+d.dp;drawC()}else if(d.db!=null){db=d.db;drawC()}else if(d.a==='dr'){const r=(a,b)=>Math.round((a+Math.random()*(b-a))*10)/10,z=dn++%2;ds={g:z?r(2,4.6):-r(2,4),d:z?pickR([2,2.5,3]):pickR([5.5,6,7]),f:pickR([.5,3.6,4.2]),t:pickR([-2.5,-2,2,2.5])};drawC()}else if(d.a==='dg'){ds={g:0,d:4,f:2,t:0};drawC()}
   else if(d.vi!=null){vi=+d.vi;vs=0;while(vs<CS[vi].st.length&&vp[vi+'-'+vs]!=null)vs++;drawV()}
   else if(d.a==='vx'){vs++;drawV()}else if(d.a==='vn'){vi++;vs=0;while(vs<CS[vi].st.length&&vp[vi+'-'+vs]!=null)vs++;drawV();scrollTo(0,0)}else if(d.a==='vr'){Object.keys(vp).filter(k=>k.startsWith(vi+'-')).forEach(k=>delete vp[k]);vs=0;drawV()}
   else if(d.ci!=null){ci=+d.ci;qi2=0;csNew();drawC()}else if(d.pr==='cs')go('v');else if(d.pr){if(d.pr==='grade'||d.pr==='bx')lv=3;else{lv=1;only=d.pr}q=null;go('q')}
-  else if(d.lv){lv=+d.lv;seen=[];next()}else if(d.fr){free=d.fr==='1';if(!free&&!w)wnew();else drawW()}
+  else if(d.lv){lv=+d.lv;seen=[];next()}else if(d.g){go('g');filter(d.g);scrollTo(0,0)}
   else if(d.a==='rv'){cs.rev=true;drawC()}else if(d.pk!=null){cs.pick=+d.pk;cs.rev=true;drawC()}else if(d.a==='q2'){qi2++;csNew();drawC()}else if(d.a==='next')next();else if(d.a==='chk')check();else if(d.a==='con'){ci=CC.findIndex(c=>c.f===sk(q.k));qi2=0;csNew();go('c')}
-  else if(d.a==='wn')wnew();else if(d.a==='wc'){w.done=true;const k=cat(w.b),g=w.s.g===String(k),x=w.s.bx===bxT(k,w.b.mm)[1];w.ok=g&&x;log('grade',g);log('bx',x);drawW()}
+  else if(d.a==='wc'){w.done=q.done=true;const k=cat(w.b),g=w.s.g===String(k),x=w.s.bx===bxT(k,w.b.mm)[1];w.ok=g&&x;log('grade',g);log('bx',x);ses[1]++;if(w.ok)ses[0]++;draw2()}
   else if(d.lk){ci=+d.lk;qi2=0;csNew();if(ci===0)dv=+d.z2;drawC();scrollTo(0,0);if(d.z2==='s'){const e=L.querySelector('.sv');e.open=true;e.scrollIntoView({block:'center'})}}else if(d.pc){const[i,v]=d.pc.split('-');pr[i]=+v;prZ=0;prS();drawC()}else if(d.a==='pcp')copy(pracT(),$('pcM'));else if(d.a==='pcz'){if(prZ){pr={};prS();prZ=0}else prZ=1;drawC()}
   else if(d.a==='rz'){R={};try{localStorage.removeItem(RK)}catch{}drawR()}
   else if(d.v!=null){const n=b.parentNode.dataset.n,v=d.v;
     if(tab==='v'){const i=+n.slice(1),x=CS[vi].st[i];vp[vi+'-'+i]=+v;log('cs',+v===x.a);drawV()}
     else if(n==='one'){q.s=v;q.done=true;log(q.k,v===q.a);ses[1]++;if(v===q.a)ses[0]++;draw2()}
     else if(n.startsWith('f_')){const k=n.slice(2);if(k==='foci')fs.foci=v==='no'?[]:fs.foci.includes(v)?fs.foci.filter(x=>x!==v):[...fs.foci,v];else fs[k]=v;if(!['ps','pc','sp'].includes(fs.comp))fs.foci=fs.foci.filter(x=>x!=='comet');if(fs.comp==='cyst'){fs.foci=[];fs.margin='smooth';fs.orient='par'}drawW()}
-    else if(tab==='w'){w.s[n]=v;drawW()}
+    else if(tab==='q'&&q.lv===4){w.s[n]=v;draw2()}
     else if(n==='ft'){const s=q.s;s.ft=v==='0'?['0']:s.ft.includes(v)?s.ft.filter(x=>x!==v):[...s.ft.filter(x=>x!=='0'),v];draw2()}
     else{q.s[n]=v;draw2()}}});
 L.addEventListener('change',e=>{if(e.target.id==='oS'){only=e.target.value||null;seen=[];next()}});
@@ -1247,8 +981,8 @@ L.addEventListener('input',e=>{const k=e.target.dataset?.ds;if(k){ds[k]=+e.targe
 LT={gen,Q1,FX,CS,EX,go,get q(){return q},get w(){return w}};
 }
 
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,mode2,tab,ci}));const boot=d=>{if(d?.S){tab=d.tab||'c';ci=d.ci||0;mode2=d.mode2||mode2;S=d.S}paint();setM(mode2)};if(location.hash==='#read')mode2='read';hot?.ready?hot.ready(boot):boot(hot?.data);
-window.__t={get report(){return report},get ln(){return ln},get slot(){return slot},cat,range,biopsy,get q(){return LT.q},get w(){return LT.w},Q1:LT.Q1};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,ci}));const boot=d=>{ci=d?.ci||0;LT.go(d?.tab||(location.hash==='#read'?'w':'c'))};hot?.ready?hot.ready(boot):boot(hot?.data);
+window.__t={cat,biopsy,get q(){return LT.q},get w(){return LT.w},Q1:LT.Q1};
 }
 </script>
 </body>
